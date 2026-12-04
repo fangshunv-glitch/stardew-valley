@@ -2206,7 +2206,8 @@ function methodsHTML(it){
       <span class="mm">${esc(m.m)}</span><span class="mo">${esc(m.o)}</span>
       <span class="mv">${esc(money(m.v))}</span><span class="mn">${esc(m.note)}</span>
     </div>`).join('')}</div>
-    <div class="mfoot">价格按无星基础价算；罐头瓶 / 小桶 / 脱水机 / 奶酪机等产物一律丢品质。
+    <div class="mfoot">价格按<b>无星基础价</b>算：罐头瓶 / 小桶 / 脱水机 / 奶酪机 / 蛋黄酱机等产物一律丢品质，换星级价格不变（游戏机制如此）。
+      例外只有两个：<b>鱼熏制器保留输入星级</b>（熏鱼 = 鱼价 ×2 再乘星级倍率）、<b>地窖木桶让产物自己升星</b>（铱星 ×2）。
       几百道厨房料理、缝纫染色、纯任务与收集包用途不在此表（见「用途」）。</div>
   </div>`;
 }
@@ -2339,9 +2340,16 @@ function renderItems(){
       <ul class="qrules">
         <li><b>直接卖</b>：随星级涨，×1 / ×1.25 / ×1.5 / ×2。</li>
         <li><b>熏鱼</b>：唯一<b>保留星级</b>的加工，鱼价翻倍后再乘星级倍率，所以星级越高越该熏。</li>
-        <li><b>生鱼片 / 罐头瓶 / 小桶 / 奶酪机 / 织布机</b>：产物一律<b>丢掉星级</b>，按原料基础价算。高星级丢进这些机器，星级就白瞎了。</li>
+        <li><b>生鱼片 / 罐头瓶 / 小桶 / 脱水机 / 蛋黄酱机 / 奶酪机 / 织布机 / 榨油机 / 熔炉</b>：产物一律<b>丢掉星级</b>，按原料<b>无星基础价</b>算，产物出厂固定普通品质。所以泡菜、果汁、果酒、果酱换任何星级都是同一个价 —— <b>这是游戏机制，不是算错</b>。</li>
         <li><b>送礼</b>：喜欢 / 最爱的礼物，银 +10%、金 +25%、铱 +50% 好感；中性 / 讨厌的不加。金星作物另留 5 个交「高品质作物」包。</li>
       </ul>
+      <div class="note" style="margin-top:8px;line-height:1.85">
+        <b>那高星作物还要不要加工？</b>分两层看，别只记一句「别加工」：<br>
+        · <b>单看这一个</b>：铱星草莓直接卖 240g，做果酱仍固定 290g，<b>加工还是多赚 50g</b>。果酱 2×基础价+50、果汁 2.25×、果酒 3×，都永远高于铱星的 2×基础价，所以绿色那条指向加工是对的。<br>
+        · <b>机器有排队时</b>：一台罐头瓶一次只能吃一个，加工<b>无星</b>草莓多赚 170g，加工<b>铱星</b>草莓只多赚 50g —— 高星的品质溢价进了机器就没了。所以实际规则是
+        <b style="color:#b3403a">低星优先塞机器、高星优先直接卖</b>；只有机器闲着、手上没有低星同类时，才把高星也加工掉。<br>
+        · <b>两个例外</b>：<b>鱼熏制器</b>保留输入星级（熏鱼 = 鱼价×2 再乘星级倍率，越高级越该熏）；<b>地窖木桶</b>让产物自己升星（铱星 ×2），但陈酿从普通品质起算，且铱星原料本身不能进桶。
+      </div>
       <div class="note" style="margin-top:8px;margin-bottom:0">
         <b>不是所有东西都有星级。</b>能出星的主要是<b>作物、野采、鱼、动物制品</b>；
         矿石、宝石、古物、建材、种子、鱼饵、料理<b>固定无星</b>，切上面的按钮对它们没有意义。
@@ -2662,7 +2670,7 @@ function itemHTML(it){
     : `<div class="qrow nostar"><span class="ql">这类东西固定无星，价格不受星级影响</span></div>`;
 
   /* 收益对比：按这张卡的星级换算，绿色 = 该星级下最划算 */
-  let altHtml = '', flipHtml = '', qnoteHtml = '';
+  let altHtml = '', flipHtml = '', qnoteHtml = '', gearNoteHtml = '';
   if(hasAlts){
     const vals = it.alts.map(a => altVal(a, qi));
     const nums = vals.filter(v => typeof v === 'number');
@@ -2704,6 +2712,15 @@ function itemHTML(it){
         ? `<div class="qnote">${Q.n} · 没熏制器就<b>直接卖 ${raw}g</b>，别做生鱼片（固定 75g，白亏 ${raw - 75}g）。</div>`
         : `<div class="qnote">${Q.n} · 没熏制器还是做<b>生鱼片 75g</b>（直接卖只有 ${raw}g）。</div>`;
     }
+
+    // 高星 + 绿色最优是「丢品质的加工」：数值没错，但要提醒机器该优先让给低星
+    if(qi > 0 && it.c !== '鱼' && typeof it.p === 'number' && it.p > 0 &&
+       typeof max === 'number' && bestNow && bestNow[0] !== '直接卖' && bestNow[0] !== '熏鱼'){
+      const raw = Math.floor(it.p * Q.m);
+      gearNoteHtml = `<div class="qnote">${Q.n} · 「${esc(bestNow[0])}」按<b>无星基础价</b>算，${max}g 不跟着星级涨。
+        手里还有低星同类时，<b>低星进机器、这颗直接卖 ${raw}g</b>，能多留 ${raw - it.p}g 品质溢价；
+        机器闲着没低星可放时，加工仍比直接卖多 ${max - raw}g。</div>`;
+    }
   }
 
   const kv = (it.get || it.use) ? `<div class="kv">
@@ -2719,6 +2736,7 @@ function itemHTML(it){
     ${altHtml}
     ${flipHtml}
     ${qnoteHtml}
+    ${gearNoteHtml}
     <div class="rs${qi > 0 && hasAlts ? ' stale' : ''}">
       ${qi > 0 && hasAlts ? '<i>下面这段是普通品质的建议，数字按无星算；以绿色那条为准</i>' : ''}${esc(it.r)}
     </div>
