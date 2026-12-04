@@ -41,7 +41,7 @@ body{
   border-bottom:5px solid #2e1f14;
   box-shadow:0 4px 0 rgba(46,31,20,.18);
 }
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:13px;min-width:0}
 .mark{width:34px;height:34px;flex:0 0 auto;position:relative}
 .mark i{position:absolute;width:9px;height:9px;background:#8fbf6a;display:block}
@@ -56,11 +56,39 @@ body{
 .mark i:nth-child(9){left:22px;top:22px;background:#d97b34}
 .brand h1{font-size:19px;letter-spacing:1px;color:#f6ecd8;line-height:1.25;font-weight:700}
 .brand p{font-size:12px;color:#c9b48f;letter-spacing:2px;line-height:1.4}
-.daybox{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.daybox{display:flex;align-items:center;gap:7px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
 .daybox .lbl{font-size:12px;color:#c9b48f}
+.daybox select,.daybox input{
+  font-family:inherit;font-size:12.5px;font-weight:700;color:#4a3423;
+  background:#f6ecd8;border:2px solid #6b4d33;padding:3px 6px;outline:none;
+}
+.daybox input{width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.daybox select:focus,.daybox input:focus{background:#fffdf0;box-shadow:0 0 0 2px #f2d98d}
+.daycalc{font-size:12px;font-weight:700;color:#f2d98d;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---------- 进度定位 ---------- */
+.locate{background:var(--panel);border:3px solid var(--line);box-shadow:6px 6px 0 rgba(74,52,35,.14);padding:16px 18px;margin-bottom:18px}
+.locate .lt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.locate .lt b{font-size:15px;letter-spacing:.5px}
+.locate .lt .now{
+  margin-left:auto;font-size:12px;font-weight:700;color:#365a2a;
+  background:#e8f0dc;border:2px solid #a8bf8c;padding:3px 10px;
+}
+.locate .rowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.locate input[type=range]{flex:1;min-width:150px;accent-color:#4c7a3c;height:22px}
+.stagepick{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.stagepick button{
+  font-family:inherit;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;
+  background:var(--panel);border:2px solid var(--line);padding:5px 8px;
+  box-shadow:2px 2px 0 var(--line-l);line-height:1.35;text-align:left;
+}
+.stagepick button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--line-l)}
+.stagepick button.on{background:var(--green);color:#fff;border-color:#365a2a;box-shadow:2px 2px 0 #a8bf8c}
+.stagepick button.on small{color:#eaf3df}
+.stagepick button small{display:block;font-size:10.5px;font-weight:400;opacity:.72;margin-top:1px}
 
 /* ---------- 标签导航 ---------- */
-.navbar{background:#efe2c8;border-bottom:3px solid var(--line);position:sticky;top:65px;z-index:55}
+.navbar{background:#efe2c8;border-bottom:3px solid var(--line);position:sticky;top:var(--tb-h,65px);z-index:55}
 .navbar .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
 .navbar .wrap::-webkit-scrollbar{display:none}
 .tab{
@@ -249,7 +277,9 @@ td .maybe{color:var(--orange);font-weight:700}
 .searchrow input[type=text]{flex:1;min-width:180px}
 
 /* ---------- 路线阶段 ---------- */
-.stage{border:3px solid var(--line);background:#fff;margin-bottom:16px}
+.stage{border:3px solid var(--line);background:#fff;margin-bottom:16px;scroll-margin-top:130px}
+.stage.cur{border-color:#4c7a3c;box-shadow:5px 5px 0 rgba(76,122,60,.25)}
+.stage.cur>.sh{background:#e8f0dc}
 .stage>.sh{
   display:flex;align-items:center;gap:11px;padding:10px 14px;
   background:#efe2c8;border-bottom:3px solid var(--line);flex-wrap:wrap;
@@ -261,9 +291,20 @@ td .maybe{color:var(--orange);font-weight:700}
   padding:1px 9px;letter-spacing:1px;
 }
 .stage .badge.g{background:var(--green)}
+.stage .badge.par{background:#d97b34}
 .stage h4{font-size:14.5px;letter-spacing:.5px}
 .stage .sub{font-size:12px;color:var(--soft)}
 .stage .pg{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.stage .stepno{font-size:11px;font-weight:700;color:#8a6a4a;letter-spacing:1px}
+.stage .youare{font-size:10.5px;font-weight:700;color:#fff;background:#4c7a3c;padding:1px 7px;letter-spacing:.5px}
+.when{
+  display:inline-block;font-size:10.5px;font-weight:700;color:#8a4b1e;
+  background:#fbe6cd;border:1px solid #e5b98c;padding:0 5px;margin-right:5px;
+  vertical-align:1px;white-space:nowrap;
+}
+.divider{display:flex;align-items:center;gap:10px;margin:22px 0 14px;font-size:12.5px;font-weight:700;color:#6b4d33;letter-spacing:1px}
+.divider::before,.divider::after{content:"";height:3px;background:var(--line-l);flex:1}
+.divider:first-child{margin-top:0}
 
 /* 通用决策流程 */
 .flow{display:flex;flex-direction:column;gap:0}
@@ -284,12 +325,15 @@ footer{padding:26px 0 10px;text-align:center;font-size:11.5px;color:#9b8b76}
 footer p{font-size:11.5px;color:#9b8b76;line-height:1.9}
 
 @media(max-width:640px){
-  .brand h1{font-size:16px}
-  .brand p{font-size:10.5px;letter-spacing:1px}
-  .navbar{top:59px}
+  .brand h1{font-size:16px;white-space:nowrap}
+  .brand p{display:none}
+  .navbar{top:var(--tb-h,59px)}
   .card{padding:14px 14px}
-  .topbar .wrap{padding-top:10px;padding-bottom:10px}
-  .daybox .lbl{display:none}
+  .topbar .wrap{padding-top:10px;padding-bottom:10px;gap:8px}
+  .daybox{width:100%;justify-content:flex-start;gap:6px}
+  .daybox input{width:46px;padding:2px 4px}
+  .daybox select{padding:2px 4px;font-size:12px}
+  .daycalc{font-size:11.5px}
   body{font-size:13.5px}
   .stats{grid-template-columns:repeat(2,1fr)}
   /* 窄屏：卡片单列、内部栅格全部塌成一行，宽表格改成可横向滑动 */
@@ -318,10 +362,15 @@ footer p{font-size:11.5px;color:#9b8b76;line-height:1.9}
       </div>
     </div>
     <div class="daybox">
-      <span class="lbl">当前进度</span>
-      <select id="seasonSel"></select>
-      <input type="number" id="dayInput" min="1" max="28" value="1" style="width:64px">
-      <span class="lbl">日</span>
+      <select id="yearSel" title="第几年">
+        <option value="1">第一年</option>
+        <option value="2">第二年</option>
+        <option value="3">第三年+</option>
+      </select>
+      <span class="lbl">第</span>
+      <input type="number" id="dayInput" min="1" max="112" value="1" title="今年第几天：1 = 春 1 日，112 = 冬 28 日">
+      <span class="lbl">天</span>
+      <span class="daycalc" id="dayCalc">春 1 日</span>
     </div>
   </div>
 </div>
@@ -652,102 +701,104 @@ function fishItems(){
 const ROADMAP = [
   {
     id:'s0', tag:'阶段 0', name:'开局头 5 天', sub:'春 1 – 春 5 · 别慌，先把地基打了',
-    goal:'种下第一批防风草，拿到鱼竿，摸进矿洞',
+    goal:'种下第一批防风草，拿到鱼竿，下矿开电梯',
     tasks:[
-      {t:'清出房子周围 20–30 格地，种下防风草', w:'防风草 4 天就熟，是让你最快看到「有收成」的作物。手上有多少种子先种多少，别贪多——前期体力只够浇这么多。'},
-      {t:'每天起床第一件事：浇水', w:'这是唯一不能忘的事。作物没浇水当天就不长，等于白等一天。'},
-      {t:'去海滩找威利，拿免费的竹鱼竿', w:'钓鱼是前期来钱最快的方式，不需要种子也不需要地。'},
-      {t:'砍树攒 50 个木材，做 2 个箱子放门口', w:'前期背包只有 12 格，箱子是你唯一的仓库。东西别乱扔，也别乱卖。'},
-      {t:'春 5 收到信后进矿洞，往下挖到 20 层', w:'铜矿是升级工具和造机器的原料，越早开始越好。挖到 5 的倍数层会开电梯，之后可以直接跳。'},
-      {t:'钱先别乱花，攒着', w:'第一笔大钱有两个明确去处：2000g 升级背包，和蛋蛋节的草莓种子。'}
+      {t:'清房子周围 20–30 格，种下防风草', when:'春 1', w:'防风草 4 天熟，春 5 就能收第一茬，让你最快看到「有收成」。手上有多少种子种多少，别贪——前期体力只够浇这么多。'},
+      {t:'起床第一件事：浇水', when:'每天', w:'这是唯一不能忘的事。作物没浇水当天就不长，等于白等一天。下雨天不用浇。'},
+      {t:'去海滩鱼店找威利，拿免费的竹鱼竿', when:'春 1', w:'不用等信，第一天去海边就能拿。钓鱼不需要种子也不需要地，是前期最稳的现金流。'},
+      {t:'砍 100 木材，做 2 个箱子放门口', when:'春 1–5', w:'箱子 50 木材一个，2 个要 100 木材。背包只有 12 格，箱子是你唯一的仓库，东西别乱扔也别乱卖。'},
+      {t:'进矿洞，先挖到 5 层开电梯', when:'春 5 后', w:'矿洞春 5 日才开门（当天收到信）。5 的倍数层开电梯，之后直接从电梯跳。头 5 天不用强求 20 层。'},
+      {t:'钱先别乱花，攒着', when:'春 1–5', w:'这笔钱有三个去处，按优先级：草莓种子（春 13，100g/包）> 背包升级（2000g）> 铜锭升级工具。'}
     ]
   },
   {
     id:'s1', tag:'阶段 1', name:'第一周（关键期）', sub:'春 6 – 春 13 · 这一周做对，整局都顺',
-    goal:'背包升到 24 格，蛋蛋节买草莓种子并当晚种下',
+    goal:'春 13 买够草莓种子，当晚全部种下',
     tasks:[
-      {t:'攒够 2000g，去杂货店把背包升到 24 格', w:'优先级最高的一件事。12 格背包会让你每次下矿都在纠结丢什么，24 格是质变。'},
-      {t:'春 6 左右会触发社区中心的剧情，进去看看', w:'这是主线。里面 6 个房间的收集包决定了你能解锁哪些设施（温室、矿车、公交车、采石场）。'},
-      {t:'每天顺手捡野食：黄水仙、韭葱、野山葵、蒲公英各留 1 个', w:'春季采集包就要这 4 样，而且夏天一到就采不到了，错过要等明年。'},
-      {t:'春 13 蛋蛋节：把身上的钱全买草莓种子', w:'100g 一包，全年只有这一天能买。草莓 8 天熟，之后每 4 天收一次，是春季最赚的作物。'},
-      {t:'节日当天晚上回家就把草莓种下去', w:'早种一天就多收一轮。别拖到第二天。'},
-      {t:'挖蚯蚓（地上那三条小虫），出古物和黏土', w:'有概率挖到古代种子——那是游戏里最值钱的东西，一定捐给博物馆。'}
+      {t:'春 5 之后第一个晴天，从公交站方向进镇，触发社区中心剧情', when:'春 6 前后', w:'镇长会带你进去看，这是主线。里面 6 个房间的收集包决定了温室、矿车、公交车、采石场什么时候解锁。'},
+      {t:'先把草莓种子钱锁死：20 包 = 2000g，这笔不准动', when:'春 6–12', w:'草莓一年只有春 13 这一天能买，背包什么时候都能升。只能二选一时，永远先买草莓。'},
+      {t:'剩下的钱再去杂货店升背包（2000g → 24 格）', when:'草莓钱留够后', w:'12 格背包会让你每次下矿都在纠结丢什么，24 格是质变。但钱不够就先放着，别为它挤掉草莓。'},
+      {t:'每天顺手采野食：黄水仙、韭葱、野山葵、蒲公英，各留 1 个', when:'春 6–13', w:'春季采集包就要这 4 样，夏天一到就采不到，错过要等一整年。'},
+      {t:'春 13 蛋蛋节：把钱全买草莓种子（100g/包）', when:'春 13', w:'节日现场摊位买，节日当天镇上商店全关，只有这里能买。草莓 8 天熟，之后每 4 天收一次，是春季最赚的作物。'},
+      {t:'节日结束当晚回家，立刻把草莓全种下', when:'春 13 晚上', w:'当晚种，春 21 收第一茬、春 25 收第二茬。拖到 14 号才种，第二茬就没了。'},
+      {t:'挖蚯蚓（地上那三条小虫），出古物和黏土', when:'随时', w:'有概率挖到古代种子——一定捐给博物馆，馆长会给配方 + 1 包种子。但拿到的种子别马上种：28 天太极限会跨季枯死，留到夏天第 1 天或温室再种。'}
     ]
   },
   {
     id:'s2', tag:'阶段 2', name:'春季后半', sub:'春 14 – 春 28 · 扩产 + 升级工具',
-    goal:'水壶和镐子升级，把春季该交的东西都交掉',
+    goal:'草莓开收，水壶/斧头/镐子升到铜级，春季收集包全部交掉',
     tasks:[
-      {t:'浇水壶先升到铜级', w:'铜壶一次浇 3 格，浇水的耗时会直接砍掉一半以上，是性价比最高的一次升级。'},
-      {t:'然后升镐子（铜 → 铁）', w:'想快点下矿就先升镐，想省时间就先升壶。两把都升完再考虑斧头。'},
-      {t:'砍大树桩、进秘密森林拿硬木', w:'需要铜斧。硬木是建筑包必需品（要 10 个），后面建房也要。'},
-      {t:'草莓开始收之后，留一部分做种子', w:'用种子生产器能把草莓变回种子，扩大种植规模，比重新买便宜。'},
-      {t:'春季作物各留 1 个：防风草、青豆、花椰菜、土豆', w:'春作物包就这 4 样。夏天一到，春季作物就没了，没交就得等明年。'},
-      {t:'春 28 之前把该交的收集包都交掉', w:'季节一换，上一季的作物和野采就彻底断供，这是新手最容易翻车的地方。'}
+      {t:'草莓春 21 收第一茬，之后每 4 天一次（春 25 还有一次）', when:'春 21 起', w:'收完继续浇水才会接着长。这是你春季最值钱的一笔收入，别提前拔掉改种别的。'},
+      {t:'先升铜壶：5 铜锭 + 2000g，找铁匠克林特', when:'春 14 起，挑下雨天', w:'铜壶一次浇 3 格，浇水时间直接砍半，性价比最高的一次升级。注意：送修当天和第二天都用不了壶，作物会渴两天——挑下雨天送，或者等一茬收完再送。'},
+      {t:'再升铜斧，然后去秘密森林砍大树桩拿硬木', when:'铜壶到手后', w:'大树桩只有铜斧才砍得动。建筑包要硬木 10 个，树桩每天刷新，早砍早攒。'},
+      {t:'最后升铜镐：5 铜锭 + 2000g', when:'前两把升完', w:'下矿效率直接翻倍。三把的正确顺序：壶 → 斧 → 镐（斧头要排在镐子前面，因为它卡着硬木和建筑包）。'},
+      {t:'春季作物各留 1 个：防风草、青豆、花椰菜、土豆', when:'春 21–27', w:'春作物包就这 4 样。夏天一到，春季作物就没了，没交就得等明年。'},
+      {t:'春 28 之前，把春季该交的收集包全部交掉', when:'春 28 前', w:'季节一换，上一季的作物和野采彻底断供——这是新手最容易翻车的地方。'}
     ]
   },
   {
     id:'s3', tag:'阶段 3', name:'夏季', sub:'夏 1 – 夏 28 · 上产量，开始有机器',
     goal:'蓝莓 + 啤酒花铺开，做出第一批淡啤酒，矿洞推到 80 层',
     tasks:[
-      {t:'夏 1 先把枯死的春作物清掉，重新整地', w:'换季时上一季的作物会全枯。提前一天清好，夏天第一天就能直接种。'},
-      {t:'主攻蓝莓：一次结 3 个，复收', w:'夏季最稳的作物。种一片，整个夏天每 4 天收一次，收益很可观。'},
-      {t:'种啤酒花 + 做小桶，做淡啤酒', w:'啤酒花每天都能收，做成淡啤酒 300g 一个。机器越多赚得越快，这是夏季的印钞机。'},
-      {t:'把洒水器铺起来', w:'有了洒水器，早上不用浇水，一天能多出好几个小时去钓鱼或下矿。'},
-      {t:'矿洞推到 80 层，拿金矿', w:'金矿是升级工具到金级的原料。80 层以下才开始多。'},
-      {t:'夏 11 夏威夷宴会：往锅里放最好的食材', w:'放金星/铱星的东西，村长评分高会给奖励。'},
-      {t:'攒钱建鸡舍（4000g + 400 木材）', w:'有动物之后每天有蛋和奶，是你稳定的加工原料来源。'}
+      {t:'夏 1 早上清掉枯死的春作物，当天就能重新种', when:'夏 1 一早', w:'春 28 的作物还是活的，那天还能收最后一茬——所以不能「提前一天清」。夏 1 一早用镰刀或锄头划掉枯株，地当天就能种。'},
+      {t:'主攻蓝莓：一次结 3 个，每 4 天复收', when:'夏 1', w:'种子 80g/包，夏季最稳的作物。种一片，整个夏天每 4 天收一次，收一季够撑到秋天。'},
+      {t:'种啤酒花 + 做小桶，做淡啤酒（300g 一个）', when:'夏 1–7', w:'啤酒花每天都能收，做成淡啤酒 300g。机器越多赚得越快，这是夏季的印钞机。啤酒花要搭架子，种在边上别挡路。'},
+      {t:'把洒水器铺起来', when:'夏 8–14', w:'有了洒水器，早上不用浇水，一天能多出好几个小时去钓鱼或下矿。'},
+      {t:'夏 11 夏威夷宴会：往锅里放金星/铱星食材', when:'夏 11', w:'放最好的食材，汤的评价会影响全体村民好感，是最省力的一次集体涨好感。'},
+      {t:'矿洞推到 80 层，拿金矿', when:'夏中后期', w:'金矿 81 层以下才开始多。金锭是升级金工具（每把 5 金锭 + 5000g）和造机器的原料。'},
+      {t:'攒钱建鸡舍：4000g + 300 木材 + 100 石头', when:'夏内', w:'有动物之后每天有蛋和奶，是你稳定的加工原料来源。建造要 3 天，那几天罗宾不在店里。'}
     ]
   },
   {
     id:'s4', tag:'阶段 4', name:'秋季', sub:'秋 1 – 秋 28 · 冲刺社区中心',
-    goal:'蔓越莓 + 南瓜，把社区中心推到完成，拿到温室',
+    goal:'蔓越莓 + 南瓜，把储藏室做完，拿到温室',
     tasks:[
-      {t:'主攻蔓越莓：7 天熟，之后每 5 天收 2 个', w:'秋季性价比最高的复收作物，收一季能撑起整个冬天的开销。'},
-      {t:'南瓜种一片，留 3–5 个', w:'秋作物包要 1 个；金星南瓜能做展览会比赛；还能长成巨型作物。'},
-      {t:'秋 16 展览会：带 9 个金星农产品去参赛', w:'赢了拿星之果实（永久加体力上限），很值。'},
-      {t:'集中精力把社区中心剩下的房间补齐', w:'重点是金库（要 42500g，最费钱）和锅炉房（修好矿车，全图跑起来方便太多）。'},
-      {t:'社区中心全部完成 → 解锁温室', w:'温室里任何季节都能种任何作物，从此不再看季节脸色。上古水果种进去就是长期收益。'},
-      {t:'种下的上古水果别卖，全部留着酿酒', w:'上古水果 550g，酿成酒 1650g 以上，是后期主要收入。'}
+      {t:'主攻蔓越莓：7 天熟，之后每 5 天收 2 个', when:'秋 1', w:'秋季性价比最高的复收作物，收一季能撑起整个冬天的开销。'},
+      {t:'南瓜种一片，留 3–5 个', when:'秋 1–15', w:'秋作物包要 1 个；金星南瓜能拿去展览会比赛；还有概率长成巨型作物。'},
+      {t:'秋 16 展览会：9 个格子全填满，尽量覆盖 6 个类别', when:'秋 16', w:'类别是动物制品、工匠品、料理、鱼、采集、水果、矿物、蔬菜，每个类别 +5 分。第一名 1000 星币。'},
+      {t:'用星币换星之果实（2000 星币，永久加体力上限）', when:'秋 16', w:'比赛第一名的 1000 星币不够，差的用展会小游戏补：钓鱼小游戏 50g 一次能刷几百星币，最划算。星之果实一年只能换一个。'},
+      {t:'优先补完储藏室 6 个包 → 解锁温室', when:'秋 1–28', w:'重点：温室只要储藏室这一间（春夏秋作物 + 高品质作物 + 动物制品 + 工匠物品），不用把 6 个房间全做完。这是最容易被误导的一点。'},
+      {t:'顺手补锅炉房的铁匠包（铜锭/铁锭/金锭）→ 修矿车', when:'秋内', w:'最便宜、最实用的一间。矿车修好后全图瞬移，之后下矿、跑镇上都省一大截时间。'},
+      {t:'温室到手，第一件事是种上古水果', when:'温室解锁后', w:'温室 12×10 块地，不受季节限制、不用稻草人、换季不枯。上古水果 28 天熟，之后每 7 天结一次，酿成果酒 1650g 一瓶。'}
     ]
   },
   {
     id:'s5', tag:'阶段 5', name:'冬季', sub:'冬 1 – 冬 28 · 不能种地，那就搞基建',
-    goal:'挖矿、钓鱼、升级工具、为第二年备料',
+    goal:'矿洞推到 120 层拿骷髅钥匙，工具全升金级',
     tasks:[
-      {t:'冬 1 全部作物枯死，提前把地清好', w:'冬天什么都种不了（温室除外），把地整干净，开春直接种。'},
-      {t:'矿洞推到 120 层，拿骷髅钥匙', w:'120 层是矿洞底层，之后能去沙漠矿洞（骷髅洞），那里有铱矿。'},
-      {t:'把工具全部升到金级 / 铱级', w:'冬天时间多，正好用来跑铁匠铺。升级期间工具会离手 2 天，冬天不影响。'},
-      {t:'冬季采集包：冬根、水晶果、雪山药、番红花', w:'只有冬天能采，错过等一年。'},
-      {t:'钓鱼刷钱 + 攒鱼交收集包', w:'冬天钓鱼不受季节限制太多，正好把鱼缸包缺的鱼补齐。'},
-      {t:'清点库存：卖掉不值钱的，囤好木石铜铁煤', w:'第二年要扩建、要造机器，材料永远不够。'}
+      {t:'冬 1 作物枯死，清不清都行，开春前清完就好', when:'冬 1 起', w:'冬天什么都种不了（温室除外）。清地不影响任何进度，别为这件事花掉整个上午。'},
+      {t:'矿洞推到 120 层，拿骷髅钥匙', when:'冬内', w:'120 层是矿洞底层，拿到骷髅钥匙才能去沙漠的骷髅洞穴，那里才有大量铱矿。'},
+      {t:'工具全升到金级：每把 5 金锭 + 5000g', when:'冬内', w:'冬天时间最多，正好用来跑铁匠铺。升级期间工具离手两天，冬天不影响种地。'},
+      {t:'冬季采集包：冬根、水晶果、雪山药、番红花', when:'冬内', w:'只有冬天能采，错过等一年。挖蚯蚓、砍灌木都能出。'},
+      {t:'钓鱼刷钱 + 把鱼缸包缺的鱼补齐', when:'冬内', w:'冬天能钓到别的季节钓不到的鱼，正好补收集包。'},
+      {t:'清点库存：卖掉不值钱的，囤好木石铜铁煤', when:'冬末', w:'第二年要扩建、要造机器，材料永远不够。木材石头尽量都留着。'}
     ]
   },
   {
-    id:'s6', tag:'长期', name:'贯穿全年的主线', sub:'不是某一天的事，是一直要推进的',
-    goal:'社区中心 6 个房间 + 工具升级 + 矿洞 + 好感度',
+    id:'s6', tag:'全程并行', name:'贯穿全程的主线', sub:'不是第几步 · 每个阶段都顺手推一点',
+    goal:'社区中心 6 个房间 + 工具升级 + 好感度，和季节线并排走',
     tasks:[
-      {t:'社区中心 6 个房间，一个都不能落下', w:'储藏室→温室，工艺室→采石场桥，鱼缸→铜锅，锅炉房→矿车，布告栏→全村民好感，金库→公交车（沙漠）。'},
-      {t:'每个季节开始前查一遍收集包，缺什么提前种', w:'这是避免「错过等一年」的唯一办法。'},
-      {t:'工具升级顺序：水壶 → 镐 → 斧 → 锄', w:'水壶省时间，镐子下矿，斧头砍硬木，锄头最后。'},
-      {t:'每人每周最多送 2 次礼，生日当天送效果翻好几倍', w:'前期不用刻意刷，遇到就送。生日送礼是快速涨好感最划算的方式。'},
-      {t:'攒钱：金库要 42500g，是社区中心最贵的一项', w:'可以分 4 次交（2500 / 5000 / 10000 / 25000），不用一次凑齐。'},
-      {t:'早点买鱼熏制器配方（10000g，威利鱼店）', w:'一台机器就能让所有鱼价翻倍，还保留品质。材料要硬木 10 + 海果冻/河果冻/洞穴果冻各 1。如果你经常钓鱼，这是回本最快的投资。'},
-      {t:'别把东西随手卖掉', w:'新手最大的坑。不确定的东西先塞箱子，等确定不需要了再卖。'}
+      {t:'每个季节第 1 天，先查一遍收集包里缺什么', when:'换季当天', w:'这是避免「错过等一年」的唯一办法。春季的野山葵/黄水仙/韭葱/蒲公英、夏季的香味浆果/甜豌豆、秋季的榛子/黑莓、冬季的冬根/水晶果，全都只在本季出现。'},
+      {t:'社区中心 6 个房间，各自解锁一样东西', when:'越早越好', w:'储藏室→温室（最值钱）、锅炉房→矿车、金库→公交车（沙漠）、工艺室→采石场桥、鱼缸→铜锅、布告栏→全村民好感 +2 心。'},
+      {t:'工具升级顺序：水壶 → 斧头 → 镐子 → 锄头', when:'有锭就升', w:'水壶省时间，斧头砍树桩拿硬木（建筑包要 10 个），镐子下矿，锄头最后。每次升级要 2 天工具离手，挑下雨天送修。'},
+      {t:'每人每周最多送 2 次礼，生日当天送效果翻 8 倍', when:'每周', w:'前期不用刻意刷，路上遇到就送。生日送礼是涨好感最划算的方式，日历上看到就优先。'},
+      {t:'金库要 42500g，可以分 4 次交', when:'钱够了就交', w:'2500 / 5000 / 10000 / 25000，不用一次凑齐。全部交完修好公交站，才能去沙漠。'},
+      {t:'经常钓鱼就早点买熏制器配方（10000g，威利鱼店）', when:'手头宽裕时', w:'一台机器让所有鱼价翻倍还保留品质。材料：硬木 10 + 海果冻/河果冻/洞穴果冻各 1。售价低于 38g 的便宜鱼例外，做生鱼片更值。'},
+      {t:'不确定的东西先塞箱子，别随手卖', when:'每天', w:'新手最大的坑。卖掉容易，想再要回来要等一年。'}
     ]
   },
   {
-    id:'s7', tag:'阶段 7', name:'第二年及以后', sub:'社区中心结束 · 这游戏才开始变富',
-    goal:'修好温室和姜岛，把上古水果铺满，铱制工具拉满',
+    id:'s7', tag:'阶段 6', name:'第二年及以后', sub:'社区中心结束 · 这游戏才开始变富',
+    goal:'温室铺满上古水果，修好姜岛，铱制工具拉满',
     tasks:[
-      {t:'温室修好后，第一件事是种上古水果', w:'温室内部 12×10 块地，不受季节限制、不用稻草人、换季不枯。上古水果 28 天长成，之后每 7 天结一次，酿成果酒 1650g 一瓶，是长期收益最高的作物。'},
-      {t:'去威利鱼店里屋，捐材料修船', w:'社区中心六个房间做完（或 Joja 申请书全买完），威利会寄信来。修船要 200 硬木 + 5 电池组 + 5 铱锭，之后每次 1000g 坐船去姜岛。'},
-      {t:'姜岛农场当第二个温室用', w:'姜岛作物同样不受季节影响，而且没有乌鸦。种杨桃、菠萝这类高价作物，或者干脆全种上古水果。'},
-      {t:'金核桃是姜岛的主线货币，全岛 130 个', w:'10 个赶走海龟解锁西部、20 个翻新农舍（能在岛上过夜）、100 个打开齐先生的核桃房。要喂给鹦鹉才算解锁，别只攒在背包里。'},
-      {t:'火山地牢第 10 层有锻造台', w:'用火山晶石和宝石给工具附魔、加属性，是后期把工具拉满的唯一途径。地牢共 10 层，岩浆河要用喷壶浇水铺路过。'},
-      {t:'铱矿去骷髅洞穴刷', w:'先去矿洞 120 层拿钥匙。骷髅洞穴越深铱矿越多，炸弹 + 咖啡是标配，一趟能刷几十个。'},
-      {t:'鱼塘养鲟鱼，鱼籽做鱼籽酱', w:'鲟鱼鱼籽进罐头瓶做成鱼籽酱 500g 一个，比直接卖鲟鱼 200g 划算得多，而且不用天天管。'},
-      {t:'长期目标：星之果实、结婚、黄金时钟', w:'星之果实散在各处（矿洞 100 层、下水道、博物馆全捐齐等），黄金时钟 1000 万 g 能停掉围栏腐烂和杂草。不着急，慢慢来。'}
+      {t:'温室 12×10 全种上古水果', when:'温室到手', w:'不受季节限制、不用稻草人、换季不枯。28 天熟，之后每 7 天结一次，酿成果酒 1650g 一瓶，是长期收益最高的作物。'},
+      {t:'去威利鱼店里屋，捐材料修船', when:'社区中心完成后', w:'修船要 200 硬木 + 5 电池组 + 5 铱锭，之后每次 1000g 坐船去姜岛。电池组靠避雷针在下雨天攒，提前备。'},
+      {t:'姜岛农场当第二个温室用', when:'上岛之后', w:'姜岛作物同样不受季节影响，而且没有乌鸦、不用稻草人。种杨桃、菠萝这类高价作物，或者干脆全种上古水果。'},
+      {t:'金核桃是姜岛的主线货币，全岛 130 个', when:'上岛起', w:'10 个赶走海龟解锁西部、20 个翻新农舍（能在岛上过夜）、100 个打开齐先生的核桃房。要喂给鹦鹉才算解锁，别只攒在背包里。'},
+      {t:'火山地牢第 10 层有锻造台', when:'上岛之后', w:'用火山晶石和宝石给工具附魔、加属性，是后期把工具拉满的唯一途径。地牢共 10 层，岩浆河用喷壶浇水铺路过。'},
+      {t:'铱矿去骷髅洞穴刷', when:'拿到骷髅钥匙后', w:'先去矿洞 120 层拿钥匙。骷髅洞穴越深铱矿越多，炸弹 + 咖啡是标配，一趟能刷几十个。'},
+      {t:'鱼塘养鲟鱼，鱼籽进罐头瓶做鱼籽酱', when:'中期起', w:'鲟鱼鱼籽做成鱼籽酱 500g 一个，比直接卖鲟鱼 200g 划算得多，而且不用天天管。'},
+      {t:'长期目标：7 颗星之果实、结婚、黄金时钟', when:'长期', w:'星之果实散在各处（矿洞 100 层、下水道、博物馆全捐齐、展览会等），每颗永久 +体力上限。黄金时钟 1000 万 g，能停掉围栏腐烂和杂草。'}
     ]
   }
 ];
@@ -833,14 +884,14 @@ const FLOW = [
    ============================================================ */
 const LS_KEY = 'sdv_guide_v1';
 const state = {
-  season:'春', day:1, tab:'now',
+  year:1, season:'春', day:1, tab:'now',
   checks:{}, itemQ:'', itemCat:'全部', itemSub:'全部', itemTag:'全部'
 };
 
 function save(){
   try{
     localStorage.setItem(LS_KEY, JSON.stringify({
-      season:state.season, day:state.day, tab:state.tab, checks:state.checks
+      year:state.year, season:state.season, day:state.day, tab:state.tab, checks:state.checks
     }));
   }catch(e){}
 }
@@ -849,11 +900,33 @@ function load(){
     const raw = localStorage.getItem(LS_KEY);
     if(!raw) return;
     const o = JSON.parse(raw);
+    if(o.year) state.year = o.year;
     if(o.season) state.season = o.season;
     if(o.day) state.day = o.day;
     if(o.tab) state.tab = o.tab;
     if(o.checks) state.checks = o.checks;
   }catch(e){}
+}
+
+/* ---- 今年第几天（1–112），1 = 春 1 日 ---- */
+const DYS = 28; // 每季 28 天
+function dayOfYear(){ return SEASONS.indexOf(state.season) * DYS + state.day; }
+function setDayOfYear(n){
+  n = Math.max(1, Math.min(112, Math.round(n) || 1));
+  const i = Math.min(3, Math.floor((n - 1) / DYS));
+  state.season = SEASONS[i];
+  state.day = n - i * DYS;
+}
+function dateText(){ return `${state.season} ${state.day} 日`; }
+
+/* 顶栏与内部状态对齐 */
+function syncTop(){
+  const di = $('#dayInput');
+  if(di && document.activeElement !== di) di.value = dayOfYear();
+  const dc = $('#dayCalc');
+  if(dc) dc.textContent = dateText();
+  const ys = $('#yearSel');
+  if(ys && document.activeElement !== ys) ys.value = String(state.year);
 }
 
 const $ = s => document.querySelector(s);
@@ -938,15 +1011,17 @@ function switchPage(){
    ============================================================ */
 function headline(){
   const s = state.season, d = state.day;
+  if(state.year > 1) return {t:'温室和姜岛随便种，重心转到上古水果和铱矿', k:`${yearText()} · 季节阶段已经过完`,
+    d:'到了这一年，季节基本不限制你了——温室和姜岛的地都不看季节。钱靠上古水果酿果酒，材料靠骷髅洞穴刷铱矿，工具靠火山锻造台附魔。'};
   if(s==='春'){
     if(d<=5)  return {t:'开地、种防风草、去海滩领鱼竿', k:'春 1–5 · 开局',
       d:'先把房子周围清出 20–30 格，种下防风草。然后去海滩找威利拿免费的竹鱼竿——钓鱼是前期来钱最快的方式。'};
-    if(d<=12) return {t:'攒够 2000g 升背包，其余的钱全部留着', k:'春 6–12 · 憋钱期',
-      d:'这周唯一的理财目标：杂货店 2000g 把背包从 12 格升到 24 格。剩下的钱一分都别花，13 号要买草莓种子。'};
+    if(d<=12) return {t:'先把 13 号的草莓种子钱留够，剩下的再升背包', k:'春 6–12 · 憋钱期',
+      d:'草莓一年只有 13 号这一天能买，背包随时都能升——钱不够时永远先保草莓（20 包 = 2000g）。留够之后再花 2000g 把背包从 12 格升到 24 格。'};
     if(d===13)return {t:'今天蛋蛋节：把身上的钱全买草莓种子，晚上回家就种', k:'春 13 · 全年唯一机会',
       d:'草莓种子 100g 一包，一年只有这一天能买。草莓 8 天熟、之后每 4 天收一次，是春季最赚的作物。买完别拖到第二天再种。'};
-    if(d<=20) return {t:'草莓在收了。把浇水壶升到铜级，然后升镐子', k:'春 14–20 · 升级期',
-      d:'铜壶一次浇 3 格，浇水时间直接砍半，这是性价比最高的一次升级。升工具期间工具会离手 2 天，挑下雨天去升。'};
+    if(d<=20) return {t:'草莓在收了。铜壶 → 铜斧 → 铜镐，按这个顺序升', k:'春 14–20 · 升级期',
+      d:'铜壶一次浇 3 格，浇水时间直接砍半，性价比最高。斧头排第二是因为大树桩只有铜斧砍得动，硬木卡着建筑包。升级期间工具离手 2 天，挑下雨天送去。'};
     if(d<=27) return {t:'春季作物各留 1 个交中心，别拖到换季', k:'春 21–27 · 收尾',
       d:'防风草、青豆、花椰菜、土豆各留 1 个，春季采集的 4 样野食也各留 1 个。夏天一到这些就彻底没了，没交要等明年。'};
     return {t:'春季最后一天：该交的收集包今天必须交完', k:'春 28',
@@ -966,7 +1041,7 @@ function headline(){
     return {t:'16 号展览会带金星农产品，然后把社区中心收尾', k:'秋 16–28 · 拿温室',
       d:'社区中心全部完成就能解锁温室，之后任何季节都能种任何作物，这是全年最重要的一个节点。'};
   }
-  if(d<=10) return {t:'地全枯了，先清地，然后一头扎进矿洞', k:'冬 1–10 · 转场',
+  if(d<=10) return {t:'地全枯了（清不清都行），一头扎进矿洞', k:'冬 1–10 · 转场',
     d:'冬天不能种地。矿洞推到 120 层拿骷髅钥匙，之后能去沙漠矿洞挖铱矿。'};
   return {t:'刷材料、升工具、把冬季采集包补齐', k:'冬 11–28 · 备料',
     d:'冬天时间最多，正好用来把工具全升到金级，顺手把第二年要用的木材、石头、铜铁锭都囤好。'};
@@ -1012,9 +1087,25 @@ function renderNow(){
   html += `<p style="font-size:13px;color:#5f4c3a;line-height:1.85">${esc(hl.d)}</p>`;
   html += `</div>`;
 
-  html += `<div class="note small" style="margin-bottom:16px">
-    上面的建议按<b>第一年</b>的节奏编排。社区中心做完之后，重心就转到<b>温室和姜岛</b>了 ——
-    见「先做什么」最后一节「第二年及以后」。物品、作物、收集包这几块不受年份影响，一直能用。
+  // ---- 进度定位器 ----
+  const curStage0 = currentStage();
+  const curId0 = currentStageId();
+  html += `<div class="locate">
+    <div class="lt">
+      <b>我现在在哪</b>
+      <span class="now" id="locNow">${esc(yearText())} · ${esc(dateText())} · ${esc(curStage0.tag)} ${esc(curStage0.name)}</span>
+    </div>
+    <div class="rowline">
+      <span class="small muted" style="flex:0 0 auto">今年第</span>
+      <input type="range" id="progRange" min="1" max="112" step="1" value="${dayOfYear()}" aria-label="今年第几天">
+      <span class="small" style="flex:0 0 auto;font-weight:700;min-width:46px;text-align:right"><span id="progNum">${dayOfYear()}</span> 天</span>
+    </div>
+    <div class="stagepick" id="stagePick">
+      ${PICK.map(p=>`<button data-jump="${p.id}" class="${p.id===curId0?'on':''}">${esc(p.l)}<small>${esc(p.s)}</small></button>`).join('')}
+    </div>
+    <div class="small muted" style="margin-top:10px">
+      点阶段直接跳到那一段的第一天。1 = 春 1 日，112 = 冬 28 日；第二年及以后走「阶段 6」。换季、改天数都不会清掉你打的勾。
+    </div>
   </div>`;
 
   html += `<div class="stats" style="margin-bottom:18px">`;
@@ -1118,6 +1209,34 @@ function renderNow(){
 
   box.innerHTML = html;
   bindChecks(box);
+
+  // 进度定位：拖天数
+  const pr = $('#progRange');
+  if(pr){
+    pr.oninput = e=>{
+      setDayOfYear(+e.target.value);
+      const pn = $('#progNum'); if(pn) pn.textContent = dayOfYear();
+      const cs = currentStage();
+      const ln = $('#locNow');
+      if(ln) ln.textContent = `${yearText()} · ${dateText()} · ${cs.tag} ${cs.name}`;
+      const spk = $('#stagePick');
+      if(spk) spk.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.jump === currentStageId()));
+      syncTop(); save();
+    };
+    pr.onchange = ()=>{ renderNow(); };
+  }
+  // 进度定位：点阶段
+  const spk2 = $('#stagePick');
+  if(spk2) spk2.onclick = e=>{
+    const b = e.target.closest('button[data-jump]');
+    if(!b) return;
+    const p = PICK.find(x=>x.id === b.dataset.jump);
+    if(!p) return;
+    state.year = p.y || 1;
+    setDayOfYear(p.d);
+    save(); syncTop(); renderNow();
+  };
+
   const cd = $('#clearDaily');
   if(cd) cd.onclick = ()=>{
     DAILY.forEach((d,i)=>{ delete state.checks['d-'+i]; });
@@ -1128,16 +1247,33 @@ function renderNow(){
 /* ============================================================
    页面：路线图
    ============================================================ */
-function currentStage(){
-  if(state.season === '春'){
-    if(state.day <= 5) return ROADMAP[0];
-    if(state.day <= 13) return ROADMAP[1];
-    if(state.day <= 28) return ROADMAP[2];
-  }
-  if(state.season === '夏') return ROADMAP[3];
-  if(state.season === '秋') return ROADMAP[4];
-  if(state.season === '冬') return ROADMAP[5];
-  return ROADMAP[6];
+/* 季节主线的正确顺序。s6 是「全程并行」，不在这条线里，永远排在最前面。 */
+const SEQ = ['s0','s1','s2','s3','s4','s5','s7'];
+const stageById = id => ROADMAP.find(s => s.id === id);
+
+/* 进度定位：点阶段直接跳到它的第一天（d = 今年第几天） */
+const PICK = [
+  {id:'s0', l:'阶段 0', s:'开局 5 天', d:1},
+  {id:'s1', l:'阶段 1', s:'第一周',    d:6},
+  {id:'s2', l:'阶段 2', s:'春季后半',  d:14},
+  {id:'s3', l:'阶段 3', s:'夏季',      d:29},
+  {id:'s4', l:'阶段 4', s:'秋季',      d:57},
+  {id:'s5', l:'阶段 5', s:'冬季',      d:85},
+  {id:'s7', l:'阶段 6', s:'第二年+',   d:1, y:2}
+];
+const yearText = () => state.year <= 1 ? '第一年' : state.year === 2 ? '第二年' : '第三年+';
+
+function currentStageId(){
+  if(state.year > 1) return 's7';
+  if(state.season === '春') return state.day <= 5 ? 's0' : state.day <= 13 ? 's1' : 's2';
+  if(state.season === '夏') return 's3';
+  if(state.season === '秋') return 's4';
+  return 's5';
+}
+function currentStage(){ return stageById(currentStageId()); }
+function stepNo(id){
+  const i = SEQ.indexOf(id);
+  return i < 0 ? 0 : i + 1;
 }
 function stageProgress(st){
   let done = 0;
@@ -1151,45 +1287,66 @@ function countChecks(){
   return n;
 }
 
+function stageHTML(st, curId, isPar){
+  const p = stageProgress(st);
+  const pct = Math.round(p.done / p.total * 100);
+  const isCur = st.id === curId;
+
+  let h = `<div class="stage${isCur?' cur':''}" id="st-${st.id}">`;
+  h += `<div class="sh">`;
+  h += `<span class="badge ${isPar?'par':(pct===100?'g':'')}">${esc(st.tag)}</span>`;
+  h += `<div style="min-width:0">
+          <h4>${esc(st.name)}${isCur?' <span class="youare">你在这</span>':''}</h4>
+          <div class="sub">${esc(st.sub)}</div>
+        </div>`;
+  h += `<div class="pg">`;
+  if(!isPar) h += `<span class="stepno">第 ${stepNo(st.id)} 步 / 共 ${SEQ.length} 步</span>`;
+  h += `<span data-cnt="${st.id}">${p.done}/${p.total}</span>
+        <div class="pixbar" data-bar="${st.id}">`;
+  st.tasks.forEach((t,i)=>{
+    h += `<i class="${state.checks['r-'+st.id+'-'+i]?'f':''}"></i>`;
+  });
+  h += `</div></div></div>`;
+  h += `<div class="sb">`;
+  h += `<div class="small" style="background:#fdf3dc;border-left:5px solid #d97b34;padding:7px 11px;margin-bottom:6px">
+          <b>这一阶段的目标：</b>${esc(st.goal)}</div>`;
+  st.tasks.forEach((t,i)=>{
+    const id = 'r-'+st.id+'-'+i;
+    const on = !!state.checks[id];
+    h += `<div class="row ${on?'done':''}" data-chk="${id}">
+      <div class="chk ${on?'on':''}"></div>
+      <div class="txt"><b>${t.when?`<span class="when">${esc(t.when)}</span>`:''}${esc(t.t)}</b><span class="why">${esc(t.w)}</span></div>
+    </div>`;
+  });
+  h += `</div></div>`;
+  return h;
+}
+
 function renderRoad(){
   const box = $('#p-road');
+  const curId = currentStageId();
+
   let html = `<div class="card tight">
-    <div class="small" style="line-height:1.8;color:#5f4c3a">
-      按游戏进度分阶段，从上往下做就行。<b>顺手把勾打上</b>，下次打开还在这儿。
-      没到那一步的先看看要提前准备什么——很多坑是提前一个季节埋下的。
+    <div class="small" style="line-height:1.85;color:#5f4c3a">
+      <b>顺序是排过的，从阶段 0 往下做，别跳。</b>每一步都架在上一步的前提上——
+      没升铜斧就砍不动大树桩，没留草莓钱就错过一整年，没清枯株夏天第一天下不了种。
+      每条任务前面橙色小标签是<b>该动手的时间</b>，照着时间走就不会乱。完成一项点一下勾，下次打开还在这儿。
     </div>
   </div>`;
 
-  ROADMAP.forEach(st=>{
-    const p = stageProgress(st);
-    const pct = Math.round(p.done / p.total * 100);
-    html += `<div class="stage">`;
-    html += `<div class="sh">
-      <span class="badge ${pct===100?'g':''}">${esc(st.tag)}</span>
-      <div style="min-width:0">
-        <h4>${esc(st.name)}</h4>
-        <div class="sub">${esc(st.sub)}</div>
-      </div>
-      <div class="pg">
-        <span data-cnt="${st.id}">${p.done}/${p.total}</span>
-        <div class="pixbar" data-bar="${st.id}">`;
-    st.tasks.forEach((t,i)=>{
-      html += `<i class="${state.checks['r-'+st.id+'-'+i]?'f':''}"></i>`;
-    });
-    html += `</div></div></div>`;
-    html += `<div class="sb">`;
-    html += `<div class="small" style="background:#fdf3dc;border-left:5px solid #d97b34;padding:7px 11px;margin-bottom:6px">
-        <b>这一阶段的目标：</b>${esc(st.goal)}</div>`;
-    st.tasks.forEach((t,i)=>{
-      const id = 'r-'+st.id+'-'+i;
-      const on = !!state.checks[id];
-      html += `<div class="row ${on?'done':''}" data-chk="${id}">
-        <div class="chk ${on?'on':''}"></div>
-        <div class="txt"><b>${esc(t.t)}</b><span class="why">${esc(t.w)}</span></div>
-      </div>`;
-    });
-    html += `</div></div>`;
+  html += `<div class="divider">全程并行 · 每个阶段都顺手做</div>`;
+  html += stageHTML(stageById('s6'), curId, true);
+
+  html += `<div class="divider">季节主线 · 严格按顺序</div>`;
+  SEQ.forEach(id=>{
+    const st = stageById(id);
+    if(st) html += stageHTML(st, curId, false);
   });
+
+  html += `<div class="note small" style="margin-top:6px">
+    不确定做到哪一步？在顶部填你游戏里的<b>第 N 天</b>（1 = 春 1 日，112 = 冬 28 日），
+    上面标绿卡片就是你现在的位置。
+  </div>`;
 
   box.innerHTML = html;
   bindChecks(box);
@@ -2481,20 +2638,34 @@ function init(){
   const h = (location.hash || '').replace('#','');
   if(TABS.some(t=>t.id === h)) state.tab = h;
 
-  const sel = $('#seasonSel');
-  sel.innerHTML = SEASONS.map(s=>`<option value="${s}" ${s===state.season?'selected':''}>${s}季</option>`).join('');
-  sel.onchange = e=>{ state.season = e.target.value; save(); switchPage(); };
+  // 第几年
+  const ys = $('#yearSel');
+  ys.value = String(state.year);
+  ys.onchange = e=>{ state.year = +e.target.value || 1; save(); syncTop(); switchPage(); };
 
+  // 今年第几天（1–112），和 季节/日 双向换算
   const di = $('#dayInput');
-  di.value = state.day;
+  di.value = dayOfYear();
   const commit = v=>{
-    v = Math.max(1, Math.min(28, parseInt(v,10) || 1));
-    state.day = v;
-    save(); switchPage();
+    setDayOfYear(parseInt(v,10) || 1);
+    syncTop(); save(); switchPage();
   };
-  di.onchange = e=>{ e.target.value = Math.max(1, Math.min(28, parseInt(e.target.value,10) || 1)); commit(e.target.value); };
-  di.oninput = e=>{ const v = parseInt(e.target.value,10); if(!isNaN(v) && v>=1 && v<=28) commit(v); };
-  di.onblur = e=>{ e.target.value = state.day; };
+  di.onchange = e=>{ commit(e.target.value); e.target.value = dayOfYear(); };
+  di.oninput = e=>{
+    const v = parseInt(e.target.value,10);
+    if(!isNaN(v) && v>=1 && v<=112) commit(v);
+  };
+  di.onblur = e=>{ e.target.value = dayOfYear(); };
+
+  // 顶栏实际高度 → navbar 的 sticky 偏移（窄屏顶栏会换行）
+  const tb = document.querySelector('.topbar');
+  const setH = ()=>{
+    if(!tb) return;
+    document.documentElement.style.setProperty('--tb-h', tb.offsetHeight + 'px');
+  };
+  setH();
+  window.addEventListener('resize', setH);
+  if(window.ResizeObserver) new ResizeObserver(setH).observe(tb);
 
   renderNav();
   switchPage();
