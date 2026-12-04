@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>星露谷 · 第一年指南</title>
+<title>星露谷 · 全流程攻略</title>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <style>
 :root{
@@ -313,8 +313,8 @@ footer p{font-size:11.5px;color:#9b8b76;line-height:1.9}
     <div class="brand">
       <div class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div>
-        <h1>星露谷 · 第一年指南</h1>
-        <p>先做什么 · 东西怎么处理</p>
+        <h1>星露谷 · 全流程攻略</h1>
+        <p>从第一天玩到后期 · 先做什么 · 东西怎么处理</p>
       </div>
     </div>
     <div class="daybox">
@@ -341,7 +341,7 @@ footer p{font-size:11.5px;color:#9b8b76;line-height:1.9}
 <footer>
   <p>数据参考《星露谷物语》1.6 版 Wiki，售价均为普通品质的默认值（不含技能加成）。<br>
   游戏有版本差异，遇到对不上的地方以游戏内为准。勾选进度保存在本机浏览器里。</p>
-  <p style="margin-top:10px">D:\AI\stardew valley\index.html</p>
+  <p style="margin-top:10px">覆盖第一年到后期 · 单文件离线可用 · 进度只存本地</p>
 </footer>
 
 <script>
@@ -726,6 +726,20 @@ const ROADMAP = [
       {t:'早点买鱼熏制器配方（10000g，威利鱼店）', w:'一台机器就能让所有鱼价翻倍，还保留品质。材料要硬木 10 + 海果冻/河果冻/洞穴果冻各 1。如果你经常钓鱼，这是回本最快的投资。'},
       {t:'别把东西随手卖掉', w:'新手最大的坑。不确定的东西先塞箱子，等确定不需要了再卖。'}
     ]
+  },
+  {
+    id:'s7', tag:'阶段 7', name:'第二年及以后', sub:'社区中心结束 · 这游戏才开始变富',
+    goal:'修好温室和姜岛，把上古水果铺满，铱制工具拉满',
+    tasks:[
+      {t:'温室修好后，第一件事是种上古水果', w:'温室内部 12×10 块地，不受季节限制、不用稻草人、换季不枯。上古水果 28 天长成，之后每 7 天结一次，酿成果酒 1650g 一瓶，是长期收益最高的作物。'},
+      {t:'去威利鱼店里屋，捐材料修船', w:'社区中心六个房间做完（或 Joja 申请书全买完），威利会寄信来。修船要 200 硬木 + 5 电池组 + 5 铱锭，之后每次 1000g 坐船去姜岛。'},
+      {t:'姜岛农场当第二个温室用', w:'姜岛作物同样不受季节影响，而且没有乌鸦。种杨桃、菠萝这类高价作物，或者干脆全种上古水果。'},
+      {t:'金核桃是姜岛的主线货币，全岛 130 个', w:'10 个赶走海龟解锁西部、20 个翻新农舍（能在岛上过夜）、100 个打开齐先生的核桃房。要喂给鹦鹉才算解锁，别只攒在背包里。'},
+      {t:'火山地牢第 10 层有锻造台', w:'用火山晶石和宝石给工具附魔、加属性，是后期把工具拉满的唯一途径。地牢共 10 层，岩浆河要用喷壶浇水铺路过。'},
+      {t:'铱矿去骷髅洞穴刷', w:'先去矿洞 120 层拿钥匙。骷髅洞穴越深铱矿越多，炸弹 + 咖啡是标配，一趟能刷几十个。'},
+      {t:'鱼塘养鲟鱼，鱼籽做鱼籽酱', w:'鲟鱼鱼籽进罐头瓶做成鱼籽酱 500g 一个，比直接卖鲟鱼 200g 划算得多，而且不用天天管。'},
+      {t:'长期目标：星之果实、结婚、黄金时钟', w:'星之果实散在各处（矿洞 100 层、下水道、博物馆全捐齐等），黄金时钟 1000 万 g 能停掉围栏腐烂和杂草。不着急，慢慢来。'}
+    ]
   }
 ];
 
@@ -982,6 +996,11 @@ function renderNow(){
   html += `<div style="font-size:17.5px;font-weight:700;line-height:1.5;margin:8px 0 10px">${esc(hl.t)}</div>`;
   html += `<p style="font-size:13px;color:#5f4c3a;line-height:1.85">${esc(hl.d)}</p>`;
   html += `</div>`;
+
+  html += `<div class="note small" style="margin-bottom:16px">
+    上面的建议按<b>第一年</b>的节奏编排。社区中心做完之后，重心就转到<b>温室和姜岛</b>了 ——
+    见「先做什么」最后一节「第二年及以后」。物品、作物、收集包这几块不受年份影响，一直能用。
+  </div>`;
 
   html += `<div class="stats" style="margin-bottom:18px">`;
   html += `<div class="stat"><div class="k">本季剩余</div><div class="v">${left}<span class="u">天</span></div></div>`;
