@@ -278,6 +278,64 @@ td .maybe{color:var(--orange);font-weight:700}
 details.qd{border-top:1px dashed #d8c6a4;margin-top:10px;padding-top:8px}
 details.qd summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#6b563f;padding:2px 0}
 .qtag{font-size:10.5px;font-weight:700;color:#fff;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.qreset{font-family:inherit;font-size:11.5px;font-weight:700;color:#8b4a19;cursor:pointer;
+  background:#fdf3dc;border:2px solid #d9a15c;padding:3px 9px;margin-left:8px}
+.qreset[hidden]{display:none}
+.prsub{display:block;font-size:10.5px;color:#a3937d;text-align:right;margin-top:1px}
+
+/* 卡片自带星级按钮：只改这一张卡，不动全局默认 */
+.qrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px;padding-top:7px;border-top:1px dashed #e2d6bb}
+.qrow .ql{font-size:10.5px;color:#8b7a66;white-space:nowrap}
+.qmini{display:flex;gap:3px}
+.qmini button{
+  font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;line-height:1.5;
+  border:2px solid #ddd0b4;background:#fff;padding:1px 7px;color:#7a6852;white-space:nowrap;
+}
+.qmini button:hover{background:#fdf8ec}
+.qmini button.on{background:#fdf3dc;border-color:var(--qc);color:#7a4a1c;box-shadow:2px 2px 0 #e8c48f}
+.qrow .qst{font-size:10.5px;color:#8b7a66;margin-left:auto;white-space:nowrap}
+.qrow .qst.own{color:#b25a19;font-weight:700}
+.qrow .qr{font-family:inherit;font-size:10.5px;color:#8b7a66;cursor:pointer;
+  background:none;border:0;padding:1px 2px;text-decoration:underline}
+.qrow.nostar{opacity:.72}
+
+/* ---------- 进度档案面板 ---------- */
+.pfbtn{font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;color:#f6ecd8;
+  background:#7a5636;border:2px solid #f2d98d;padding:3px 8px;white-space:nowrap}
+.pfbtn:hover{background:#95693f}
+.pfmask{position:fixed;inset:0;z-index:200;background:rgba(43,29,18,.62);
+  display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+.pfmask[hidden]{display:none}
+.pfpanel{background:#fffdf6;border:3px solid var(--line);box-shadow:8px 8px 0 rgba(43,29,18,.3);
+  width:min(660px,100%);max-height:calc(100vh - 48px);overflow-y:auto}
+.pfhead{display:flex;align-items:center;gap:10px;background:#efe2c8;border-bottom:3px solid var(--line);
+  padding:10px 14px;position:sticky;top:0;z-index:1}
+.pfhead b{font-size:15px;letter-spacing:.5px}
+.pfhead span{font-size:11.5px;color:#8b7a66}
+.pfhead button{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  background:#fff;border:2px solid var(--line);padding:3px 10px}
+.pfbody{padding:14px}
+.pfwhy{font-size:12.5px;line-height:1.85;color:#5f4c3a;background:#eef4e6;
+  border-left:5px solid var(--green);padding:8px 11px;margin:0 0 12px}
+.pfwhy b{color:#2f5c22}
+.pfsec{font-size:12.5px;font-weight:700;color:#6b563f;border-bottom:1px dashed #d8c6a4;
+  padding-bottom:4px;margin:16px 0 8px}
+.pfrow{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.pfrow label{font-size:12px;color:#8b7a66;white-space:nowrap}
+.pfbody select,.pfbody input[type=text],.pfbody textarea{
+  font-family:inherit;font-size:12.5px;color:#4a3423;background:#fff;
+  border:2px solid #ddd0b4;padding:4px 7px;outline:none;min-width:0}
+.pfbody select:focus,.pfbody input:focus,.pfbody textarea:focus{border-color:#c8971f}
+.pfbody input[type=text]{flex:1;min-width:130px}
+.pfbody textarea{width:100%;box-sizing:border-box;height:88px;resize:vertical;
+  font-family:ui-monospace,Consolas,monospace;font-size:11px;line-height:1.5;word-break:break-all}
+.pfbtn2{font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;color:var(--ink);
+  background:#f6ecd8;border:2px solid #d8c6a4;padding:4px 10px;white-space:nowrap}
+.pfbtn2:hover{background:#fdf3dc}
+.pfbtn2.warn{color:#8e3a33;border-color:#e2c4c0;background:#fbe5e3}
+.pfbody .small{font-size:11.5px;color:#8b7a66;line-height:1.7;margin:0 0 8px}
+.pfmsg{font-size:12px;line-height:1.6;min-height:18px;color:#8e3a33;margin-top:6px}
+.pfmsg.ok{color:#2f5c22}
 
 /* ---------- 筛选条 ---------- */
 .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
@@ -403,6 +461,7 @@ footer p{font-size:11.5px;color:#9b8b76;line-height:1.9}
       <input type="number" id="dayInput" min="1" max="112" value="1" title="今年第几天：1 = 春 1 日，112 = 冬 28 日">
       <span class="lbl">天</span>
       <span class="daycalc" id="dayCalc">春 1 日</span>
+      <button class="pfbtn" id="pfBtn" title="进度档案：多人共用、备份、导入导出">档案</button>
     </div>
   </div>
 </div>
@@ -428,9 +487,18 @@ footer p{font-size:11.5px;color:#9b8b76;line-height:1.9}
 <footer>
   <p>数据参考《星露谷物语》1.6 版 Wiki，标注的售价均为<b>普通品质</b>默认值（不含技能加成）。
   在「东西怎么处理」页顶部可以选银 / 金 / 铱星，收益会按 ×1.25 / ×1.5 / ×2 重新计算。<br>
-  游戏有版本差异，遇到对不上的地方以游戏内为准。勾选进度与星级选择都保存在本机浏览器里。</p>
-  <p style="margin-top:10px">覆盖第一年到后期 · 单文件离线可用 · 进度只存本地</p>
+  游戏有版本差异，遇到对不上的地方以游戏内为准。</p>
+  <p style="margin-top:10px"><b>进度只存在你自己这台设备的浏览器里</b>：别人打开同一个链接看到的是他自己那份，
+  互相看不到也改不了对方。同一台电脑多人共用，用顶栏「档案」各建一份。</p>
+  <p style="margin-top:10px">覆盖第一年到后期 · 单文件离线可用 · 无账号、无服务器、无同步</p>
 </footer>
+
+<div class="pfmask" id="pfMask" hidden>
+  <div class="pfpanel">
+    <div class="pfhead"><b>进度档案</b><span id="pfTitle"></span><button id="pfClose">关闭</button></div>
+    <div class="pfbody" id="pfBody"></div>
+  </div>
+</div>
 
 <script>
 /* ============================================================
@@ -964,33 +1032,154 @@ const FLOW = [
 /* ============================================================
    状态与工具
    ============================================================ */
-const LS_KEY = 'sdv_guide_v1';
+const LS_KEY  = 'sdv_guide_v1';      // 旧版单档数据，仅用于迁移
+const PF_KEY  = 'sdv_profiles_v1';   // 档案清单：{current, list}
+const dataKey = n => 'sdv_data_v1::' + n;
+
 const state = {
   year:1, season:'春', day:1, tab:'now',
   checks:{}, itemQ:'', itemCat:'全部', itemSub:'全部', itemTag:'全部',
-  quality:0   // 0 普通 / 1 银 / 2 金 / 3 铱，只影响「东西怎么处理」页的收益对比
+  quality:0,    // 默认星级：0 普通 / 1 银 / 2 金 / 3 铱
+  itemQual:{}   // 单卡覆盖：物品名 -> 星级，只影响这一张卡
 };
 
-function save(){
+/* ------------------------------------------------------------
+   进度档案：同一台设备/浏览器里多人共用时各存一份，互不覆盖。
+   页面本身是纯静态的，localStorage 天然按「设备 + 浏览器 + 域名」隔离，
+   别人打开同一个链接拿到的是他自己那份空白进度。
+   ------------------------------------------------------------ */
+let profile = '我的档';
+let PF = null;
+
+function getPF(){
+  if(PF) return PF;
   try{
-    localStorage.setItem(LS_KEY, JSON.stringify({
-      year:state.year, season:state.season, day:state.day, tab:state.tab,
-      checks:state.checks, quality:state.quality
-    }));
+    const o = JSON.parse(localStorage.getItem(PF_KEY) || 'null');
+    if(o && Array.isArray(o.list) && o.list.length){ PF = o; return PF; }
   }catch(e){}
+  PF = {current:'我的档', list:['我的档']};
+  return PF;
+}
+function putPF(){ try{ localStorage.setItem(PF_KEY, JSON.stringify(PF)); }catch(e){} }
+
+function snapshot(){
+  return {
+    year:state.year, season:state.season, day:state.day, tab:state.tab,
+    checks:state.checks, quality:state.quality, itemQual:state.itemQual
+  };
+}
+function save(){
+  const p = getPF();
+  p.current = profile;
+  if(!p.list.includes(profile)) p.list.push(profile);
+  putPF();
+  try{ localStorage.setItem(dataKey(profile), JSON.stringify(snapshot())); }catch(e){}
+}
+function resetState(){
+  state.year=1; state.season='春'; state.day=1; state.tab='now';
+  state.checks={}; state.itemQ=''; state.itemCat='全部'; state.itemSub='全部'; state.itemTag='全部';
+  state.quality=0; state.itemQual={};
+}
+function applyData(o){
+  if(!o || typeof o !== 'object') return;
+  resetState();
+  if(o.year) state.year = o.year;
+  if(o.season) state.season = o.season;
+  if(o.day) state.day = o.day;
+  if(o.tab) state.tab = o.tab;
+  if(o.checks && typeof o.checks === 'object') state.checks = o.checks;
+  if(typeof o.quality === 'number' && o.quality >= 0 && o.quality <= 3) state.quality = o.quality;
+  if(o.itemQual && typeof o.itemQual === 'object') state.itemQual = o.itemQual;
 }
 function load(){
+  // 旧版单档数据迁移到「我的档」，老用户打开后进度不会丢
   try{
-    const raw = localStorage.getItem(LS_KEY);
-    if(!raw) return;
-    const o = JSON.parse(raw);
-    if(o.year) state.year = o.year;
-    if(o.season) state.season = o.season;
-    if(o.day) state.day = o.day;
-    if(o.tab) state.tab = o.tab;
-    if(o.checks) state.checks = o.checks;
-    if(typeof o.quality === 'number' && o.quality >= 0 && o.quality <= 3) state.quality = o.quality;
+    if(!localStorage.getItem(dataKey('我的档')) && localStorage.getItem(LS_KEY))
+      localStorage.setItem(dataKey('我的档'), localStorage.getItem(LS_KEY));
   }catch(e){}
+  const p = getPF();
+  profile = p.list.includes(p.current) ? p.current : '我的档';
+  try{
+    const raw = localStorage.getItem(dataKey(profile));
+    if(raw) applyData(JSON.parse(raw));
+  }catch(e){}
+}
+
+/* ---- 档案操作 ---- */
+function afterProfileChange(){
+  save(); syncTop(); renderNav(); switchPage(); renderPF();
+}
+function switchProfile(name){
+  if(!name || name === profile || !getPF().list.includes(name)) return '';
+  save();                                  // 先把当前档存好
+  profile = name;
+  try{
+    const raw = localStorage.getItem(dataKey(name));
+    if(raw) applyData(JSON.parse(raw)); else resetState();
+  }catch(e){ resetState(); }
+  afterProfileChange();
+  return '';
+}
+function newProfile(rawName, copy){
+  const name = String(rawName || '').trim().slice(0,16);
+  if(!name) return '先填个名字';
+  if(getPF().list.includes(name)) return '已经有同名档案了';
+  const data = copy ? snapshot() : null;
+  save();
+  getPF().list.push(name);
+  profile = name;
+  if(data) applyData(data); else resetState();
+  afterProfileChange();
+  return '';
+}
+function renameProfile(rawName){
+  const name = String(rawName || '').trim().slice(0,16);
+  if(!name || name === profile) return '填个不一样的新名字';
+  if(getPF().list.includes(name)) return '已经有同名档案了';
+  const data = snapshot(), old = profile;
+  getPF().list = getPF().list.map(x => x === old ? name : x);
+  profile = name;
+  try{ localStorage.removeItem(dataKey(old)); }catch(e){}
+  putPF(); applyData(data);
+  afterProfileChange();
+  return '';
+}
+function deleteProfile(){
+  if(profile === '我的档') return '默认档案不能删';
+  const p = getPF();
+  p.list = p.list.filter(x => x !== profile);
+  try{ localStorage.removeItem(dataKey(profile)); }catch(e){}
+  profile = '我的档';
+  putPF();
+  try{
+    const raw = localStorage.getItem(dataKey(profile));
+    if(raw) applyData(JSON.parse(raw)); else resetState();
+  }catch(e){ resetState(); }
+  afterProfileChange();
+  return '';
+}
+function clearProfile(){
+  resetState();
+  afterProfileChange();
+  return '';
+}
+function exportText(){ return JSON.stringify({v:1, name:profile, data:snapshot()}); }
+function importProfile(txt){
+  let o;
+  try{ o = JSON.parse(txt); }catch(e){ return '这串内容不是有效的 JSON'; }
+  const data = (o && o.data) ? o.data : o;
+  if(!data || typeof data !== 'object' || (!data.checks && typeof data.year === 'undefined'))
+    return '内容不像攻略进度，检查有没有复制全';
+  let name = (String((o && o.name) || '导入的档').trim().slice(0,12) || '导入的档') + '（导入）';
+  const base = name;
+  let i = 2;
+  while(getPF().list.includes(name)) name = base + i++;
+  save();
+  getPF().list.push(name);
+  profile = name;
+  applyData(data);
+  afterProfileChange();
+  return '';
 }
 
 /* 品质（星级）：售价倍率 1 / 1.25 / 1.5 / 2
@@ -1685,12 +1874,15 @@ function renderItems(){
   /* 品质选择器：选完直接重算下面所有收益对比 */
   const qsel = state.quality;
   html += `<div class="card" id="qcard">
-    <h2>你手里这个是几星？</h2>
-    <div class="small" style="color:#9b8a74;margin:-6px 0 0">选一下，下面所有收益会跟着重算。</div>
+    <h2>默认按几星算？</h2>
+    <div class="small" style="color:#9b8a74;margin:-6px 0 0">
+      这是<b>默认值</b>。下面每张物品卡片都有自己的星级按钮，可以单独改，<b>只影响那一张</b>，不用来回跑上来切。
+    </div>
     <div class="qbar" id="qBar">
       ${QUAL.map((x,i)=>`<button class="qchip ${i===qsel?'on':''}" data-q="${i}" style="--qc:${x.c}">
         <b>${x.n}</b><i>${x.s || '无星'}</i><em>售价 ×${x.m}</em></button>`).join('')}
     </div>
+    <button class="qreset" id="qResetAll" hidden>全部恢复默认</button>
     <div class="qsum" id="qSum"></div>
 
     <details class="qd" open><summary>为什么星级会改变处理方式（4 条规则）</summary>
@@ -1787,11 +1979,13 @@ function renderItems(){
     const b = e.target.closest('[data-q]');
     if(!b) return;
     state.quality = +b.dataset.q;
+    state.itemQual = {};   // 换默认值就清掉所有单卡设定，避免看起来「点了没反应」
     save();
     document.querySelectorAll('#qBar .qchip').forEach(x=>x.classList.toggle('on', +x.dataset.q === state.quality));
     paintQSum();
     paintItems();
   };
+  $('#qResetAll').onclick = ()=>{ state.itemQual = {}; save(); paintItems(); };
   paintQSum();
   renderCatBars();
   paintItems();
@@ -1802,11 +1996,11 @@ function paintQSum(){
   const el = $('#qSum');
   if(!el) return;
   const Q = QUAL[state.quality];
-  el.innerHTML = `当前按 <b>${Q.n} ${Q.s || ''}</b> 计算：
+  el.innerHTML = `默认按 <b>${Q.n} ${Q.s || ''}</b> 计算：
     <b>直接卖 = 基础价 ×${Q.m}</b>、<b>熏鱼 = 基础价 ×2 ×${Q.m}</b>；
     生鱼片固定 75g，罐头瓶 / 小桶 / 奶酪机等产物<b>价格不变</b>（加工丢品质）；
     送礼好感 ×${Q.g}（只对「喜欢 / 最爱」生效）。
-    ${state.quality === 0 ? '切到银 / 金 / 铱星，下面每条的绿色最优项会重新算。' : ''}`;
+    <b>每张卡片能单独改星级</b>，改完只重算那一条，别的一张都不动。`;
 }
 
 /* 统计每个一级 / 二级分类下有多少条 */
@@ -1939,79 +2133,138 @@ function paintItems(){
     const head = b.s
       ? `<div class="grp"><b>${esc(b.s)}</b><span>${esc(SUBDESC[b.s] || '')}${SUBDESC[b.s]?' · ':''}${b.items.length} 条</span></div>`
       : '';
-    return head + b.items.map(it=>{
-    const tags = it.t.map(t=>{
-      const cfg = ITEM_TAGS[t];
-      return cfg ? `<span class="tag ${cfg.c}">${cfg.w}</span>` : '';
-    }).join('');
+    return head + b.items.map(itemHTML).join('');
+  }).join('');
 
-    const price = it.pt || (it.p ? `${it.p}g` : '—');
+  updateQResetAll();
 
-    /* 收益对比：按当前星级换算，绿色 = 该星级下最划算 */
-    let altHtml = '', flipHtml = '', qnoteHtml = '';
-    if(it.alts && it.alts.length > 1){
-      const qi = state.quality;
-      const vals = it.alts.map(a => altVal(a, qi));
-      const nums = vals.filter(v => typeof v === 'number');
-      const max = Math.max.apply(null, nums);
-      const baseVals = it.alts.map(a => altVal(a, 0));
-      const baseMax = Math.max.apply(null, baseVals.filter(v => typeof v === 'number'));
-      const bestNow  = it.alts.find((a,i)=>vals[i] === max);
-      const bestBase = it.alts.find((a,i)=>baseVals[i] === baseMax);
+  /* 卡片上的星级按钮：只重画这一张卡，不整页重绘，滚动位置不丢 */
+  list.onclick = e => {
+    const card = e.target.closest('.item');
+    if(!card) return;
+    const qiBtn = e.target.closest('[data-qi]');
+    const rsBtn = e.target.closest('[data-qreset]');
+    if(!qiBtn && !rsBtn) return;
+    const name = card.dataset.iname;
+    const it = allItems().find(x => x.n === name);
+    if(!it) return;
+    if(qiBtn) state.itemQual[name] = +qiBtn.dataset.qi;
+    else delete state.itemQual[name];
+    save();
+    card.outerHTML = itemHTML(it);
+    updateQResetAll();
+  };
+}
 
-      // 鱼的注解是按普通品质写死的，换星级后要重算，否则「亏 Xg」会是错的
-      const noteOf = (a, i) => {
-        if(it.c === '鱼' && qi > 0){
-          if(a[0] === '生鱼片') return max > 75 ? '亏 ' + (max - 75) + 'g' : '这条最值';
-          if(a[0] === '熏鱼')   return vals[i] < 75 ? '不如生鱼片' : '熏制器 +1 煤';
-        }
-        return a[2];
-      };
+/* 游戏里固定不会出星级的类别：矿石、古物、建材 / 种子 / 料理等 */
+const NOSTAR_CATS = ['矿物','古物','材料','其他'];
+function canStar(it){
+  // 有明确基础价、且属于游戏里会出星级的类别（传说之鱼也带星级）
+  return typeof it.p === 'number' && it.p > 0 && !NOSTAR_CATS.includes(it.c);
+}
+/* 每张卡自己的星级：没单独设过就用全局默认值 */
+function qOf(it){
+  const v = state.itemQual[it.n];
+  return (typeof v === 'number' && v >= 0 && v <= 3) ? v : state.quality;
+}
+function updateQResetAll(){
+  const b = $('#qResetAll');
+  if(!b) return;
+  const n = Object.keys(state.itemQual).length;
+  b.hidden = n === 0;
+  b.textContent = '全部恢复默认（' + n + ' 条单独设定）';
+}
 
-      altHtml = '<div class="alts">' + it.alts.map((a,i)=>{
-        const k = a[0], v = vals[i], note = noteOf(a, i);
-        let cls = 'alt';
-        if(v === max) cls = 'alt best';
-        else if(k === '生鱼片' && max > 75) cls = 'alt bad';
-        return `<div class="${cls}"><span>${esc(k)}</span><b>${v ? v+'g' : '—'}</b>${note ? `<i>${esc(note)}</i>` : ''}</div>`;
-      }).join('') + '</div>';
+function itemHTML(it){
+  const qi = qOf(it);
+  const own = state.itemQual[it.n] != null;
+  const Q = QUAL[qi];
+  const hasAlts = it.alts && it.alts.length > 1;
 
-      // 星级导致最优解换人：明确告诉用户别照抄文字建议
-      if(qi > 0 && bestNow && bestBase && bestNow[0] !== bestBase[0]){
-        const gain = max - altVal(bestBase, qi);
-        flipHtml = `<div class="qflip"><b>⚠ ${qName()}时结论反过来了</b>：普通品质该「${esc(bestBase[0])}」，
-          现在该「${esc(bestNow[0])}」${gain > 0 ? `，多赚 ${gain}g` : ''}。
-          看绿色那条，别照下面的文字建议走。</div>`;
-      }
+  const tags = it.t.map(t=>{
+    const cfg = ITEM_TAGS[t];
+    return cfg ? `<span class="tag ${cfg.c}">${cfg.w}</span>` : '';
+  }).join('');
 
-      // 鱼：把「没熏制器时该怎么处理」按星级单独说清
+  let price = it.pt || (it.p ? `${it.p}g` : '—');
+  let prsub = '';
+  if(canStar(it) && qi > 0){
+    price = `${Math.floor(it.p * Q.m)}g`;
+    prsub = `<span class="prsub">无星 ${it.p}g</span>`;
+  }
+
+  /* 每张卡自带的星级按钮 */
+  const qrow = canStar(it)
+    ? `<div class="qrow">
+        <span class="ql">星级</span>
+        <div class="qmini">${QUAL.map((x,i)=>`<button data-qi="${i}" class="${i===qi?'on':''}" style="--qc:${x.c}" title="${x.n}：售价 ×${x.m}">${x.s || '无星'}</button>`).join('')}</div>
+        <span class="qst ${own?'own':''}">${own ? '单独 · '+Q.n : '默认 · '+Q.n}</span>
+        ${own ? '<button class="qr" data-qreset="1">恢复默认</button>' : ''}
+      </div>`
+    : `<div class="qrow nostar"><span class="ql">这类东西固定无星，价格不受星级影响</span></div>`;
+
+  /* 收益对比：按这张卡的星级换算，绿色 = 该星级下最划算 */
+  let altHtml = '', flipHtml = '', qnoteHtml = '';
+  if(hasAlts){
+    const vals = it.alts.map(a => altVal(a, qi));
+    const nums = vals.filter(v => typeof v === 'number');
+    const max = Math.max.apply(null, nums);
+    const baseVals = it.alts.map(a => altVal(a, 0));
+    const baseMax = Math.max.apply(null, baseVals.filter(v => typeof v === 'number'));
+    const bestNow  = it.alts.find((a,i)=>vals[i] === max);
+    const bestBase = it.alts.find((a,i)=>baseVals[i] === baseMax);
+
+    // 鱼的注解是按普通品质写死的，换星级后要重算，否则「亏 Xg」会是错的
+    const noteOf = (a, i) => {
       if(it.c === '鱼' && qi > 0){
-        const raw = altVal(['直接卖', it.p], qi);
-        qnoteHtml = raw > 75
-          ? `<div class="qnote">${qName()} · 没熏制器就<b>直接卖 ${raw}g</b>，别做生鱼片（固定 75g，白亏 ${raw - 75}g）。</div>`
-          : `<div class="qnote">${qName()} · 没熏制器还是做<b>生鱼片 75g</b>（直接卖只有 ${raw}g）。</div>`;
+        if(a[0] === '生鱼片') return max > 75 ? '亏 ' + (max - 75) + 'g' : '这条最值';
+        if(a[0] === '熏鱼')   return vals[i] < 75 ? '不如生鱼片' : '熏制器 +1 煤';
       }
+      return a[2];
+    };
+
+    altHtml = '<div class="alts">' + it.alts.map((a,i)=>{
+      const k = a[0], v = vals[i], note = noteOf(a, i);
+      let cls = 'alt';
+      if(v === max) cls = 'alt best';
+      else if(k === '生鱼片' && max > 75) cls = 'alt bad';
+      return `<div class="${cls}"><span>${esc(k)}</span><b>${v ? v+'g' : '—'}</b>${note ? `<i>${esc(note)}</i>` : ''}</div>`;
+    }).join('') + '</div>';
+
+    // 星级导致最优解换人：明确告诉用户别照抄文字建议
+    if(qi > 0 && bestNow && bestBase && bestNow[0] !== bestBase[0]){
+      const gain = max - altVal(bestBase, qi);
+      flipHtml = `<div class="qflip"><b>⚠ ${Q.n}时结论反过来了</b>：普通品质该「${esc(bestBase[0])}」，
+        现在该「${esc(bestNow[0])}」${gain > 0 ? `，多赚 ${gain}g` : ''}。
+        看绿色那条，别照下面的文字建议走。</div>`;
     }
 
-    // 获取 / 用途
-    const kv = (it.get || it.use) ? `<div class="kv">
-      ${it.get ? `<div><span class="k">获取</span><span class="v">${esc(it.get)}</span></div>` : ''}
-      ${it.use ? `<div><span class="k">用途</span><span class="v">${esc(it.use)}</span></div>` : ''}
-    </div>` : '';
+    // 鱼：把「没熏制器时该怎么处理」按星级单独说清
+    if(it.c === '鱼' && qi > 0){
+      const raw = altVal(['直接卖', it.p], qi);
+      qnoteHtml = raw > 75
+        ? `<div class="qnote">${Q.n} · 没熏制器就<b>直接卖 ${raw}g</b>，别做生鱼片（固定 75g，白亏 ${raw - 75}g）。</div>`
+        : `<div class="qnote">${Q.n} · 没熏制器还是做<b>生鱼片 75g</b>（直接卖只有 ${raw}g）。</div>`;
+    }
+  }
 
-    return `<div class="item">
-      <div class="hd">${ico(it.n)}<div class="nm">${esc(it.n)}</div><div class="pr">${price}</div></div>
-      <div>${tags}</div>
-      ${kv}
-      ${altHtml}
-      ${flipHtml}
-      ${qnoteHtml}
-      <div class="rs${state.quality > 0 && it.alts && it.alts.length > 1 ? ' stale' : ''}">
-        ${state.quality > 0 && it.alts && it.alts.length > 1 ? '<i>下面这段是普通品质的建议，数字按无星算；以绿色那条为准</i>' : ''}${esc(it.r)}
-      </div>
-    </div>`;
-    }).join('');
-  }).join('');
+  const kv = (it.get || it.use) ? `<div class="kv">
+    ${it.get ? `<div><span class="k">获取</span><span class="v">${esc(it.get)}</span></div>` : ''}
+    ${it.use ? `<div><span class="k">用途</span><span class="v">${esc(it.use)}</span></div>` : ''}
+  </div>` : '';
+
+  return `<div class="item" data-iname="${esc(it.n)}">
+    <div class="hd">${ico(it.n)}<div class="nm">${esc(it.n)}</div><div class="pr">${price}${prsub}</div></div>
+    <div>${tags}</div>
+    ${kv}
+    ${qrow}
+    ${altHtml}
+    ${flipHtml}
+    ${qnoteHtml}
+    <div class="rs${qi > 0 && hasAlts ? ' stale' : ''}">
+      ${qi > 0 && hasAlts ? '<i>下面这段是普通品质的建议，数字按无星算；以绿色那条为准</i>' : ''}${esc(it.r)}
+    </div>
+  </div>`;
 }
 
 /* ============================================================
@@ -2879,6 +3132,122 @@ function renderTip(){
   box.innerHTML = html;
 }
 
+/* ---- 档案面板渲染与交互 ---- */
+function pfMsg(t, ok){
+  const m = $('#pfMsg');
+  if(!m) return;
+  m.textContent = t || '';
+  m.className = 'pfmsg' + (ok ? ' ok' : '');
+}
+function renderPF(){
+  const body = $('#pfBody');
+  if(!body) return;
+  const p = getPF();
+  const t = $('#pfTitle'); if(t) t.textContent = '当前：' + profile;
+  const b = $('#pfBtn');   if(b) b.textContent = '档案 · ' + profile;
+
+  body.innerHTML = `
+    <p class="pfwhy"><b>先说清楚：别人改不了你的进度。</b>这个页面是纯静态 HTML，没有账号、没有服务器、没有同步；
+    进度只写在<b>你自己这台设备的这个浏览器</b>里。队友打开同一个链接，看到的是他自己那份空白进度，
+    打勾、改天数、改星级都不会传到你这儿。<br>
+    只有一种情况会共用：<b>同一台电脑 + 同一个浏览器 + 同一个档案</b>。给每个人建一份档案就彻底隔开了。</p>
+
+    <div class="pfsec">切换 / 管理档案</div>
+    <div class="pfrow">
+      <label>当前档案</label>
+      <select id="pfSel">${p.list.map(n=>`<option value="${esc(n)}" ${n===profile?'selected':''}>${esc(n)}</option>`).join('')}</select>
+      <button class="pfbtn2" data-pf="rename">改名</button>
+      <button class="pfbtn2 warn" data-pf="del">删除本档</button>
+      <button class="pfbtn2 warn" data-pf="clear">清空本档进度</button>
+    </div>
+    <div class="pfrow">
+      <input type="text" id="pfNewName" maxlength="16" placeholder="填名字">
+      <button class="pfbtn2" data-pf="new">新建空白档</button>
+      <button class="pfbtn2" data-pf="clone">复制当前档</button>
+    </div>
+    <p class="small">「改名」也用上面这个输入框。默认档案「我的档」不能删除，但可以改名。</p>
+
+    <div class="pfsec">备份 / 把进度发给队友</div>
+    <p class="small">点「导出」得到一串文本，发给对方后他在自己的档案里点「导入」，就会生成一份<b>独立副本</b>：
+    之后你俩各改各的，互不影响。换设备、清浏览器缓存之前也建议先导出留底。</p>
+    <textarea id="pfIO" spellcheck="false" placeholder="导出结果会出现在这里；导入时把对方发来的整串粘进来"></textarea>
+    <div class="pfrow">
+      <button class="pfbtn2" data-pf="export">导出当前档案</button>
+      <button class="pfbtn2" data-pf="copy">复制</button>
+      <button class="pfbtn2" data-pf="download">下载 .json</button>
+      <button class="pfbtn2" data-pf="import">导入为新档案</button>
+    </div>
+    <div class="pfmsg" id="pfMsg"></div>
+    <p class="small" style="margin-top:12px">档案与进度都在浏览器本地存储里。无痕模式、清理网站数据、换浏览器或换设备，
+    本地这份都会丢，重要进度请下载 .json 备份。</p>`;
+}
+
+function bindPF(){
+  const mask = $('#pfMask');
+  if(!mask) return;
+  $('#pfBtn').onclick = ()=>{ renderPF(); mask.hidden = false; };
+  $('#pfClose').onclick = ()=>{ mask.hidden = true; };
+  mask.onclick = e => { if(e.target === mask) mask.hidden = true; };
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') mask.hidden = true; });
+
+  const body = $('#pfBody');
+  body.addEventListener('change', e => {
+    if(e.target.id === 'pfSel'){
+      const n = e.target.value;
+      switchProfile(n);
+      pfMsg('已切换到「' + n + '」，这一份和别人的完全独立。', true);
+    }
+  });
+  body.onclick = e => {
+    const b = e.target.closest('[data-pf]');
+    if(!b) return;
+    const act = b.dataset.pf;
+    const nameEl = $('#pfNewName'), io = $('#pfIO');
+
+    if(act === 'del' || act === 'clear'){
+      if(b.dataset.confirm !== '1'){
+        b.dataset.confirm = '1';
+        const old = b.textContent;
+        b.textContent = '再点一次确认';
+        setTimeout(()=>{ if(b.isConnected){ b.dataset.confirm=''; b.textContent=old; } }, 4000);
+        pfMsg('不可撤销，4 秒内再点一次才生效。');
+        return;
+      }
+      b.dataset.confirm = '';
+    }
+
+    if(act === 'new')        { const r = newProfile(nameEl.value, false); if(r){ pfMsg(r); return; } pfMsg('已新建空白档案并切换过去。', true); }
+    else if(act === 'clone') { const r = newProfile(nameEl.value, true);  if(r){ pfMsg(r); return; } pfMsg('已复制当前进度到新档案，之后两份各改各的。', true); }
+    else if(act === 'rename'){ const r = renameProfile(nameEl.value);     if(r){ pfMsg(r); return; } pfMsg('改名完成。', true); }
+    else if(act === 'del')   { const r = deleteProfile();                 if(r){ pfMsg(r); return; } pfMsg('已删除，切回默认档案。', true); }
+    else if(act === 'clear') { const r = clearProfile();                  if(r){ pfMsg(r); return; } pfMsg('本档进度已清空。', true); }
+    else if(act === 'export'){ io.value = exportText(); pfMsg('已生成，复制或下载即可。', true); }
+    else if(act === 'import'){
+      const r = importProfile(io.value);
+      pfMsg(r || '导入成功，已新建独立档案并切换过去。', !r);
+    }
+    else if(act === 'copy'){
+      if(!io.value){ pfMsg('先点「导出当前档案」'); return; }
+      io.select();
+      let ok = false;
+      try{ ok = document.execCommand('copy'); }catch(err){}
+      if(!ok && navigator.clipboard) navigator.clipboard.writeText(io.value).catch(()=>{});
+      pfMsg('已复制到剪贴板。', true);
+    }
+    else if(act === 'download'){
+      try{
+        const blob = new Blob([exportText()], {type:'application/json'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = '星露谷进度-' + profile + '.json';
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+        pfMsg('已下载备份文件。', true);
+      }catch(err){ pfMsg('下载失败，改用「导出 + 复制」'); }
+    }
+  };
+}
+
 function init(){
   load();
 
@@ -2917,6 +3286,8 @@ function init(){
 
   renderNav();
   switchPage();
+  bindPF();
+  renderPF();
 }
 init();
 </script>
