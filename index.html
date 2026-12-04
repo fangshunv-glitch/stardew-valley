@@ -336,6 +336,11 @@ footer p{font-size:11.5px;color:#9b8b76;line-height:1.9}
   <section class="page" id="p-item"></section>
   <section class="page" id="p-crop"></section>
   <section class="page" id="p-cc"></section>
+  <section class="page" id="p-craft"></section>
+  <section class="page" id="p-skill"></section>
+  <section class="page" id="p-mine"></section>
+  <section class="page" id="p-npc"></section>
+  <section class="page" id="p-spend"></section>
 </div>
 
 <footer>
@@ -890,10 +895,15 @@ function goldPerDay(c){
    ============================================================ */
 const TABS = [
   {id:'now',  label:'现在该干嘛'},
-  {id:'road', label:'先做什么（路线图）'},
+  {id:'road', label:'先做什么'},
   {id:'item', label:'东西怎么处理'},
-  {id:'crop', label:'四季作物表'},
-  {id:'cc',   label:'社区中心清单'}
+  {id:'craft',label:'加工更值钱'},
+  {id:'skill',label:'技能专精'},
+  {id:'mine', label:'矿洞'},
+  {id:'npc',  label:'送礼'},
+  {id:'spend',label:'花钱'},
+  {id:'crop', label:'作物表'},
+  {id:'cc',   label:'社区中心'}
 ];
 
 function renderNav(){
@@ -914,7 +924,7 @@ function switchPage(){
     const p = $('#p-'+t.id);
     if(p) p.className = 'page' + (state.tab===t.id ? ' on' : '');
   });
-  const r = {now:renderNow, road:renderRoad, item:renderItems, crop:renderCrop, cc:renderCC}[state.tab];
+  const r = {now:renderNow, road:renderRoad, item:renderItems, crop:renderCrop, cc:renderCC, craft:renderCraft, skill:renderSkill, mine:renderMine, npc:renderNpc, spend:renderSpend}[state.tab];
   if(r) r();
 }
 
@@ -1758,6 +1768,476 @@ function refreshCounters(id){
 /* ============================================================
    初始化
    ============================================================ */
+/* ============================================================
+   新板块：加工作坊 / 技能专精 / 矿洞 / 村民送礼 / 花钱清单
+   数据来源：biligame 星露谷中文百科 + 英文 Wiki（1.6 版）
+   ============================================================ */
+
+/* ---------- 一、加工作坊 ---------- */
+const EQUIP = [
+  {n:'小桶', v:'必造', lv:'耕种 8 级', mat:'木材 30 · 铜锭 1 · 铁锭 1 · 橡树树脂 1', t:'果酒 7 天 / 果汁 4 天 / 啤酒与淡啤酒 1–2 天',
+   out:'果酒 = 水果价 ×3　果汁 = 蔬菜价 ×2.25　淡啤酒 300　啤酒 200　蜜蜂酒 300',
+   tip:'全游戏最值钱的机器。杨桃、上古水果一条路走到黑。真正卡你的是橡树树脂——前期就得在橡树上挂采集器。'},
+  {n:'罐头瓶', v:'看情况', lv:'耕种 4 级', mat:'木材 50 · 石头 40 · 煤炭 8', t:'果酱 / 腌菜 3 天',
+   out:'果酱 = 水果价 ×2 + 50　腌菜 = 蔬菜价 ×2 + 50　鱼籽酱 500（鲟鱼籽）',
+   tip:'小桶还没解锁时它就是主力。手上水果多得处理不完，它的速度也比小桶快一倍多。'},
+  {n:'木桶', v:'后期再说', lv:'农舍第 3 次升级（地窖）', mat:'木材 20 · 硬木 1', t:'果酒陈酿到铱星约 56 天',
+   out:'铱星果酒 = 果酒价 ×2，等于水果价的 6 倍',
+   tip:'杨桃酒 2250g → 铱星 4500g。地窖里塞满木桶，是最省事的一笔被动收入。'},
+  {n:'脱水机', v:'看情况', lv:'皮埃尔杂货店 10000g 买配方', mat:'木材 30 · 粘土 2 · 火水晶 1', t:'1 天（一次 5 个）',
+   out:'果干 = 水果价 ×1.5 + 5（折成单个）　蘑菇干同理，红蘑菇不能烘',
+   tip:'1.6 新增。单价不如果酱，但它一天吃掉 5 个水果，一天一台出 7.5×单价+25。水果多到处理不完时，它是吞吐量之王。'},
+  {n:'熏鱼机', v:'必造', lv:'威利鱼店 10000g 买配方', mat:'硬木 10 · 海果冻 1 · 河果冻 1 · 洞穴果冻 1', t:'50 分钟',
+   out:'熏鱼 = 鱼价 ×2，保留品质',
+   tip:'钓鱼党的核心。但 38g 以下的鱼（玉黍螺、鳀鱼、鲱鱼、太阳鱼、鲤鱼、蚌）熏完还不如做生鱼片 75g。'},
+  {n:'蛋黄酱机', v:'必造', lv:'耕种 2 级', mat:'木材 15 · 石头 15 · 地晶 1 · 铜锭 1', t:'3 小时',
+   out:'蛋黄酱 190　大鸡蛋 285　鸭蛋黄酱 375　恐龙蛋黄酱 800',
+   tip:'养鸡的第一台机器。蛋直接卖 50–95g，做成蛋黄酱 190g，是前期最稳的翻倍。'},
+  {n:'压酪机', v:'必造', lv:'耕种 6 级', mat:'木材 45 · 石头 45 · 硬木 10 · 铜锭 1', t:'约 3 小时',
+   out:'奶酪 230　大壶牛奶 345　山羊奶酪 400（大瓶 600）',
+   tip:'有牛就造。牛奶 125g → 奶酪 230g，一天两次，几乎纯赚。'},
+  {n:'产油机', v:'看情况', lv:'耕种 8 级', mat:'史莱姆泥 50 · 硬木 20 · 金锭 1', t:'松露油 6 小时',
+   out:'松露油 1065　油 100',
+   tip:'只在你养猪（松露）时才必造。松露 625g → 松露油 1065g，一台机器多赚 440g。'},
+  {n:'织布机', v:'看情况', lv:'耕种 7 级', mat:'木材 60 · 纤维 30 · 松焦油 1', t:'4 小时',
+   out:'布料 470（金星羊毛有 50% 概率出 2 个，铱星必出 2 个）',
+   tip:'养兔子或绵羊才需要。布料还要交社区中心，留 1 个。'},
+  {n:'蜂房', v:'看情况', lv:'耕种 3 级', mat:'木材 40 · 煤炭 8 · 铁锭 1 · 枫糖浆 1', t:'4 天（冬天停产）',
+   out:'野蜂蜜 100　玫瑰仙子蜂蜜 680　虞美人蜂蜜 380　夏季亮片蜂蜜 280',
+   tip:'周围种一圈玫瑰仙子，蜂蜜从 100 跳到 680。摆法比数量重要。'},
+  {n:'树液采集器', v:'必造', lv:'采集 4 级', mat:'木材 40 · 铜锭 2', t:'橡树 7 天 / 枫树 9 天 / 松树 5 天',
+   out:'橡树树脂 150　枫糖浆 200　松焦油 100　神秘糖浆 1000',
+   tip:'小桶要橡树树脂，蜂房要枫糖浆，织布机要松焦油——三台机器都卡在它身上。前期就该把农场里的树全挂满。'},
+  {n:'熔炉', v:'必造', lv:'采矿 1 级', mat:'铜矿石 20 · 石头 25', t:'30 分钟',
+   out:'5 矿石 + 1 煤炭 → 1 锭',
+   tip:'铜锭铁锭金锭全靠它。矿洞挖到的矿石别直接卖，熔成锭再卖，还能升工具。'}
+];
+const EQUIP_MORE = '种子生产器（耕种 9 级，1 个作物换 1–3 颗种子，上古水果扩种全靠它）· 回收机（钓鱼 4 级，垃圾换精炼石英、布料、铁锭）· 煤炭窑（采集 2 级，木材烧成煤炭）· 重型熔炉（采矿精通后解锁，一次 25 矿石 3 煤）';
+
+function renderCraft(){
+  const box = $('#p-craft');
+  let html = '';
+
+  html += `<div class="card">
+    <h2>同样一个水果，四条路的差价</h2>
+    <p class="small" style="color:#5f4c3a;margin-bottom:12px">直接卖永远是最不划算的。但「加工」也不是一条路——贵的水果和便宜的水果，答案完全相反。</p>
+    <div class="tw"><table>
+      <thead><tr><th>处理方式</th><th>蓝莓 50g</th><th>杨桃 750g</th><th>耗时</th><th>一台机器每天能出多少</th></tr></thead>
+      <tbody>
+        <tr><td><b>直接卖</b></td><td class="num">50g</td><td class="num">750g</td><td>立刻</td><td>—</td></tr>
+        <tr><td><b>果干</b>（脱水机）</td><td class="num">80g</td><td class="num">1130g</td><td>1 天 / 5 个</td><td><span class="yes">400g</span></td></tr>
+        <tr><td><b>果酱</b>（罐头瓶）</td><td class="num">150g</td><td class="num">1550g</td><td>3 天 / 1 个</td><td>50g</td></tr>
+        <tr><td><b>果酒</b>（小桶）</td><td class="num">150g</td><td class="num"><span class="yes">2250g</span></td><td>7 天 / 1 个</td><td>21g</td></tr>
+        <tr><td><b>果酒 + 木桶陈酿</b></td><td class="num">—</td><td class="num"><span class="yes">4500g</span></td><td>+56 天</td><td>12g</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note green" style="margin-bottom:0">
+      <b>一句话记住：</b>看你是「水果不够」还是「机器不够」。<br>
+      · <b>水果少、单价高</b>（杨桃、上古水果）→ 进小桶，一个水果就是 3 倍甚至 6 倍。<br>
+      · <b>水果多到处理不完</b>（蓝莓、蔓越莓）→ 进脱水机，一天吃掉 5 个，日均产出高 8 倍。<br>
+      · <b>小桶还没解锁</b> → 全都进罐头瓶，至少也有 2 倍。
+    </div>
+  </div>`;
+
+  html += `<div class="card"><h2>十二台加工设备：怎么来 · 加工什么 · 值不值得造</h2>
+    <div class="items" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">`;
+  EQUIP.forEach(e=>{
+    const cls = e.v==='必造' ? 't-cc' : (e.v==='看情况' ? 't-sell' : 't-keep');
+    html += `<div class="item">
+      <div class="hd"><div class="nm">${esc(e.n)}</div><span class="tag ${cls}">${e.v}</span></div>
+      <div class="kv">
+        <div><span class="k">解锁</span><span class="v">${esc(e.lv)}</span></div>
+        <div><span class="k">材料</span><span class="v">${esc(e.mat)}</span></div>
+        <div><span class="k">产出</span><span class="v">${esc(e.out)}</span></div>
+        <div><span class="k">耗时</span><span class="v">${esc(e.t)}</span></div>
+      </div>
+      <div class="rs">${esc(e.tip)}</div>
+    </div>`;
+  });
+  html += `</div>
+    <div class="note" style="margin-bottom:0">
+      <b>还有这几台，按需造：</b>${esc(EQUIP_MORE)}。<br>
+      <b>机器的时间怎么算：</b>早上 6 点到凌晨 2 点按正常分钟走，凌晨 2 点到 6 点 1 小时算 100 分钟。所以一天的有效加工时间是 1600 分钟——睡前塞料，第二天早上就多出一批。
+    </div>
+  </div>`;
+
+  box.innerHTML = html;
+}
+
+/* ---------- 二、技能与专精 ---------- */
+const SKILLS = [
+  {n:'耕种', sub:'种地、养动物都是它',
+   un:'1 稻草人 · 2 蛋黄酱机 · 3 蜂房 · 4 罐头瓶 · 6 压酪机 · 7 织布机 · 8 小桶 + 产油机 · 9 种子生产器',
+   l5:[{n:'农耕人', e:'所有作物售价 +10%', pick:1, why:'只要你还种地就选它。10 级能接工匠，是全局收益最高的一条线。'},
+       {n:'畜牧人', e:'畜产品售价 +20%', pick:0, why:'纯靠鸡牛赚钱才选。种地流选了会难受。'}],
+   l10:[{n:'工匠', pre:'农耕人', e:'工匠品售价 +40%', pick:1, why:'酒、果酱、奶酪、布料、松露油全部 +40%（油、醋、咖啡除外）。全游戏最值钱的一个专精，没有之一。'},
+        {n:'农业学家', pre:'农耕人', e:'作物生长速度 +10%', why:'多种一茬的量，收益远不如工匠那 40%。'},
+        {n:'鸡舍大师', pre:'畜牧人', e:'鸡舍动物好感更快，孵化时间减半', why:'要配畜牧人，收益有限。'},
+        {n:'牧羊人', pre:'畜牧人', e:'畜棚动物好感更快，羊毛产得更快', why:'同上。'}]},
+  {n:'采矿', sub:'下矿、敲石头',
+   un:'1 樱桃炸弹 · 2 楼梯 · 3 熔炼（铁）· 4 辉石戒指 · 6 炸弹 · 7 熔炼（金）· 8 超级炸弹 · 9 宝石复制机',
+   l5:[{n:'矿工', e:'每个矿点多出 1 块矿石', pick:1, why:'矿石直接多一倍，铜铁金全线受益。'},
+       {n:'地质学家', e:'宝石有 50% 概率成对出现', pick:0, why:'靠卖宝石赚钱才选，前期不如矿石实用。'}],
+   l10:[{n:'勘探者', pre:'矿工', e:'找到煤炭的概率翻倍', pick:1, why:'煤炭是所有机器的燃料，永远不够用。这个专精最能省事。'},
+        {n:'铁匠', pre:'矿工', e:'金属锭售价 +50%', why:'卖锭才用得上，实际玩下来大多数人更需要煤。'},
+        {n:'挖掘者', pre:'地质学家', e:'找到晶球的概率翻倍', why:'晶球要拿去铁匠砸，出矿物和古物，偏收藏流。'},
+        {n:'宝石专家', pre:'地质学家', e:'宝石售价 +30%', why:'钻石、红宝石卖钱流。'}]},
+  {n:'采集', sub:'捡野食、砍树、挂采集器',
+   un:'1 野生种子（春）· 2 煤炭窑 · 4 树液采集器 · 6 避雷针 · 9 野生种子（冬）',
+   l5:[{n:'收集者', e:'采集时 20% 概率拿到双份', pick:1, why:'捡一次顶两次，配合 10 级的植物学家，收益翻倍还不止。'},
+       {n:'护林人', e:'砍树掉落的木材 +25%', pick:0, why:'木材消耗量大才选，盖完房子就不缺了。'}],
+   l10:[{n:'植物学家', pre:'收集者', e:'采集品永远是铱星品质', pick:1, why:'铱星售价是普通的两倍。春天捡的野食直接按双倍卖，还能当高价礼物。'},
+        {n:'追踪者', pre:'收集者', e:'屏幕上显示可采集物的位置', why:'省跑腿，但不加收益。'},
+        {n:'伐木工人', pre:'护林人', e:'所有树都有概率掉硬木', why:'硬木能靠秘密森林和树桩解决，不必占用专精。'},
+        {n:'萃取者', pre:'护林人', e:'树脂类售价 +25%', why:'枫糖浆、橡树树脂、松焦油都受益，挂满树的话还行。'}]},
+  {n:'钓鱼', sub:'钓鱼、蟹笼',
+   un:'2 鱼饵 · 3 蟹笼 · 4 回收机 · 5 高级鱼饵 · 6 鱼饵制造机 · 7 旋式鱼饵 · 8 陷阱浮标 · 9 声纳浮漂',
+   l5:[{n:'渔夫', e:'鱼售价 +25%', pick:1, why:'前期最快来钱的路就是钓鱼，25% 直接进账。'},
+       {n:'捕猎者', e:'造蟹笼的材料减半（3 铁锭 40 木材 → 2 铜锭 25 木材）', pick:0, why:'要铺几十个蟹笼才划算。'}],
+   l10:[{n:'垂钓者', pre:'渔夫', e:'鱼售价 +50%', pick:1, why:'加上熏鱼翻倍，一条鱼的收益能到原价的 3 倍。'},
+        {n:'海盗', pre:'渔夫', e:'钓到宝箱的概率翻倍', why:'宝箱里有好东西，但不稳定。'},
+        {n:'水手', pre:'捕猎者', e:'蟹笼不再产出垃圾', why:'铺大量蟹笼时的省心选择。'},
+        {n:'诱饵大师', pre:'捕猎者', e:'蟹笼不再需要鱼饵', why:'蟹笼流专属。'}]},
+  {n:'战斗', sub:'打怪、下矿保命',
+   un:'1 结实戒指 · 2 虫肉块 · 3 生命药水 · 4 战士戒指 · 6 史莱姆压蛋器 · 7 蒜油 · 8 由巴的戒指 · 9 史莱姆孵化器 · 10 铱环',
+   l5:[{n:'战士', e:'伤害 +10%，生命上限 +15', pick:1, why:'多 15 血在矿洞里就是多一条命，前期特别明显。'},
+       {n:'侦查员', e:'暴击率 ×1.5', pick:0, why:'要靠武器堆暴击才看得出效果。'}],
+   l10:[{n:'防御者', pre:'战士', e:'生命上限 +25', pick:1, why:'一共多 40 血，下骷髅洞穴最实在的一条。'},
+        {n:'野蛮人', pre:'战士', e:'伤害 +15%', why:'想速刷怪就选它。'},
+        {n:'亡命徒', pre:'侦查员', e:'暴击伤害 ×2', why:'高暴击武器配合才有意义。'},
+        {n:'特技者', pre:'侦查员', e:'武器特技冷却减半', why:'小众玩法。'}]}
+];
+
+const MASTERY = [
+  {n:'耕种精通', r:'铱镰刀（能割所有作物）+ 解锁金色动物饼干（一只动物产量永久翻倍，对猪无效）'},
+  {n:'采矿精通', r:'矮人之王雕像 + 重型熔炉（25 矿石 3 煤）+ 宝石矿产量翻倍'},
+  {n:'采集精通', r:'神秘树种 + 宝藏图腾 + 解锁金色谜之盒'},
+  {n:'钓鱼精通', r:'高级铱金鱼竿（能装两个浮漂）+ 挑战鱼饵（完美钓鱼一次三条）+ 金色钓鱼宝箱'},
+  {n:'战斗精通', r:'铁砧（重铸饰品）+ 迷你锻造台（在家附魔）+ 多一个饰品栏'}
+];
+
+function renderSkill(){
+  const box = $('#p-skill');
+  let html = '';
+
+  html += `<div class="card">
+    <h2>专精就是「售价乘数」，选错要多等一整年</h2>
+    <p class="small" style="color:#5f4c3a;line-height:1.85">
+      每项技能到 5 级和 10 级各要在两个里挑一个，<b>选完不能改</b>（除非去下水道找不确定雕像，花 10000g）。<br>
+      对「怎么卖最划算」影响最大的是这三条：<b>农耕人 → 工匠</b>（作物 +10%，工匠品 +40%）、
+      <b>收集者 → 植物学家</b>（采集品必铱星，等于双倍）、<b>渔夫 → 垂钓者</b>（鱼 +50%）。<br>
+      <b>注意：</b>专精的售价加成要等<b>选完专精的次日</b>才对出货箱里的东西生效，当天卖掉的不算。
+    </p>
+    <div class="note" style="margin-bottom:0">
+      <b>等级经验：</b>1→2 级 100 点，之后 280 / 390 / 530 / 850 / 1150 / 1500 / 2100 / 3100 / 5000，满 10 级共 15000 点。
+      技能每升 1 级，对应工具消耗的体力少 0.1。
+    </div>
+  </div>`;
+
+  SKILLS.forEach((s,si)=>{
+    html += `<div class="stage"><div class="sh">
+      <span class="badge">${si+1}</span>
+      <div><h4>${esc(s.n)}</h4><div class="sub">${esc(s.sub)}</div></div>
+    </div><div class="sb">
+      <div class="small" style="color:#5f4c3a;margin-bottom:10px"><b>等级解锁：</b>${esc(s.un)}</div>
+      <div class="small" style="color:#8b7a66;letter-spacing:1px;font-weight:700;margin-bottom:4px">5 级 · 二选一</div>`;
+    s.l5.forEach(o=>{
+      html += `<div class="row" style="cursor:default">
+        <span class="tag ${o.pick?'t-cc':'t-keep'}" style="margin-top:2px">${o.pick?'推荐':'备选'}</span>
+        <div class="txt"><b>${esc(o.n)}</b> <span class="small muted">${esc(o.e)}</span>
+          <span class="why">${esc(o.why)}</span></div>
+      </div>`;
+    });
+    html += `<div class="small" style="color:#8b7a66;letter-spacing:1px;font-weight:700;margin:12px 0 4px">10 级 · 二选一（要先走对应的 5 级）</div>`;
+    s.l10.forEach(o=>{
+      html += `<div class="row" style="cursor:default">
+        <span class="tag ${o.pick?'t-cc':'t-keep'}" style="margin-top:2px">${esc(o.pre)}</span>
+        <div class="txt"><b>${esc(o.n)}</b>${o.pick?' <span class="tag t-warn" style="margin-left:4px">首选</span>':''} <span class="small muted">${esc(o.e)}</span>
+          <span class="why">${esc(o.why)}</span></div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  html += `<div class="card"><h2>精通：技能全满之后还有一层</h2>
+    <p class="small" style="color:#5f4c3a;line-height:1.85;margin-bottom:12px">
+      五项技能等级加起来 ≥ 50，煤矿森林里会开一扇门，里面就是<b>精通山洞</b>。之后打怪、钓鱼、种地赚的经验都会转成精通点，一共 5 级、需要 100000 点（10000 / 15000 / 20000 / 25000 / 30000）。
+      <b>耕种经验只按 50% 折算</b>，所以别指望靠种地刷精通。
+    </p>
+    <div class="items" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">`;
+  MASTERY.forEach(m=>{
+    html += `<div class="item"><div class="hd"><div class="nm">${esc(m.n)}</div></div>
+      <div class="rs" style="margin-top:0;border-top:0;padding-top:0">${esc(m.r)}</div></div>`;
+  });
+  html += `</div></div>`;
+
+  box.innerHTML = html;
+}
+
+/* ---------- 三、矿洞 ---------- */
+const MINE_ZONES = [
+  {f:'1–40 层', n:'棕土层', what:'铜矿（几乎每层都有）、紫水晶、黄水晶、地晶；31–39 层变暗', go:'春 5 号就开始，铜锭全靠这里'},
+  {f:'41–80 层', n:'冻土层', what:'<b>铁矿只在这个区间</b>，41 层起有海蓝宝石、翡翠；51 层起有钻石；70–79 层是地下堡垒风格', go:'缺铁必来，81 层往下就挖不到铁了'},
+  {f:'81–120 层', n:'岩浆层', what:'金矿、红宝石、绿宝石；101 层起有神秘石；110–119 层是赭红色主题', go:'冲 120 层拿头骨钥匙，顺便攒金锭'}
+];
+const MINE_ORE = [
+  ['铜矿', '几乎所有层（除了第 1 层和 5 的倍数层）', '熔铜锭、造洒水器'],
+  ['铁矿', '41–79 层', '熔铁锭，工具第 2 次升级要 5 个'],
+  ['金矿', '81 层及更深', '熔金锭，工具第 3 次升级要 5 个'],
+  ['海蓝宝石 / 翡翠', '41 层及更深', '卖钱、送礼（宝石是通用「喜欢」）'],
+  ['钻石', '51 层及更深', '卖钱、交收集包'],
+  ['红宝石 / 绿宝石', '81 层及更深', '卖钱，单价最高的普通宝石'],
+  ['神秘石', '101 层及更深', '出五彩碎片等稀有物']
+];
+const MINE_CHEST = [
+  ['10', '皮靴'], ['20', '钢制轻剑'], ['40', '弹弓'], ['50', '冻土靴'], ['60', '水晶匕首'],
+  ['70', '高级弹弓'], ['80', '蹈火者靴'], ['90', '黑曜石之刃'],
+  ['100', '★ 星之果实（永久 +1 体力上限）'], ['110', '太空之靴'], ['120', '★ 头骨钥匙（解锁骷髅洞穴）']
+];
+
+function renderMine(){
+  const box = $('#p-mine');
+  let html = '';
+
+  html += `<div class="card">
+    <h2>矿洞：什么时候去、去哪几层、能拿到什么</h2>
+    <div class="grid g3" style="margin-bottom:14px">
+      <div class="stat"><div class="k">开门时间</div><div class="v" style="font-size:15px">春季第 5 天</div><div class="small muted">收到 Joja 致歉信后</div></div>
+      <div class="stat"><div class="k">电梯</div><div class="v" style="font-size:15px">每 5 层</div><div class="small muted">0 或 5 结尾的楼层</div></div>
+      <div class="stat"><div class="k">宝箱层</div><div class="v" style="font-size:15px">每 10 层</div><div class="small muted">不刷怪，只给一次</div></div>
+    </div>
+    <div class="note" style="margin-bottom:0">
+      <b>什么时候下矿最划算：</b>先看电视的「每日运气」。运气好的日子，石头更容易出楼梯和矿洞、宝箱概率也高。
+      <b>下雨天更要下矿</b>——不用浇水，一整个白天都能待在洞里。运气的日子去挖矿，运气差的日子钓鱼砍树。
+    </div>
+  </div>`;
+
+  html += `<div class="card"><h2>三段地形，产出完全不同</h2><div class="tw"><table>
+    <thead><tr><th>层数</th><th>地形</th><th>能挖到什么</th><th>该不该来</th></tr></thead>
+    <tbody>`;
+  MINE_ZONES.forEach(z=>{
+    html += `<tr><td class="num"><b>${esc(z.f)}</b></td><td>${esc(z.n)}</td><td>${z.what}</td><td class="small">${esc(z.go)}</td></tr>`;
+  });
+  html += `</tbody></table></div>
+    <div class="note red" style="margin-bottom:0"><b>最容易记错的一条：铁矿石只在 41–79 层。</b>81 层以下就再也挖不到铁了，缺铁要专门回头去 41–79 层刷。</div>
+  </div>`;
+
+  html += `<div class="card"><h2>矿石和宝石分别在哪几层</h2><div class="tw"><table>
+    <thead><tr><th>东西</th><th>出现层数</th><th>拿来干嘛</th></tr></thead><tbody>`;
+  MINE_ORE.forEach(r=>{
+    html += `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="small">${esc(r[2])}</td></tr>`;
+  });
+  html += `</tbody></table></div>
+    <div class="note" style="margin-bottom:0">矿石不会出现在第 1 层，也不会出现在 5 的倍数层（宝石矿除外）。<b>到了 120 层之后，全部宝石矿在每一层都可能出现</b>。</div>
+  </div>`;
+
+  html += `<div class="card"><h2>每 10 层的宝箱：100 层那颗别错过</h2><div class="tw"><table>
+    <thead><tr><th>楼层</th><th>奖励</th></tr></thead><tbody>`;
+  MINE_CHEST.forEach(r=>{
+    const star = r[1].indexOf('★') === 0;
+    html += `<tr><td class="num"><b>${esc(r[0])} 层</b></td><td>${star?'<span class="yes">'+esc(r[1])+'</span>':esc(r[1])}</td></tr>`;
+  });
+  html += `</tbody></table></div>
+    <div class="note green" style="margin-bottom:0">
+      宝箱层不刷怪、每层只能拿一次。开头设置的如果是「重新混合」矿洞掉落，这些装备会换成别的。
+    </div>
+  </div>`;
+
+  html += `<div class="card"><h2>特殊楼层与后面两座矿</h2>
+    <div class="flow">
+      <div class="step"><div class="no">1</div><div class="bd"><b>史莱姆层 / 怪物层</b>
+        <span>整层全是怪，杀光才出楼梯。下矿前吃一份蒜油可以避免遇到这些楼层。</span></div></div>
+      <div class="step"><div class="no">2</div><div class="bd"><b>蘑菇层（81–119 层）</b>
+        <span>整层大量红蘑菇和紫蘑菇，只在第一次进入时生成。紫蘑菇 250g 一个，白捡。</span></div></div>
+      <div class="step"><div class="no">3</div><div class="bd"><b>骷髅洞穴（沙漠）</b>
+        <span>矿洞 120 层拿到头骨钥匙才能进。这里才有<b>铱矿</b>，而且生成楼梯时有 20% 概率变成竖井，一次能往下跳好几层。带足炸弹和楼梯再进。</span></div></div>
+      <div class="step"><div class="no">4</div><div class="bd"><b>危险矿井</b>
+        <span>矿洞 120 层的挑战神庙，或者齐先生核桃房的任务「深处的危险」，打开后怪物变强，但出现<b>放射性矿</b>和更值钱的箱子。蒜油在危险模式下失效。</span></div></div>
+    </div>
+  </div>`;
+
+  box.innerHTML = html;
+}
+
+/* ---------- 四、村民与送礼 ---------- */
+const BIRTHDAYS = [
+  {s:'春', list:[['4','肯特'],['7','刘易斯'],['10','文森特'],['14','海莉'],['18','潘姆'],['20','谢恩'],['26','皮埃尔'],['27','艾米丽']]},
+  {s:'夏', list:[['4','贾斯'],['8','格斯'],['10','玛鲁'],['13','亚历克斯'],['17','山姆'],['19','德米特里厄斯'],['22','矮人'],['24','威利'],['26','雷欧']]},
+  {s:'秋', list:[['2','潘妮'],['5','艾利欧特'],['11','乔迪'],['13','阿比盖尔'],['15','桑迪'],['18','玛妮'],['21','罗宾'],['24','乔治']]},
+  {s:'冬', list:[['1','科罗布斯'],['3','莱纳斯'],['7','卡洛琳'],['10','塞巴斯蒂安'],['14','哈维'],['17','法师'],['20','艾芙琳'],['23','莉亚'],['26','克林特']]}
+];
+
+function renderNpc(){
+  const box = $('#p-npc');
+  let html = '';
+
+  html += `<div class="card">
+    <h2>送礼：不用背每个人的喜好，先记这几条</h2>
+    <div class="grid g2" style="margin-bottom:6px">
+      <div>
+        <div class="small" style="color:#5f4c3a;line-height:1.9">
+          <b>每人每周 2 次</b>（周日起算），生日当天可以额外再送 1 次。<br>
+          <b>每天聊一次天 +20</b>，不花钱，顺手就点。<br>
+          <b>生日当天 ×8</b>：送最爱的礼物一次就是 640 点，等于 <b>2.5 颗心</b>。<br>
+          <b>冬日星盛宴 ×5</b>，送一次顶五次。<br>
+          <b>品质加成</b>：银星 +10%、金星 +25%、铱星 +50%。<br>
+          <b>12.5 颗心</b>时对方会送你一颗星之果实（永久加体力，只能这样拿一次）。
+        </div>
+      </div>
+      <div>
+        <div class="tw"><table style="min-width:0">
+          <thead><tr><th>喜好</th><th>好感</th><th>生日当天</th></tr></thead>
+          <tbody>
+            <tr><td>最爱的礼物</td><td class="num yes">+80</td><td class="num yes">+640</td></tr>
+            <tr><td>喜欢的礼物</td><td class="num">+45</td><td class="num">+360</td></tr>
+            <tr><td>一般</td><td class="num">+20</td><td class="num">+160</td></tr>
+            <tr><td>不喜欢</td><td class="num no">−20</td><td class="num no">−160</td></tr>
+            <tr><td>讨厌</td><td class="num no">−40</td><td class="num no">−320</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="note" style="margin-bottom:0">
+      <b>生日送错比不送还糟</b>：讨厌的礼物在生日当天会扣 320 点。拿不准的东西，宁可送一束花或一道菜。
+    </div>
+  </div>`;
+
+  html += `<div class="card"><h2>通用喜好表：这一张表能覆盖 90% 的送礼</h2>
+    <p class="small" style="color:#5f4c3a;margin-bottom:10px">游戏里绝大多数物品是全村民统一反应的，先按这张表走，剩下的个别例外再看社交栏的礼物日志。</p>
+
+    <div class="stage" style="margin-bottom:12px"><div class="sh" style="background:#e9f2e2"><span class="badge g">最爱</span>
+      <div><h4>所有人都爱这 6 样</h4><div class="sub">+80 点，生日当天 +640</div></div></div><div class="sb">
+      <div class="small" style="line-height:1.9">
+        <b>五彩碎片</b>（海莉讨厌，别送她）· <b>兔子的脚</b>（潘妮讨厌）· <b>珍珠</b> · <b>黄金南瓜</b> · <b>魔法糖冰棍</b> · <b>星之果茶</b>（+250 点，而且<b>不占用每周送礼次数</b>）
+      </div>
+    </div></div>
+
+    <div class="stage" style="margin-bottom:12px"><div class="sh"><span class="badge">喜欢</span>
+      <div><h4>所有人都喜欢这几类</h4><div class="sub">+45 点，最容易凑</div></div></div><div class="sb">
+      <div class="small" style="line-height:1.9">
+        <b>所有工匠品</b>（油除外，虚空蛋黄酱是讨厌）· <b>所有菜肴</b>（煎蛋和面包是一般，奇怪的小面包、海泡布丁是讨厌）·
+        <b>所有的花</b>（虞美人花讨厌）· <b>所有宝石</b> · <b>所有采集矿物</b> · <b>所有果树果实</b>（香蕉、芒果除外）· <b>所有蔬菜</b>（小麦、啤酒花、茶叶是一般，未碾米不喜欢）
+      </div>
+      <div class="note green" style="margin:8px 0 0">
+        <b>最省事的送礼方案：做菜。</b>厨房一开，用边角料做菜，一道菜就是 +45。比送鱼、送种子强得多。
+      </div>
+    </div></div>
+
+    <div class="stage" style="margin-bottom:0"><div class="sh" style="background:#fbe5e3"><span class="badge" style="background:var(--red)">别送</span>
+      <div><h4>所有人都讨厌或不喜欢的东西</h4><div class="sub">送了扣好感，直接卖或捐掉更划算</div></div></div><div class="sb">
+      <div class="small" style="line-height:1.9">
+        <b>所有的鱼</b>（鲤鱼、蜗牛是讨厌）· <b>所有古物</b> · <b>所有种子</b> · <b>所有建材</b>（木材、石头、硬木、纤维、粘土、电池组）·
+        <b>所有晶球</b> · <b>所有化肥</b> · <b>所有渔具</b> · <b>所有洒水器</b> · <b>所有的炸弹</b> · 铜铁金铱锭和矿石
+      </div>
+      <div class="note red" style="margin:8px 0 0">
+        <b>这条最值钱：</b>鱼、种子、古物这三样是新手最爱拿来送礼的，恰恰全村民都不喜欢。
+        鱼拿去熏、古物捐博物馆、种子种下去——比送人强得多。
+      </div>
+    </div></div>
+  </div>`;
+
+  html += `<div class="card"><h2>生日表</h2>
+    <p class="small" style="color:#5f4c3a;margin-bottom:12px">生日当天送礼好感 ×8，是一年里最划算的一次投入。提前一天把礼物备好，别到当天才发现手里没东西。</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">`;
+  BIRTHDAYS.forEach(b=>{
+    html += `<div class="stage" style="margin-bottom:0"><div class="sh"><span class="badge g">${esc(b.s)}</span>
+      <div><h4>${esc(b.s)}季</h4><div class="sub">共 ${b.list.length} 人</div></div></div><div class="sb" style="padding:6px 14px 10px">`;
+    b.list.forEach(x=>{
+      html += `<div class="row" style="cursor:default;padding:5px 0">
+        <span class="num" style="width:44px;font-weight:700;color:#6b563f">${esc(x[0])} 日</span>
+        <div class="txt"><b>${esc(x[1])}</b></div></div>`;
+    });
+    html += `</div></div>`;
+  });
+  html += `</div>
+    <div class="note" style="margin-bottom:0">
+      <b>记不住谁爱什么？</b>游戏里按 ESC 打开菜单的「社交」页，点某个村民那一行，会显示<b>礼物日志</b>——你送过什么、对方什么反应，游戏自己记得。这份攻略只帮你别错过生日。
+    </div>
+  </div>`;
+
+  box.innerHTML = html;
+}
+
+/* ---------- 五、花钱清单 ---------- */
+const UPGRADES = [
+  {n:'背包（12 → 24 格）', c:'2000g', at:'皮埃尔杂货店', why:'游戏里性价比最高的一笔钱。前期跑一趟矿洞就塞满了，24 格能多带一倍东西。', p:1},
+  {n:'背包（24 → 36 格）', c:'10000g', at:'皮埃尔杂货店', why:'钱宽裕了再买。不是必须，但下矿和钓鱼会舒服很多。', p:3},
+  {n:'工具升铜级', c:'2000g + 5 铜锭', at:'克林特铁匠铺，2 天', why:'铜壶一次浇 3 格，浇水时间直接砍半。春天最该花的一笔。', p:1},
+  {n:'工具升钢级', c:'5000g + 5 铁锭', at:'克林特铁匠铺，2 天', why:'钢镐能敲开农场的大石头。夏天做。', p:2},
+  {n:'工具升金级', c:'10000g + 5 金锭', at:'克林特铁匠铺，2 天', why:'金斧能砍大树桩。冬天做，那时最闲。', p:3},
+  {n:'工具升铱级', c:'25000g + 5 铱锭', at:'克林特铁匠铺，2 天', why:'铱锭要下骷髅洞穴才有。这是后期的事。', p:4},
+  {n:'农舍第 1 次升级', c:'10000g + 450 木材', at:'罗宾木匠店', why:'解锁厨房（能做菜送礼）、双人床（能结婚）、冰箱。厨房是重点。', p:2},
+  {n:'农舍第 2 次升级', c:'65000g + 100 硬木', at:'罗宾木匠店', why:'多两间房，一间空着一间带婴儿床，能生孩子；同时开放房屋翻新和刷墙。1.6 版价格从 50000g + 150 硬木改成 65000g + 100 硬木。', p:3},
+  {n:'农舍第 3 次升级', c:'100000g', at:'罗宾木匠店', why:'解锁地窖，自带 33 个木桶位，最多能塞到 189 个。这是果酒陈酿的必经之路——想要铱星果酒就得升到这一级。', p:4}
+];
+const BUILDINGS = [
+  ['筒仓', '100g + 石头 100 + 粘土 10 + 铜锭 5', '<b>先造它</b>。割草自动存干草，动物才有饭吃。不造筒仓就养动物等于天天买草'],
+  ['鸡舍', '4000g + 木材 300 + 石头 100', '养 4 只鸡。鸡蛋 → 蛋黄酱，前期最稳的现金流'],
+  ['大鸡舍', '10000g + 木材 400 + 石头 150', '解锁鸭子、恐龙，自带孵化器'],
+  ['高级鸡舍', '20000g + 木材 500 + 石头 200', '解锁兔子，自动喂食'],
+  ['谷仓', '6000g + 木材 350 + 石头 150', '养 4 头牛。牛奶 → 奶酪 230g'],
+  ['大谷仓', '12000g + 木材 450 + 石头 200', '解锁山羊，动物能繁殖'],
+  ['高级谷仓', '25000g + 木材 550 + 石头 300', '<b>解锁猪</b>——松露 625g，松露油 1065g，是最赚的动物'],
+  ['马厩', '10000g + 硬木 100 + 铁锭 5', '给一匹马，跑图速度快 30%。地图大了以后每天都省时间'],
+  ['鱼塘', '5000g + 石头 200 + 海藻 5 + 绿藻 5', '养鲟鱼产鱼籽 → 鱼籽酱 500g。也可以养需要繁殖的鱼'],
+  ['小屋', '15000g + 木材 300', '放小桶和罐头瓶的专用房间，能塞很多台。后期必造'],
+  ['大屋子', '20000g + 木材 550 + 石头 300', '小屋面积翻倍'],
+  ['磨坊', '2500g + 石头 50 + 木材 150 + 布料 4', '小麦磨面粉、甜菜磨糖、大米磨米粉。做菜才需要'],
+  ['史莱姆屋', '10000g + 石头 500 + 精炼石英 10 + 铱锭 1', '养史莱姆产史莱姆球。偏玩法，不是赚钱首选']
+];
+
+function renderSpend(){
+  const box = $('#p-spend');
+  let html = '';
+
+  html += `<div class="card">
+    <h2>钱该花在哪：按回本速度排的清单</h2>
+    <p class="small" style="color:#5f4c3a;line-height:1.85;margin-bottom:12px">
+      前期每一分钱都要能赚回更多钱。顺序按「这笔钱多久能赚回来」排，不按价格排。
+    </p>
+    <div class="tw"><table>
+      <thead><tr><th>买什么</th><th>价格</th><th>在哪 / 要多久</th><th>为什么</th></tr></thead><tbody>`;
+  UPGRADES.forEach(u=>{
+    const mark = u.p===1 ? '<span class="yes">最先买</span>' : (u.p===2 ? '<span class="maybe">第二优先</span>' : '<span class="muted">后面再说</span>');
+    html += `<tr><td><b>${esc(u.n)}</b><br>${mark}</td><td class="num">${esc(u.c)}</td><td class="small">${esc(u.at)}</td><td class="small">${esc(u.why)}</td></tr>`;
+  });
+  html += `</tbody></table></div>
+    <div class="note" style="margin-bottom:0">
+      <b>升工具要注意：</b>工具交出去要 2 天，期间没法用。挑<b>下雨天</b>或者<b>节日前一天</b>去升，别在作物要收的时候升喷壶。
+      <b>第 2 年起罗宾的木材石头会涨价</b>（木材 10g → 50g，石头 20g → 100g），第一年把要用的木材石头囤够。
+    </div>
+  </div>`;
+
+  html += `<div class="card"><h2>罗宾的农场建筑</h2>
+    <p class="small" style="color:#5f4c3a;margin-bottom:12px">建造要 2–3 天，节日当天不开工。<b>先造筒仓再造鸡舍</b>，不然动物没草吃。</p>
+    <div class="tw"><table>
+      <thead><tr><th>建筑</th><th>价格与材料</th><th>值不值得造</th></tr></thead><tbody>`;
+  BUILDINGS.forEach(b=>{
+    html += `<tr><td><b>${esc(b[0])}</b></td><td class="small">${esc(b[1])}</td><td class="small">${b[2]}</td></tr>`;
+  });
+  html += `</tbody></table></div>
+    <div class="note green" style="margin-bottom:0">
+      <b>一句话顺序：</b>筒仓 → 鸡舍（鸡蛋换蛋黄酱）→ 高级谷仓（猪，松露）→ 马厩（省时间）→ 小屋（放机器）。
+      鱼塘和史莱姆屋是好玩，不是赚钱的主力，钱紧了先放着。
+    </div>
+  </div>`;
+
+  html += `<div class="card"><h2>钱不该花的地方</h2>
+    <div class="flow">
+      <div class="step"><div class="no">1</div><div class="bd"><b>别买种子店里的高价种子，除非算过</b>
+        <span>花椰菜 80g 的种子、甜瓜 80g 的种子，都要看日均收益。作物表那一页已经按日均排好了，直接照着买。</span></div></div>
+      <div class="step"><div class="no">2</div><div class="bd"><b>别买家具和装饰</b>
+        <span>罗宾店里的家具对赚钱零帮助。等农场跑起来了再考虑好看。</span></div></div>
+      <div class="step"><div class="no">3</div><div class="bd"><b>别急着买 Joja 会员</b>
+        <span>5000g 加入后能用钱代替社区中心收集包，但会永久关掉社区中心路线，拿不到温室奖励的那套流程体验。想走捷径才选。</span></div></div>
+      <div class="step"><div class="no">4</div><div class="bd"><b>别囤货等涨价</b>
+        <span>星露谷没有价格波动，今天卖和明天卖一个价。唯一值得囤的是「等专精选完再卖」和「等加工设备造好再卖」。</span></div></div>
+    </div>
+  </div>`;
+
+  box.innerHTML = html;
+}
+
 function init(){
   load();
 
