@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星露谷 · 第一年指南</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{
+  --bg:#f6ecd8;
+  --panel:#fffdf6;
+  --ink:#3b2a1c;
+  --soft:#7a6553;
+  --line:#4a3423;
+  --line-l:#c9b48f;
+  --green:#4c7a3c;
+  --green-l:#e9f2e2;
+  --orange:#d97b34;
+  --red:#b3403a;
+  --blue:#3f6f8f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  color:var(--ink);
+  line-height:1.7;
+  font-size:14px;
+  background-color:var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(201,180,143,.22) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(90deg,rgba(201,180,143,.22) 0 2px,transparent 2px 6px);
+  padding-bottom:70px;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:#4a3423;
+  border-bottom:5px solid #2e1f14;
+  box-shadow:0 4px 0 rgba(46,31,20,.18);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.mark{width:34px;height:34px;flex:0 0 auto;position:relative}
+.mark i{position:absolute;width:9px;height:9px;background:#8fbf6a;display:block}
+.mark i:nth-child(1){left:0;top:0;background:#d97b34}
+.mark i:nth-child(2){left:11px;top:0;background:#8fbf6a}
+.mark i:nth-child(3){left:22px;top:0;background:#f2d98d}
+.mark i:nth-child(4){left:0;top:11px;background:#8fbf6a}
+.mark i:nth-child(5){left:11px;top:11px;background:#f2d98d}
+.mark i:nth-child(6){left:22px;top:11px;background:#8fbf6a}
+.mark i:nth-child(7){left:0;top:22px;background:#f2d98d}
+.mark i:nth-child(8){left:11px;top:22px;background:#8fbf6a}
+.mark i:nth-child(9){left:22px;top:22px;background:#d97b34}
+.brand h1{font-size:19px;letter-spacing:1px;color:#f6ecd8;line-height:1.25;font-weight:700}
+.brand p{font-size:12px;color:#c9b48f;letter-spacing:2px;line-height:1.4}
+.daybox{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.daybox .lbl{font-size:12px;color:#c9b48f}
+
+/* ---------- 标签导航 ---------- */
+.navbar{background:#efe2c8;border-bottom:3px solid var(--line);position:sticky;top:65px;z-index:55}
+.navbar .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.navbar .wrap::-webkit-scrollbar{display:none}
+.tab{
+  font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);
+  background:var(--panel);border:3px solid var(--line);
+  padding:6px 15px;cursor:pointer;white-space:nowrap;
+  box-shadow:3px 3px 0 var(--line-l);
+  transition:transform .06s linear,box-shadow .06s linear;
+}
+.tab:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line-l)}
+.tab.on{background:var(--line);color:#f6ecd8;box-shadow:3px 3px 0 #2e1f14;transform:translate(1px,1px)}
+
+/* ---------- 卡片 ---------- */
+.page{display:none;padding-top:22px}
+.page.on{display:block}
+.card{
+  background:var(--panel);border:3px solid var(--line);
+  box-shadow:6px 6px 0 rgba(74,52,35,.14);
+  padding:18px 20px;margin-bottom:18px;
+}
+.card.tight{padding:14px 16px}
+.card h2{
+  font-size:16px;letter-spacing:.5px;line-height:1.4;
+  padding-bottom:9px;margin-bottom:14px;
+  border-bottom:3px dashed #ddd0b4;
+  display:flex;align-items:center;gap:9px;
+}
+.card h2::before{content:"";width:11px;height:11px;background:var(--green);box-shadow:3px 3px 0 #a8bf8c;flex:0 0 auto}
+.card h3{font-size:14px;margin:16px 0 8px;color:var(--line);letter-spacing:.5px}
+.card h3:first-child{margin-top:0}
+.muted{color:var(--soft)}
+.small{font-size:12.5px;line-height:1.65}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+/* ---------- 控件 ---------- */
+.btn{
+  font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);
+  background:var(--panel);border:3px solid var(--line);
+  padding:6px 14px;cursor:pointer;
+  box-shadow:3px 3px 0 var(--line-l);
+  transition:transform .06s linear,box-shadow .06s linear;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line-l)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--line-l)}
+.btn.on{background:var(--green);color:#fff;border-color:#365a2a;box-shadow:3px 3px 0 #a8bf8c}
+.btn.sm{padding:3px 10px;font-size:12px;border-width:2px;box-shadow:2px 2px 0 var(--line-l)}
+input[type=text],input[type=number],select{
+  font-family:inherit;font-size:13px;color:var(--ink);
+  background:#fff;border:3px solid var(--line);padding:6px 10px;outline:none;
+}
+input[type=text]:focus,input[type=number]:focus,select:focus{background:#fffdf0;box-shadow:inset 0 0 0 2px #f2d98d}
+.seasons{display:flex;gap:6px;flex-wrap:wrap}
+.seasons .btn{min-width:56px}
+
+/* ---------- 计数器 / 进度 ---------- */
+.pixbar{display:flex;gap:3px;flex-wrap:wrap}
+.pixbar i{width:9px;height:15px;background:#e6d8bd;border:2px solid var(--line-l);display:block}
+.pixbar i.f{background:var(--green);border-color:#365a2a}
+
+/* ---------- 勾选项 ---------- */
+.chk{
+  width:19px;height:19px;flex:0 0 auto;margin-top:3px;
+  border:3px solid var(--line);background:#fff;cursor:pointer;position:relative;
+  transition:background .08s linear;
+}
+.chk.on{background:var(--green);border-color:#365a2a}
+.chk.on::after{content:"";position:absolute;left:4px;top:0;width:6px;height:11px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(40deg)}
+.row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #e2d6bb;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:hover{background:#fffdf0}
+.row.done .txt{color:var(--soft);text-decoration:line-through;text-decoration-thickness:1px}
+.row .txt{flex:1;min-width:0}
+.row .txt b{font-weight:700}
+.row .why{display:block;font-size:12px;color:var(--soft);line-height:1.6;margin-top:2px}
+
+/* ---------- 标签 ---------- */
+.tag{
+  display:inline-block;padding:0 7px;font-size:11.5px;font-weight:700;
+  border:2px solid;line-height:1.7;margin:2px 4px 2px 0;white-space:nowrap;
+}
+.t-sell{background:#fdf3dc;border-color:#cfa552;color:#856118}
+.t-museum{background:#e6eef7;border-color:#6b93b8;color:#2f5675}
+.t-cc{background:#e9f2e2;border-color:#6d9455;color:#3c5c2c}
+.t-gift{background:#fbe6ee;border-color:#c47a94;color:#8e3f5b}
+.t-craft{background:#f2e8f8;border-color:#9673b3;color:#5c3a78}
+.t-keep{background:#efe9df;border-color:#9a8b74;color:#5e5140}
+.t-seed{background:#e8f4e4;border-color:#7fa86c;color:#3f5c33}
+.t-warn{background:#fbe5e3;border-color:#bf6a63;color:#8e3a33}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto;border:3px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+th{
+  background:#4a3423;color:#f6ecd8;font-weight:700;font-size:12px;letter-spacing:.5px;
+  padding:8px 10px;text-align:left;white-space:nowrap;border-right:2px solid #6b5138;
+}
+th:last-child{border-right:0}
+td{padding:7px 10px;border-bottom:1px dashed #e2d6bb;vertical-align:top}
+tbody tr:nth-child(even){background:#fdf8ec}
+tbody tr:hover{background:#fdf3dc}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td .yes{color:var(--green);font-weight:700}
+td .no{color:var(--red);font-weight:700}
+td .maybe{color:var(--orange);font-weight:700}
+
+/* ---------- 提示条 ---------- */
+.note{
+  background:#fdf3dc;border-left:6px solid var(--orange);
+  padding:10px 14px;font-size:12.8px;line-height:1.75;margin:12px 0;
+}
+.note.red{background:#fbe5e3;border-left-color:var(--red)}
+.note.green{background:var(--green-l);border-left-color:var(--green)}
+.note b{color:var(--line)}
+
+/* ---------- 大数字 ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{border:3px solid var(--line);background:#fffdf0;padding:10px 12px;box-shadow:3px 3px 0 var(--line-l)}
+.stat .k{font-size:11.5px;color:var(--soft);letter-spacing:1px}
+.stat .v{font-size:22px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.stat .u{font-size:12px;font-weight:400;color:var(--soft);margin-left:2px}
+
+/* ---------- 物品卡 ---------- */
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:13px}
+.item{
+  border:3px solid var(--line);background:#fff;padding:11px 13px;
+  box-shadow:3px 3px 0 rgba(74,52,35,.13);
+}
+.item .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.item .nm{font-weight:700;font-size:14px;line-height:1.4;flex:1;min-width:0}
+.item .pr{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 物品图标：48px 原图缩到 32px 内容区（16px 点阵 ×2，像素不糊） */
+.ico{width:40px;height:40px;flex:0 0 40px;box-sizing:border-box;display:block;object-fit:contain;
+  image-rendering:pixelated;background:#fdf7e8;border:2px solid #8b7355;border-radius:4px;
+  padding:2px;box-shadow:1px 1px 0 rgba(74,52,35,.15)}
+.ico.ph{background:repeating-linear-gradient(45deg,#f0e4cb,#f0e4cb 3px,#e6d7b8 3px,#e6d7b8 6px);border-style:dashed}
+/* 表格内的图标 */
+.cellico{display:flex;align-items:center;gap:8px}
+.cellico .ico{width:40px;height:40px;flex:0 0 40px}
+.item .rs{font-size:12.2px;color:var(--soft);line-height:1.65;margin-top:5px;border-top:1px dashed #e2d6bb;padding-top:5px}
+.item .rs b{color:var(--green)}
+
+/* 获取 / 用途 */
+.kv{margin-top:7px;font-size:12.2px;line-height:1.7}
+.kv>div{display:flex;gap:7px;align-items:flex-start}
+.kv .k{flex:0 0 30px;color:#a3937d;font-weight:700;font-size:11.5px;padding-top:1px}
+.kv .v{flex:1;min-width:0;color:#5f4c3a}
+
+/* 收益对比 */
+.alts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.alt{
+  border:2px solid #ddd0b4;background:#fdf8ec;padding:3px 9px;
+  font-size:11.5px;line-height:1.45;min-width:0;
+}
+.alt span{color:#8b7a66;display:block}
+.alt b{display:block;font-size:13px;font-variant-numeric:tabular-nums;color:#5f4c3a}
+.alt i{display:block;font-style:normal;font-size:10.5px;color:#a3937d;margin-top:1px}
+.alt.best{border-color:#4c7a3c;background:#e9f2e2;box-shadow:2px 2px 0 #c3d8b4}
+.alt.best b{color:#2f5c22}
+.alt.best span{color:#3c5c2c}
+.alt.bad{border-color:#e2c4c0;background:#fbe5e3}
+.alt.bad b{color:#8e3a33}
+
+/* ---------- 筛选条 ---------- */
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.chip{
+  font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink);
+  background:#fff;border:2px solid var(--line);padding:3px 11px;cursor:pointer;
+}
+.chip.on{background:var(--line);color:#f6ecd8}
+.chip i{font-style:normal;font-size:10.5px;font-weight:400;opacity:.55;margin-left:4px;font-variant-numeric:tabular-nums}
+.chip.on i{opacity:.75}
+.chip.sm{font-size:11.5px;padding:2px 9px;border-width:2px}
+.catbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.subbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;padding:9px 10px;background:#f0e4c9;border-left:4px solid var(--green)}
+.subbar .lead{font-size:11.5px;font-weight:700;color:#6b563f;align-self:center;margin-right:2px}
+.grp{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin:16px 0 0;padding-bottom:5px;border-bottom:2px solid var(--line-l)}
+.grp:first-child{margin-top:0}
+.grp b{font-size:13.5px;letter-spacing:.3px}
+.grp span{font-size:11px;color:#9b8a74}
+.crumb{font-size:12px;color:#6b563f;margin-bottom:10px}
+.crumb b{color:var(--ink)}
+.crumb a{color:#3f6f8f;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.searchrow input[type=text]{flex:1;min-width:180px}
+
+/* ---------- 路线阶段 ---------- */
+.stage{border:3px solid var(--line);background:#fff;margin-bottom:16px}
+.stage>.sh{
+  display:flex;align-items:center;gap:11px;padding:10px 14px;
+  background:#efe2c8;border-bottom:3px solid var(--line);flex-wrap:wrap;
+}
+.stage>.sb{padding:8px 14px 12px}
+.stage.locked{opacity:.92}
+.stage .badge{
+  font-size:11.5px;font-weight:700;background:var(--line);color:#f6ecd8;
+  padding:1px 9px;letter-spacing:1px;
+}
+.stage .badge.g{background:var(--green)}
+.stage h4{font-size:14.5px;letter-spacing:.5px}
+.stage .sub{font-size:12px;color:var(--soft)}
+.stage .pg{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+
+/* 通用决策流程 */
+.flow{display:flex;flex-direction:column;gap:0}
+.flow .step{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed #e2d6bb}
+.flow .step:last-child{border-bottom:0}
+.flow .no{
+  width:26px;height:26px;flex:0 0 auto;background:var(--line);color:#f6ecd8;
+  font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;
+  box-shadow:2px 2px 0 var(--line-l);
+}
+.flow .bd b{display:block;font-size:13.5px;margin-bottom:2px}
+.flow .bd span{font-size:12.5px;color:var(--soft);line-height:1.7}
+
+/* 空状态 */
+.empty{padding:26px;text-align:center;color:var(--soft);font-size:13px;border:3px dashed var(--line-l)}
+
+footer{padding:26px 0 10px;text-align:center;font-size:11.5px;color:#9b8b76}
+footer p{font-size:11.5px;color:#9b8b76;line-height:1.9}
+
+@media(max-width:640px){
+  .brand h1{font-size:16px}
+  .brand p{font-size:10.5px;letter-spacing:1px}
+  .navbar{top:59px}
+  .card{padding:14px 14px}
+  .topbar .wrap{padding-top:10px;padding-bottom:10px}
+  .daybox .lbl{display:none}
+  body{font-size:13.5px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  /* 窄屏：卡片单列、内部栅格全部塌成一行，宽表格改成可横向滑动 */
+  .items{grid-template-columns:1fr}
+  .card{overflow-x:auto}
+  .card div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+  .card .grid{grid-template-columns:1fr!important}
+  .searchrow input[type=text]{min-width:0}
+  .subbar{padding:8px}
+}
+@media print{
+  .topbar,.navbar{position:static}
+  .page{display:block!important;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div>
+        <h1>星露谷 · 第一年指南</h1>
+        <p>先做什么 · 东西怎么处理</p>
+      </div>
+    </div>
+    <div class="daybox">
+      <span class="lbl">当前进度</span>
+      <select id="seasonSel"></select>
+      <input type="number" id="dayInput" min="1" max="28" value="1" style="width:64px">
+      <span class="lbl">日</span>
+    </div>
+  </div>
+</div>
+
+<div class="navbar">
+  <div class="wrap" id="nav"></div>
+</div>
+
+<div class="wrap">
+  <section class="page" id="p-now"></section>
+  <section class="page" id="p-road"></section>
+  <section class="page" id="p-item"></section>
+  <section class="page" id="p-crop"></section>
+  <section class="page" id="p-cc"></section>
+</div>
+
+<footer>
+  <p>数据参考《星露谷物语》1.6 版 Wiki，售价均为普通品质的默认值（不含技能加成）。<br>
+  游戏有版本差异，遇到对不上的地方以游戏内为准。勾选进度保存在本机浏览器里。</p>
+  <p style="margin-top:10px">D:\AI\stardew valley\index.html</p>
+</footer>
+
+<script>
+/* ============================================================
+   数据层
+   ============================================================ */
+
+const SEASONS = ['春','夏','秋','冬'];
+
+/* 节日：d=日期, n=名称, k=要点 */
+const FESTIVALS = {
+  '春': [
+    {d:13, n:'蛋蛋节', k:'全年唯一能买草莓种子的一天，100g/包，当天晚上就种下去'},
+    {d:24, n:'花舞节', k:'需要在场村民好感 3 心以上才能被邀请跳舞，前期基本就是去看看'}
+  ],
+  '夏': [
+    {d:11, n:'夏威夷宴会', k:'往大锅里放食材，放金星/铱星的好东西，村长评分高有奖励'},
+    {d:28, n:'月光水母舞会', k:'纯风景，可以邀请一位村民一起看，没有别的收益'}
+  ],
+  '秋': [
+    {d:16, n:'星露谷展览会', k:'农产品评比，带 9 个金星大件去参赛，赢了拿星之果'},
+    {d:27, n:'万灵节', k:'走迷宫，最后能拿到一个金色南瓜'}
+  ],
+  '冬': [
+    {d:8, n:'冰雪节', k:'冰钓比赛，钓得多有奖励'},
+    {d:25, n:'冬星节', k:'抽签交换礼物，提前准备好礼物给抽到的人'}
+  ]
+};
+
+/* 作物
+   n=名称 s=季节 seed=种子价 grow=生长天数 price=普通品质售价
+   re=复收间隔(0=单次) y=每次产量 t=类型 veg/fruit/flower
+   b=社区中心收集包名 note=备注
+*/
+const CROPS = [
+  // ---------- 春 ----------
+  {n:'防风草',   s:'春', seed:20,  grow:4,  price:35,  re:0, y:1, t:'veg',    b:'春作物', note:'开局第一个作物：4 天回本，用来练农活等级'},
+  {n:'土豆',     s:'春', seed:50,  grow:6,  price:80,  re:0, y:1, t:'veg',    b:'春作物', note:'约 20% 概率多结一个，实际收益比标价高'},
+  {n:'花椰菜',   s:'春', seed:80,  grow:12, price:175, re:0, y:1, t:'veg',    b:'春作物', note:'长得慢，但要留 1 个交中心；大颗可长成巨型作物'},
+  {n:'青豆',     s:'春', seed:60,  grow:10, price:40,  re:3, y:1, t:'veg',    b:'春作物', note:'需要搭架子，种下后每 3 天收一次'},
+  {n:'草莓',     s:'春', seed:100, grow:8,  price:120, re:4, y:1, t:'fruit',  b:null,      note:'蛋蛋节限定。种得越早收得越多，是春季最赚的作物'},
+  {n:'大蒜',     s:'春', seed:40,  grow:4,  price:60,  re:0, y:1, t:'veg',    b:null,      note:'第 2 年才有种子卖，第一年买不到'},
+  {n:'甘蓝',     s:'春', seed:70,  grow:6,  price:110, re:0, y:1, t:'veg',    b:null,      note:'性价比不错的单次作物'},
+  {n:'蓝调爵士', s:'春', seed:30,  grow:7,  price:50,  re:0, y:1, t:'flower', b:null,      note:'花，主要用途是送礼和做蜂房原料'},
+  {n:'郁金香',   s:'春', seed:20,  grow:6,  price:30,  re:0, y:1, t:'flower', b:null,      note:'花，卖不了多少钱，卡洛琳喜欢'},
+  {n:'大黄',     s:'春', seed:100, grow:13, price:220, re:0, y:1, t:'fruit',  b:null,      note:'要坐公交去沙漠买种子，前期买不到'},
+  // ---------- 夏 ----------
+  {n:'蓝莓',     s:'夏', seed:80,  grow:13, price:50,  re:4, y:3, t:'fruit',  b:'夏作物', note:'每次一结就是 3 个，复收之王，夏季主力'},
+  {n:'啤酒花',   s:'夏', seed:60,  grow:11, price:25,  re:1, y:1, t:'special',b:null,      note:'每天都能收，做淡啤酒 300g，夏季印钞机（要搭架子）'},
+  {n:'甜瓜',     s:'夏', seed:80,  grow:12, price:250, re:0, y:1, t:'fruit',  b:'夏作物', note:'单颗贵，能长成巨型作物；酿酒 750g'},
+  {n:'辣椒',     s:'夏', seed:40,  grow:5,  price:40,  re:3, y:1, t:'veg',    b:'夏作物', note:'便宜好种，5 天就能开始收，前期回血快'},
+  {n:'番茄',     s:'夏', seed:50,  grow:11, price:60,  re:4, y:1, t:'veg',    b:'夏作物', note:'复收，做泡菜比直接卖划算'},
+  {n:'玉米',     s:'夏', seed:150, grow:14, price:50,  re:4, y:1, t:'veg',    b:'秋作物', note:'夏秋两季都能长，跨季节不死，很稳'},
+  {n:'小麦',     s:'夏', seed:10,  grow:4,  price:25,  re:0, y:1, t:'special',b:null,      note:'做啤酒 200g；饲料包要 10 个'},
+  {n:'萝卜',     s:'夏', seed:40,  grow:6,  price:90,  re:0, y:1, t:'veg',    b:null,      note:'单次作物里性价比很高的一个'},
+  {n:'红甘蓝',   s:'夏', seed:100, grow:9,  price:260, re:0, y:1, t:'veg',    b:'染料包', note:'染料包必需品，一定要留 1 个'},
+  {n:'杨桃',     s:'夏', seed:400, grow:13, price:750, re:0, y:1, t:'fruit',  b:null,      note:'沙漠种子，酿酒 2250g，后期最赚的作物之一'},
+  {n:'向日葵',   s:'夏', seed:200, grow:8,  price:80,  re:0, y:1, t:'flower', b:'染料包', note:'秋也能种；染料包要 1 个'},
+  {n:'罂粟',     s:'夏', seed:100, grow:7,  price:140, re:0, y:1, t:'flower', b:'主厨包', note:'主厨包必需品，留 1 个'},
+  // ---------- 秋 ----------
+  {n:'蔓越莓',   s:'秋', seed:240, grow:7,  price:75,  re:5, y:2, t:'fruit',  b:null,      note:'每次结 2 个，秋季主力，7 天就能开始收'},
+  {n:'南瓜',     s:'秋', seed:100, grow:13, price:320, re:0, y:1, t:'veg',    b:'秋作物', note:'单颗最贵的普通作物，泡菜 690g；能长巨型作物'},
+  {n:'葡萄',     s:'秋', seed:60,  grow:10, price:80,  re:3, y:1, t:'fruit',  b:'夏采集', note:'作物葡萄和野采葡萄是同一个物品，都能交包'},
+  {n:'山药',     s:'秋', seed:60,  grow:10, price:160, re:0, y:1, t:'veg',    b:'秋作物', note:'种子要打怪/挖蚯蚓出，买的少'},
+  {n:'甜菜',     s:'秋', seed:20,  grow:6,  price:100, re:0, y:1, t:'veg',    b:null,      note:'前期买不到种子，要等第 2 年或沙漠'},
+  {n:'苋菜',     s:'秋', seed:70,  grow:7,  price:150, re:0, y:1, t:'veg',    b:null,      note:'性价比不错的单次作物'},
+  {n:'洋蓟',     s:'秋', seed:30,  grow:8,  price:160, re:0, y:1, t:'veg',    b:null,      note:'第 2 年才买得到'},
+  {n:'茄子',     s:'秋', seed:20,  grow:5,  price:60,  re:5, y:1, t:'veg',    b:'秋作物', note:'便宜、5 天熟、还能复收，秋季开局首选'},
+  // ---------- 冬 ----------
+  {n:'（冬季不能种地）', s:'冬', seed:0, grow:0, price:0, re:0, y:0, t:'none', b:null, note:'冬天作物会全部枯死，只能去挖矿、钓鱼、养动物'}
+];
+
+/* 物品处理表
+   c=类别 p=基础售价 t=标签数组 r=处理建议
+   标签：卖 / 捐 / 中心 / 送礼 / 加工 / 自用 / 留种
+*/
+/* ===== 物品图标（48x48 PNG，base64 内联，离线可用）===== */
+const ICONS = {"防风草":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAJFBMVEUAAAD//8b46nDouldnxwC+dDkAjgB8PR8AWABMHxgANAAAIQAZA0W9AAAAAXRSTlMAQObYZgAAANRJREFUeNql0zEKwjAUBuC3lk4dPIABcfchXqCbo2TwAkF0cZEM7hJ0cRF5eINOglKq/+UkLSKVLkkzZPkC//8SQvRdAHCnjhUKKfI5us4HA0rjIcV/UgRUzqwLv2/aSaGQwh0Ld4I7mHbpYEBpzMqhckXhY351I+CZ+4Hrrnj7sHgA5Gqbe9RLAXrAS+xO2z3wYDXScosHSjwws1IqG2g5UzwQyUXzRKlhpsa29eYRcLVNBs/6AiWiF8zMdkv9wQ8/bY8dB3VjvZSO/xkOlEhHQAB8AGJ2Ei08Y9tKAAAAAElFTkSuQmCC","土豆":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAG1BMVEUAAADliCe8fTGnYReLTCNpLABYMQs5HQJDFgCBQ/8NAAAAAXRSTlMAQObYZgAAAJdJREFUeNrl0jEOwkAMBMDrUh8/yIYX3EZ8AMMLMDUFWJQUgF+AlGdHujQgpbkcBRLbTrFa2SH8SRo3s6/A8FIRmbFy8LugjViLneqgcTsLACawl0rQgzAhxoiObzVLwC5KEm1kguxtOeTl7HPNCtzUwUNlSyag42dHMUzjZZcPfB2qIAR/mqrq0fwWKiE0PmXmr0vhhzICDK9xWZHg0dMAAAAASUVORK5CYII=","花椰菜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAHlBMVEUAAAAAjgADMisWWAAeTQA6fQBnxwCOjWHi0Z7//9G7CAIqAAAAAXRSTlMAQObYZgAAAKJJREFUeF7lkbENwkAMRU8oCxgkariCBVLQhvDFBhE1KHJPg2EAhNmAbMuPkgnOJU+/e8Wz5PQ/VECTAMQFTirLLGuljggA3dn8M/ir0x7looJexJ7D8HUOCAlZ1QxwxG6CplAQHGt3nxp217wpFYvMhj185G0iEhE4SL03wlsBFAuSd8rMNL3mlAJiK8xoPz4GbUjwYrTzeGtEkDzDQFTE+QFqWZq6LopkuAAAAABJRU5ErkJggg==","青豆":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABtQTFRFAAAAqP+Mce1bZ8cAALhlAI4AAG1KFlgAAEQ1zS4+oAAAAAF0Uk5TAEDm2GYAAAB+SURBVHjaY2AYzIC9vLy8nCoS5aWhILKAYgn28tDwcpA11JAwNsfhCVIlODqU1NKoI8GWJihGPQkRF+pIcHQoKQq6OFBDgoGho0lJUCwtLQHEhpBkSzCwpbk4Kbm4pYEAhRIMDB0tLkpKSkoqLpRLMHB0gG1IwxIwpEoMIgAAHetOXjwFf6sAAAAASUVORK5CYII=","草莓":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACFQTFRFAAAA/6SI/6QA5moAANgLAKkHwi0AAGINfgAGADQ3SwAZRfK2agAAAAF0Uk5TAEDm2GYAAADSSURBVHjapdCxCsIwEAbgG9Wtiw/QQdwDxQeoiLtBHLVw+ADK4eYkZycHtZxPoHlKuVpEURAvxz+EfJA/CcDPkXpioa1btPZ+Sro62EFOnjbSTEV+JkZoSz4i2ohaRVIRrfK6xgRDL5fgp0RrH27iJ0Z4XDJcWY55PhYuQ/Ob/wMAhCvr7EXOiIXjMjRfYgJEZGaXYdrDtM9RUDjNPNEs4wD19KSrcQM7QCdowSLVFI63EAO8Q5c1iYLXxz+fbQW9cT1vBTYA4B1+FBgBWvyl4BPuk7RC/03LWXEAAAAASUVORK5CYII=","大蒜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAD1BMVEUAAAD//9X/2Ye1jSdbRgA/5rz/AAAAAXRSTlMAQObYZgAAAIRJREFUeNrN0sENgzAMBdAcsoChC/AzQfkdAIW//0yVASFUgdTgC1bkQ97BTuyUHhySUpamMGRZB83UEkHw2wpV2OtYqR0W49tInnTcCKrg6CcKWSjEYCjkRxHQTOsdPJdDx3fBOqw5Dmu758X/hu3lwMWXtMA+j8vRNoDv3O/i3oVnxReheVV4TcekAgAAAABJRU5ErkJggg==","甘蓝":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAElBMVEUAAABZ22ApoFcUd1gIXVIGSUCL40JXAAAAAXRSTlMAQObYZgAAAMFJREFUeNqtkksOgzAMRLMoBzAqB6hbLoBhXwmzh9K5/1WqSap+1BWmWTl5VuwZO6XQObi7l5DRNQ6wiNTKewXrVI6+B6iq9Y7VVHeDs+nFcVM9iU8IggoApFYb2KsNwJxioPSK1WjfaACehoZAKcCOW/ho1mVDtwO2u/KJ9jV5HnXxcTvIv1nv5U7li0iDIEgJgJ6EI5lz1TkFQUXZPlH2OzcEOJK8HNySFjuBNMCdC/fWHAIvqV/2xcBPxh/Ax3kA4iWXSIhUF7MAAAAASUVORK5CYII=","蓝调爵士":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAFVBMVEUAAAAAPwAAiwAbYyslJZ47Vfd/zfT66oIKAAAAAXRSTlMAQObYZgAAAHBJREFUeF7dzsENgCAQRNE1oQBJbEA7MDbAYejAsQKh/xJkNTTgXIw/XIZ3AOvhKfX9GgJ41FpYT4iATL+9Q1KBR/UKVQBINmisQmY7boUiWAB3OANmCngA4gQk08GGuK2xDxWWWYTv/+rH4MXRFLgAEfRhNhfZ7igAAAAASUVORK5CYII=","郁金香":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAAB5QTFRFAAAA/46O/2ZmY7UA90BAAIsAG2MrvwAAfQAAAD8AmCHCsAAAAAF0Uk5TAEDm2GYAAAC0SURBVHjardKxCsJADAbgm0o7no9wk3tQcBQKPkEGt0LpD+7COaqIZixIC3lbuRZExMWmGULu/4YbEufeJSJydj/qX8glhBCWYge5+BhjufXf30yAa/De+0WYAW7lWDPAI6Z4F+3gconHMp4EgAkyoBpWewetrZDeGVDTDECkPbRj2qgJCqUV816ZUzeBc9oxDoqGtXUmKDSlgGoaLICGx1R7pLkyQE1jmvqTTPB5ZMPFTIEXp/fZGOJUFfcAAAAASUVORK5CYII=","大黄":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACFQTFRFAAAA8koAAKcIAIAAAHIGFlgAE0wAqAAAcAArADQANgAAjLc2gAAAAAF0Uk5TAEDm2GYAAADASURBVHjardSxCgIxDAbgTsK5dXKP4gOYN9Ao6KjWWUQDjk4BJyetmygKeQLPPqWc4HDi4Nn+U+AbQkKIMe/UmJnNl1QGXgAA8DwaMoUmUg+hzZGgZ0BEN0HslNv8ARd0U+IluXE0XB31Ha8cdUFPaQBaFAWZ8lrdjP2eaVjUMUADVlV/VL0V9j+8lkijINtAPSzPURlMpiH3tiHhoZ/nUxWM8QexDfE7kwasTQLhLrJJBLkXkSRg6iHk/tsv+RWezwHMrzV1kVcAAAAASUVORK5CYII=","蓝莓":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAElBMVEUAAAD///8Acf8MAHwaI9hmwf+ZfNz8AAAAAnRSTlMAAHaTzTgAAABwSURBVHhe7dOxCYAwEIXhJy5gcIOgvfIcQPVNILj/KiYcWGmTs7DwL+8rEi4E4aF7+KFBiqRSM1C5ILTUGnOdnMBJedofxx61lIMdYL0ElhukdFcDjj5Y47VEL0hplNuIqhzsPSwOcAJqWoADvvgHT1skeghJ9HMaAAAAAElFTkSuQmCC","啤酒花":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABJQTFRFAAAAp/9oRbc6DmsVFkwlBzgTThq0mgAAAAF0Uk5TAEDm2GYAAADJSURBVHjapdRLUsNADITh2fgAbfABolQOELc5AEbe+8F//6uwCAQossBjbT9VTUuqmlL+VANzeVT/hgbmArD5CACs4SHdB/DdvR9Kg57sPmx7yB+P7wZAkq9yH/nmuFAJDR7yllht5BjqKoE13Mdt8pzgPethkTpYFGez2UN+xt0PpYHNLFIbLIqTcqoH95Fj5ARrSPq6Rw3ESZnJ5pxwH0dAzwnE2baBeiglx/ALakMdzOUI+Kq4kK/39dUDm9l+B60GePyF7IEPXc+rZDxNaZQAAAAASUVORK5CYII=","甜瓜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACFQTFRFAAAA/650/4R0P8QD5UJgAI4Anx5GAHIGAFs3YQA+ADQAqtgAcQAAAAF0Uk5TAEDm2GYAAADKSURBVHjardOxCsIwEAbgW+1WEHeD+AJFEEc5Cs4lSyeHcuATFHwBOzoJceoitv9TyjVdCl2S+k9JvsDPBULkkwAtzSUciADMcyDAp2tsCd22sZCgedTomvqO7NjojVjAt7ZFho+1JWyRZQcbCcmwOcG9oUfQxdgcCOPMvZObA8BnwxcXB2q9k4o5F6nYbFOzl2hwL2Fms9NTzZqXgHacTZr+ASYdG1kCvsPXTCYPBFoNj8hshsiV4oHIudE4l8mPCgdvmicth8X5Aa+MC75jKf9fAAAAAElFTkSuQmCC","辣椒":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAA/z8UfHM65TI4AG8YrgAAaQAAACEAy2xKmgAAAAF0Uk5TAEDm2GYAAABuSURBVHjaY2AYcaC8vJxaEgzs5eUFg06ivMSFOhJsaS4u1JFISw1VUqGGBFuaoKBgaFgaFptJlEhLFBQUDU1LYKBQIi0NlwUkSKSBQWgghgVkSKSGCgoKGpuGpqWloYcoiRIMbBBbsAUqqRJUAgCrrVLnN39TIgAAAABJRU5ErkJggg==","番茄":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACdQTFRFAAAA/206RtAA/z8U0zMAAI4AAFs3xgAAqAAAhQAAcAArADQAQgAAO0OcTwAAAAF0Uk5TAEDm2GYAAACxSURBVHja1dIhDsJAEIXh8cWswteiyHAD1mBJVqGp6QEWj2DxJDCOBMWmAlNBHqKOhMyhEEVQWZaE8NtPzBND9KcBoAxfgAzF0qF2uKQCapeP4OZ5USIJMrS5BYoSb2f6A5HefawUV8FNAXwOA40ntjMJazZDrw2lgOwsj40xhic2HtNg77ktHQ7BTpmZ/Sp05/aGeJaw8dbasJUkINJHFBERiZV23qc/0EBfNZQKP+kJsmzzkWAux6wAAAAASUVORK5CYII=","玉米":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAJ1BMVEUAAAAAgAAPPQAWWAAsHwAxmAA/xANb/xxrVxOeZw/lvjL//xT//5cFsWhqAAAAAXRSTlMAQObYZgAAAL5JREFUeF7VzjEKwjAYxfFaXRw/RWdJL1B8iDibC0iJuwjxAIK5gIOjazxCdHOzN5AeygfxBImLjy75fsO/xT9s6LmfgL+F7h38NR0AxEC4t+HRpUMfZmtRfwPtK4CrE6HoiTuCAX4ATMNkEnClIjDbPuFOVkYqB/hmAEsnImpWJIOqYA8OK293ImNkgkyt3YOAOf81FUoFQCbGNIiBHOAVC8NrDKTDQOs1zEZUBQYy4XLWDCjFQBZwWut4zYIPCoC0JVhcQ/cAAAAASUVORK5CYII=","小麦":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABtQTFRFAAAA//ny//8U/+QU/6oUOZfvqF4mGlzYQRCWim984AAAAAF0Uk5TAEDm2GYAAAC0SURBVHjaxdTBCoJAEAbgPUnXLV+gQbrHhA+gP76B0FEy/jcIe4N8bFm3KK3ATaFhbt9hZ2eYMcYHK0PSRGRlBhEKEVEQmfAM2XEmSAKfKGYBSbsWZC5tjGfFoRARgO6tbF1qypdPBEL/BnK1MexGx+UGgrO+fZLgbVC/gKbUwwJwn+6o1r/Dqm0uZXNtF4H21pTHJeBR7tcmTgbWitzlcKPCod8onoS1jvc8HPy9+HAypkMHicyZiMmB09wAAAAASUVORK5CYII=","萝卜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACFQTFRFAAAAP8QD90BAAKcIAIAArgAAAFgAhQAAAzIraQAASQAEA7ZJ0gAAAAF0Uk5TAEDm2GYAAACQSURBVHja5dMhDsJAFIThUQ2pW7MHqEOT4EmeQJM8gStm0guQ2qpmZA1iT0Cyp+QABAFvHb/95GSA/0qSlihIwk5mZmeFoKOZaaWdUsqMAG/JzDgpZcYhZUripMMxBiRHaKUWkDEYAaA8vGxAFwIA6KtfhmFf3ub+CdxbwXx3v7YAoD7nsqEJoK8f/vQ9xHoBFAt7H8xkyEwAAAAASUVORK5CYII=","红甘蓝":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAAA9QTFRFAAAA2zKUqACEfwB9WgBouCDHbQAAAAF0Uk5TAEDm2GYAAACFSURBVHjazdOxDYUwDARQiixw4S/AwQLkGAD97/1nQibQoN8EU3BK9wqfLKfr3p1knjUMyewnDuB0sWawL0lKQiYnC8E+AJn+PgFIVgdoBgBJZ+Ob4BndVBgB6ajrexwQgnLUde51H+oS97rI1HLZbjOoOKFXEOrB+QaXf5fYBA9+nJdlA9rwWQVjp9SNAAAAAElFTkSuQmCC","杨桃":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABJQTFRFAAAA//+u//8A/6Mc6IcAslUrn6gNOAAAAAF0Uk5TAEDm2GYAAACoSURBVHjarZPRCcMwDEQFTQZwNug1XSCm/yWo/6FB+69S7Ci2IYEikfswiGd89kkm+q+O+X0N4BkY+QJwiwDCgIONBfQia4wT8MjryPwRWTxAvtgUs7R4ig+EEJLBpimXPrDGE708gHopZdmkkVgBqU01SwZOwDNajzorVtBxGNC+GveQZ8UOeqnN2FuikdiB3jXrJF0r2IPTQH2AKJ29NP9ISqPMwKYf4j6kSgKc68sAAAAASUVORK5CYII=","向日葵":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACRQTFRFAAAA//8A/74Ao8E2e60w4HUcWI4pgEozQGgeLEkUVCwOHC0MBZwCmAAAAAF0Uk5TAEDm2GYAAACvSURBVHjardItDsJAEAXgcQtyBEF3E8IB4AgVIBEbEg5AkK0gLykXGFnJnKDJKiyZyyEaREF1d5/9xPwSfeOAhgDQb2YDWuY1mBlNHjiEE/tN8BWHM3IALfMqoIu4h0mZJPBbxAFxgK+ygBzCJaKL6OLfHPOgYFcFd1XwgsX+aiEiQg542PR3U2C3r7UnM7MXZcFS64PUR7W35sP1JiKiT8kFIlUdQftcGM3MiNLhAxQ772KpplwFAAAAAElFTkSuQmCC","罂粟":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACdQTFRFAAAA/6QAo7UA5moAwi0AAI4AG2MrWzoAHk0AfgAGAD8AHC0MSwAZYIMcWwAAAAF0Uk5TAEDm2GYAAAC0SURBVHjardExCgIxEAXQqZTdLmhj6w0klbW5QjzCINrY7Q0kYKOszcAWImgxV8gVPJRkI8tKqmT8pEleMTMZgNJUFCMHuqoYusigIjU3ocLNqAVJYaape1Or5aBX33b1WgYA1GqzCSf5kmz44wZDagYAZhZB/wQTTCwb+GnDZYDHsjmWg91isFhs2kgAEfHgmZnvo8HzAWrGnXNn706IexYBgO/DL7TW/qwkH4ZiScelMMoH58bjU7Ml99QAAAAASUVORK5CYII=","蔓越莓":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAJ1BMVEUAAAAAIQAANAAAjgAWWAAjdAAxmAA9ACxG0AByAAOD/wCuAAD/PxTc7ICeAAAAAXRSTlMAQObYZgAAAJBJREFUeF7lziEOwkAQheEhIUGvIPVV+BokYk/QZNMLEPS6l96gNyCTcoK9Qg+A6aGYMGL9PhzPTT7xj/zhou32CzjGUgoD1nPoL8twXRiw249wTmnsRRrB78c9AggdkIUBOYQ0QdcNs+5vMOBZVTXQJwEn6Gs38wCyUGBbtxpoBX/XCPjGMgVuHuOhspDA7wOYqKuRadaYKgAAAABJRU5ErkJggg==","南瓜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAA/64A/3sAwVcfAJwRkTocYycvAFAHly7+PgAAAAF0Uk5TAEDm2GYAAAC2SURBVHjazdMxDsIwDAVQT2UOnKAf9QL5ilgZeoCK8Jm7NBcoUq7PkCKEYCiBAY9+g78s2+yfa5P744/ALF97Sd9Ck9Iknfs8U5KGekiT6MFDzjPROgZVQpMUiT0VySB6uB01VAI90IkebgudAKAOlqxBANA6xXviWlBkAQahdeh+AOgE4M2MFWBNIrkAlhWk0epA8RmCKsEsTVIkPUpQXdLjfD6EcrskS3cZUAfFSo328lQr4QZtdbM7YBY2fAAAAABJRU5ErkJggg==","葡萄":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAIVBMVEUAAADV/xzEbclmrx04cAB8GpklPwpBGIIkGi4OHAAMAFGE+DQZAAAAAXRSTlMAQObYZgAAAPhJREFUeNqdkrFKBEEMhtO63aJPMCAH18nYWJtm24NBuMriCNwDLMF9Au1OPIS/u2ZvMU8puXFRsNpMMUzyDfn/zIRERPbAgYDf3ddyQFdorzN3yPcse8iO8wOCgAhHxpG58/r4FO7iwL5Ql+xcBoiCxsxMVQHwY3bHIpfmFwObtGytbBI+cnvDjpmDYCxpbTpYNf365koxUO3aWHQw7Yu+IN+18hwBNqnHvSvZpGaG9zgom1SePKV9cXaWGKDmJ65P6ecThUGtnlZa9exEf6ZkAajVVS8aW780j+FyMJZ0W+qXpPWcDQHvfLCqNHcQBURusfmXXQy+AeefqtPFIYRZAAAAAElFTkSuQmCC","山药":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABVQTFRFAAAA/5kF2XIFsVYDnkQAfzUAUxwAtcKzRAAAAAF0Uk5TAEDm2GYAAAB6SURBVHja5dKxDYNQDARQV/SwQQ5lAU4sECxqFHQ9Eor3HyEiZaCB746Tu1ecLNvsPqlCUw7ESjyVAFXoDbTc1VwBf6FuUA7xETvgUbNXApAA/pe/Bh226RPAB6LlQcd50EySPkYhbKeV3D0WSwFJCWAWvxw99WkozhdmqFsPKAwhKgAAAABJRU5ErkJggg==","甜菜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAJ1BMVEUAAAAAIQAAbxgDMisWWAAjAAAxmAA2AABG0ABJAARpAACD/wCuAAAl3oaqAAAAAXRSTlMAQObYZgAAAMZJREFUeF6t0DEKAjEQBdAR1gOMhYLlCmIp7AVWGMRSiyCWNrnBEuwtAjYWNrGzTW0h7BX2UH5XJH3GX83kFZ8JERWCEPKbpcaUCf7Sfhce2/blswGRtbVHpgGXc5v6suD7xMyyYmwaQPDqGhNuAlZBITwqeeLA5QKX54NsPC6HVcv+H5+SD0hNZsflrEKfP+dAytDERw+oFBWYQ4gx8jSGKyEq2Ltwj13X/QXc6VNjtlrA5Q5pDJEGUg0KdJBqwDpIMVsFvAGpmaFWl35KwwAAAABJRU5ErkJggg==","苋菜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUAAAAWIWMzBR9SZ75dBmuTCoy/UrnihNlG7scBAAAAAXRSTlMAQObYZgAAALRJREFUeF6t0uEJwjAQhuGzExh1AP2oA0gXkHo6QOmn/4ucC6hd3xwU6u9LAwR4HwgXEvlfALAXqXwvA0/aIgM7xKECMCXUakMRkASQk95MzxIHEdRKcnwrewVQAlL56eOH9hptWAK+pq2/RxxWKW3Ax2hP5d3YIQxp2/gzmJH0qVAEaadT9T8XA3fU2pwSMN85AIBX9qqXJptIHLySeiUOKa0lCvOsOHIatAy0dVsEcgJQDD9xXYYF6Q19XQAAAABJRU5ErkJggg==","洋蓟":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAFVBMVEUAAAAANAAAgAATTAAjdABItQlN3QDlyhMIAAAAAXRSTlMAQObYZgAAAJRJREFUeF7Nk1EKAjEQQ+0NmpX6v0H818EDCL2A6hxAhN7/CAbnBp0FDCVA3k9Cmd2/qwB1G4C92RkbgAKuwGGgZoEitfJX7zdkgdKnReMUKBgfRT+/OmoK8DTQXI6FGQCApF3IY1cFvXnQXJul8PFOgIV+hzYrknOdB1puZv6glqu0lk+DGB//KinIgCgdRdMgf85fxGFPAEIxVWMAAAAASUVORK5CYII=","茄子":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABtQTFRFAAAAo4vlfk/RMZgAXybBFlgAQRCWAzIrKRJRfG3chwAAAAF0Uk5TAEDm2GYAAACHSURBVHjaY2AYKoC9vLyAGhLs5eXFxjiUkybR0ZYWGl5OBQmOjrQUl7SMDkolODo62tJcXFxcPCiS6OgAiaaluCgpKVEkwdGRlgY23UlJUEipo4GBbAmI6S5OSkqKgkoqLlSQcMH0BFkSEOe6IFlAlgTE52lpaR0dGFFEqgQkPjBFyZIYZAAAOfOIIcM34KEAAAAASUVORK5CYII=","沙丁鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAElBMVEUAAACq7v95vNIwhKMISHEAFU8GrXUhAAAAAXRSTlMAQObYZgAAAIZJREFUeNrN080JgDAMBeAeukAEB/DRBTQOIPat4P6rSNqLf5e2Cub4PkhKQp37rJjqBfAEgNAGPvWOKv2GQC71wBU6U1UxCIAmiMpoqdnxueXgPHWCiEh3GFALGCy/rbYM8vryJU4DSiF372yJXNEI+QwWeTZBKh3lGlXDhLfg+XtVwc9qB3nWTzaFCeGxAAAAAElFTkSuQmCC","鳀鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAG1BMVEUAAAAADUAAMHEAMnYJZdFDkbqQ0uOb///K8P9HzypZAAAAAXRSTlMAQObYZgAAAItJREFUeF7N0LENAjEMhWFEbgE2QBEDIFmZ4N6xwOmJARBmgiM1HWMTp0lvg8Rf5itsZ/fDkrS+AlLINQqYpfV+HRrIOQAT6kYA7AVBb8JrxTLWdUK/uT5V7zYgBEn0UVW1D/BDbp3QBmC27/PDPtuKhfZaGAQAXCUfbWkvjLDQwArDRYMwmuCC/+8DhwJoPgf0C0EAAAAASUVORK5CYII=","金枪鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAHlBMVEUAAAD3//7/+fKw+P9nx/9dmv8wa727C6ghMWEhDC0XTV39AAAAAXRSTlMAQObYZgAAAMJJREFUeNql0zsKwkAQBuCtQlpL2wVzAAc8gBlzAkcsBZMfSztbixjmCrmtTCSYoM1mlq32g3myIcyPqgIIvycVckXNXBIuXtAOq3VPRI+7D8YEftAOzGzP2xgLLIQMuCka4QpEFGMcO08G1CxnlSPjSrSDC4BPrajtfptIB2v7JVwSV+B9nO01CXK1TTQGNr6NLAZtWTuIGMQCVrED5ATLcRiiZ2Pb6RBytfFhEn0xDBPU5zS6A1o2+PPpk8FWEvzwBirfyqW6PkyKAAAAAElFTkSuQmCC","鲱鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAFVBMVEUAAAD//xPRz/epn/9na70mKFceESEbPnxGAAAAAXRSTlMAQObYZgAAAJdJREFUeNq1070RwjAUA2AXeIA0DCBYgIj0HJb7HI5WYP8RKNLgg8Zx8tqv0L2/EI6raNs7QLQLOdlzL3jRcH7zri6Itq1E3oZO8CIv4giSnFzFNoISXQgAV3VCiFYiACXW89gCJDmiDmgGZa9tK9dLbYWTcKGyle0XOmHN8ByUv5toh3W1hT+HvBH0hB47gfT/u9thj/oAwBRwOS2QkCgAAAAASUVORK5CYII=","红鲷鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAFVBMVEUAAAD/zMz/k5PgVVVpLACuAAAeESFiHJqcAAAAAXRSTlMAQObYZgAAAIhJREFUeNrV07ERwjAMhWEXXsAwAS8bWKYP5M8CuWgBCvYfgYIKcil0TgFqv0I66SmlfyiA8QAAJPVCBvBFz4es0QNMxuy+qJyOgMms6nvcOKSMVZWz2dX7QZeiwXzlc7FByDC7VVljc4wYcCvW8BXu6gXQYIwJ2KQmBu82O1kOQ8rsfFIcfqtexyNRx1FYuFEAAAAASUVORK5CYII=","红鲻鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAHlBMVEUAAAD/+fL/zMz/k5PgVVWCLCyuAACFAABbCAAeESGmPb7wAAAAAXRSTlMAQObYZgAAALtJREFUeNqt0j0KwkAQBeB0SWtpuzmBvgUPkId6AcFSMAyWguC7gJq5gre1UPzBNNnNa7+FecNOUfxGkqTiPwNBEhsA0DEPStkek+kdgO2yQGdjA8wmuVC5tUQkAER+1R0Ilbs7GyCSDbDQ5/lA8OvGOwEINUhylQE38wsxD6EGIt09GYrKbY8QAgCufbNNhVLeyVq+B9ghEXQCIrk0rl5X+6qbAJJ3ItlzyAPhufnXP+dBqRGhr2sSjJMHAzq8cUqek/MAAAAASUVORK5CYII=","罗非鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAG1BMVEUAAAD///jbwprzsyajo2XAhmWjhmV4TD5NMClBoePZAAAAAXRSTlMAQObYZgAAAMpJREFUeNqt0zEOwjAMBdCMXZE4gRfYO8ABImBGcssFajgA4TMiIdF/bBQCFSCWpPwtfVLiOK5zb+Er7iuZQBIn897bYRxUBGAHTqbeb8hLKVRkD9tHiMesUQzswVtca2NmI6AizrFWvzIE1WYU6I44eutUWyDoq4klQDJeu1MElRlwLoVU8cm0hYggaDGkCbPusTug7dDafLjWMoNuRUTi12FwC6BHKvGZYQbzwVWsF5A54/2DjoLHMfWSqQufP1k2pNd1P5IP/8kd838jBAAnV+wAAAAASUVORK5CYII=","鳗鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAFVBMVEUAAADj5gDishLJigCZZQBhOhUoCC6tBD6QAAAAAXRSTlMAQObYZgAAAKVJREFUeNqt0sEVwiAQBNC9UIAluNEGMtEGmNzzTKYF+y/BA/AeGg+C2Rv8wwCD2ftIkmT7aYUgP598gJYDAPcnRsdNBwDACL/+DenmK3YZv4LKpBhGcO6CIIzu7piYAyZqsQ7QCs5KW4lLcjs8PBcZyqnT8h+ohmQPrOUt62936QEL+mw47/QAI+p2S2o7mGlj3W7pvAdyExsZ4UP9EO1g36pthhcV86gNE5NoAwAAAABJRU5ErkJggg==","章鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAG1BMVEUAAADz9qv46nDYcwSxVgOMPwBpLABUGgAeESF2rW9CAAAAAXRSTlMAQObYZgAAAOZJREFUeNqlk7FuQjEMRb00zN2Yn/oFNYIPqGFGordvRfC4XZFaPf9ABz4b+UUplcqS4CnxiZx7nVjkX5CUu1EJSALgvgmkPxUTsVMz0yUbAAe7XZVoZraGbRoBtkXrEHlVjaP1QJ6mitnzpBXv1ggSw2di92JZa3mPasCjYis8dJcf09cOvRft9WBqYvb8PL/4WZqBzFyXDLdDaPXz74drAbYGgGhf7/G6m1aQ6CPRO3oPrbmnTYAnRGqM0vjgI8C/jZ8e/hcWaxa59SA75178S3Xl9qZlKuqBiI+MzcwDu99mtQ5cAfGk80ks33wzAAAAAElFTkSuQmCC","河豚":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAGFBMVEUAAADz9qv//xT80ADeiACOQjt3RAIyJQDaBsjTAAAAAXRSTlMAQObYZgAAAMZJREFUeNql1L1twzAQhuFrOICRDegJ4peCB9DnXrD09a68QAqtn0KSnRgKENJX8inuhzxGPCI59qMOPISv2fYr10IynQGKfM0e3gL1APkI8A54EjB/AXCedXEjJHskHzl8APB5oGsEjyy1AvbW/9ACkSyJohVPmSI6N4CnH6dbeIgGWHKoXy+Dol/lVkGEJ63NnzKwTbcekimSBOs01W/l1kKE/TSK7EfyaohkXSxJkseXR10Jy3LadLtbWwdL3G9//Cb/gm/rk7jk7+f45AAAAABJRU5ErkJggg==","大比目鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAFVBMVEUAAADuz5KQjW5xcGJRUVE2NjYmJiZ9Dky0AAAAAXRSTlMAQObYZgAAAMJJREFUeNqt0zFOw0AQheGt3K8iLjAJ9HgiLsBz6oD8XCNw/vsfIQWgBEjjNa+cT9odjWZKuU4HYLv8zkLoYJakuF8BHQAn+6Uyq97Zx0bgI3XAozxKUt3kGvCEJA2WFDvx1grAyXrO2Mm21A6lFGblY80+NNgTl8k2Qd1kbFPSKujwa2QfuZcGX3pdCAAg6avK9wcN8B65l21PAFfjWw6zsg8dADxqDZSO2GY+8bnBP85iKZTCrHig/M1yuPF6M/xPznxhwBAgEvvRAAAAAElFTkSuQmCC","比目鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAABGdBTUEAAK/INwWK6QAAAB5QTFRFYRYr14NN8bJcmUQzymE0AIVTAFtL+OpwSrWN////QCr/1AAAAAp0Uk5T////////////ALLMLM8AAADJSURBVHjaxJbbDsIgEESLQMH//2EnHLJy0Ue280CwO8d0pql4vf/rmtUvPgGYI8YYQng1aQPjD8iUUtIMaylFe5hHAG7a3Is0/bbrAuBTAA3occnAdzkDuEPTnsEZMLdWZjnnEdN+qtULoNlaKw4EqdUf4LM9ZrOSpHfqC+C+73u04ibVmuEYMCo2qd+lU9z07gPYm0kGZoRBvCRae9rDAI/WgEV2z7h9AH6niLE3TR5z+wBA47G3n47TRReAs2ef/f4/cRz4CDAAJloiJFy0z3MAAAAASUVORK5CYII=","鱿鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAFVBMVEUAAADy/ve1y/dLjeYKSI4AJlUBAPpU71GXAAAAAXRSTlMAQObYZgAAAMlJREFUeNqt0rFxw0AMRFEkLACcoXMuqQYEXwMmnFMifwFO1H8JDk5WIivgjZC+YBcYmD2mg9X+m8PAFjrxBuiIs7zXU0wjSO8AM7aI8mKPQ1AzpngRfgyke12gETpYjS28l0aPwl/pFogCF7/9uH/cfEBzAm2gKbiqZuhEfuNDCwBRYIu6eRRq6Ra4ij2BXCI+kz3ZgtVa4OK5BHtK0hRxlg+YNYLmzCU0p0bPTI0ONIB1uLv3qo3dPb90v+5RMAPqk/GY+sHH4BdOQ6jcPfIJfgAAAABJRU5ErkJggg==","海参":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAElBMVEUAAAD//xT80ADeiACOQjt1BwCZVaaCAAAAAXRSTlMAQObYZgAAAKBJREFUeNqt1MEBgjAMBdAcsgBu4McJ+hmgwncE91/FQ5CCegk1x75Dkqap2T5cksxln5EGLSQpdYNLCwFgpGofmJmLBcMFnNQLZpoB/AnuA0bi1geuKPcrRw5UD5fYBVpP4xLbPJIgrVXiOhxGm4Wt27DWdhrivbK0BJykegpm6PFkAQtIklsTp0DiO9o65cFc0W3EbsnzEHOt9uunSMELrWCCMPVHuE8AAAAASUVORK5CYII=","青花鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAFVBMVEUAAAAALEkASYwAiPQ5p+xk1s2T/7bim4Y8AAAAAXRSTlMAQObYZgAAALZJREFUeF61lDEOwjAMRVNOgFvYy0d0B4sbcIGC3L2V8P2PwPeUgQlHfEWR/N/gbyVy+RaosbQD6WGLE+XBDhISTC5H81XSgLVeBWfFxUJzHrBmUHfXG1RV9iUNZFCmpGsvBdAEJLLy2BK56aRB6cSe8Lf5BpySoL7oLO7RgFkbAS0AImyQAfV/9JGS4p0GmJwDs0FoUJsbACCHR9Sd6N0wljwYCy1fCSI0nRSow/tWrR/Av7bKB99zaw43ysDUAAAAAElFTkSuQmCC","太阳鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAJFBMVEUAAADfoFLYcwS8dC2xVgOFUyWCLCx6MwBpLABYMQs5HQIeESHROClrAAAAAXRSTlMAQObYZgAAAMRJREFUeNqt0rEKwkAMBuBsBbcDN6eGguJoEF/gQFcp2Z2cOxSyOmYXh9tcOthX8OUkrVILLr3z3+4+SHJHAMZp+9wBEkAquw0hMHMSZILrNtzYLZ7MfD7Fg9S+fVh1PjraJkPDfYhoGHc6wMxm5ZIQEVf69SExYNU3iLnzhySwZ5eEuXNzrxdIgsYa2K3qeGsmQOhCZG9WVVxKPFwJCy+1VcfC+308QCZSv88iMvSIgH5xP2epIBFoJ/Aj06Eb9F/wj7wAJ/fTXRld6nMAAAAASUVORK5CYII=","鲶鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAIVBMVEUAAAAeESEhKSwtGyQvNzw/MChURzxtdIOEb06ol5XAbjv13XFpAAAAAXRSTlMAQObYZgAAALdJREFUeF7NkjEKAkEMRYMD9l4hjZYLwb2A3kDGenEhiKUWc4XxAuKUtntK/5DGOmn8RZj8N5AfZuhXqioDURKdKAJ0FlTpwiEEzFVoDoMkOefls7HQbsDMss8K3Ra9VhnVCVZcHpLPPSjc+myY4QbHQwe8LSLS3hU3fADqWS9c7sy72l5Kaw0CuMiqE4XAqLYzBvR2IA9IAmFtc+3XojoAgkIYgGquyQEwo7OTWBcBxv4Q2AOEwRdNR7xNugniuQAAAABJRU5ErkJggg==","虎纹鳟鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAIVBMVEUAAADveC3dXRqybBijchiOXBXBMxxqQg1rIg1QLgA1HAzQtlStAAAAAXRSTlMAQObYZgAAAMRJREFUeNqt070OAVEQBeBpbecVViJqt6K+DZ0w2dgH2GhFZEKl3B7ZHJVG2POUShbNdfe0XzF/GZGPJCQpPxIICXlTzVsA1tCcmpPXCEhI0rZq665mFgOswbuhMjMDEAUkzqpLaE7bv00eDpLQdtC581M2lxgMrKEL70ZwY5YHiYK74ejSnkv7RTzorOuGabEqm9cOAAC4EJXZxqWD8lXgDzh5773twEfZaDQcpAPNzE+/fyIcRHhTP0ErIB20BiJAPDwBFRv4fd/62FYAAAAASUVORK5CYII=","大嘴鲈鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAABGdBTUEAAK/INwWK6QAAAB5QTFRFH0kjN2gAWY8Kg7YLGjMn29aoGi8vmqh1HhEh////46IP6wAAAAp0Uk5T////////////ALLMLM8AAADESURBVHjazJXBDsMgDEPLWID+/w/PizUvVJM4kc4HlFK/ClJIjnOlI+j9eB/wdMH0cNVabwG4UFlLKbCOMTBO+8gCEGOhMNEtAJMEuI004OIuLuVUSgbgAAOgBEVm+tMpAN0klVPGUO89GSCDMbrxie4ys28+EwFeSwLVhcBcYDCfDOBda00AZR/JnQbEReu0MZs8glNl2Q/QzXOGbbCQ6Zb+rv77AeYU4i1FsG5IOwFF8MVO8w+ACvqibecCS3cK8BJgAHwZLQHiwEyjAAAAAElFTkSuQmCC","鲤鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAG1BMVEUAAAAeESFjPjSoZCrGl0XltlDtiQD/k5P/1Hc7+eDqAAAAAXRSTlMAQObYZgAAAK5JREFUeF7FkT0KwlAQhB/JCSzswyaCpWTMCVzBOrrgBfQANvaC8I7txAhPLHcLv3K+YvYn/SBvGAQFIwxGpAmIGugFANPF0mwUt8BWpYXuJnG9BEQNO6l0SuZx77eAGIU1ujc7Ij+nzX2CoP+cL5MHC/wiVTIVnDOxMSSkxVxAOGtIrEoBNl5RCdHDJ5VO3ULWmQ/g2kKahMHcgh0sLIerkZJDFPf9zn+LAncOixfLs6XWPFhGjgAAAABJRU5ErkJggg==","大头鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAFVBMVEUAAAA4EAlVGgBwKQWVOwrOaSvdnXnW91TwAAAAAXRSTlMAQObYZgAAAKFJREFUeF610UEOgjAQheEpJ+AhB4AXuYDFA6ijew3jAUjo/Y9gJizcd8JbNf0Wf9LKcSOJNgYJvo6qGgT0yhH6Kn7wTAA6emDfDSL1IAkkbXHgGII9wMnsQ0kxOGV9mjfuMUjgWc2sbMZB6qEhgDyrfUtZ6b1W6sCzi+arlZX/56uDyfLs34le7R0CaaiP7FcJaCUEe+ZC8QXBMxykAg7bD1eUXXyUNIpJAAAAAElFTkSuQmCC","鲟鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAFVBMVEUAAADZ//+Z+NV0wr5Bd2oiSjokMyhgtpFmAAAAAXRSTlMAQObYZgAAAKtJREFUeNqt1DEOwjAQBEA3Th+JFwR4ANqIHmVDjUBLjZSw/38CckAiKJVjrp1iz+ezQ1hWlC4hlENlXRtJ5eCRANgXQxRPtQcs2s0G3cAOAPwog8oAmh3RshDSmQ81O/DsErDtAfVmChi5HirjmG40BZCzIa4BP0VOAXaI+g4jE3Q3e0myU9jsfjIhqtkCLVOL1Xyu2fBe+g/8rEw+SClmv3gQ+fDPr+Bv9QKlq43uYm+U8gAAAABJRU5ErkJggg==","鲢鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAFVBMVEUAAABDP0BRSk2HfHStpJfAhmXZ2dnNFMGDAAAAAXRSTlMAQObYZgAAAJVJREFUeF61k0EKQjEMRO0NjMUDGE8go+7V4AU+vYHk/kdwGgHRZaKPQmEeMAOlq2+aEN5VwbQDhx8I2ShTHlnnhQSqiiAvmowFs+BoFDE3L4juYXe3q+quIMKxwN3NjFsrYm49uz/MLiyoiY6Z3sCCioitkZKCEMKtmClOoyS2Yyx4vUF8gKwg7aOzIqKmLt41KfE/nh9nTIo61PV2AAAAAElFTkSuQmCC","鲷鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAIVBMVEUAAAAISHEJFFIjDCwrO50whKNVcc55vNKIifeq7v++4N0NKLlrAAAAAXRSTlMAQObYZgAAAL5JREFUeF610rEKwkAMBuAofQBvkK4a+ga+gJTo7hDEVeR2BwnuIq5O5WY3n9L/WqHgmMNMuXzLH3L0U6EvNIWAkarauQhEhJdB9/Z+rQBh5oVKHvcY5gqwa7KLlkA8SagNo9RlcwNqyIqRHlJ6BiI/0CSYWUo5q+6KAGsjErKOa7uhNoCZ9V/EC5VIy3nhLk/Ru0G2EXeVjWKKHofxQ8vcSDzy97vc/MALoinjPYCsyQ0owJiSioCbHMYBf6sPIOuvMKACFpMAAAAASUVORK5CYII=","大眼鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAGFBMVEUAAAD//9H46nDMsgSqjS1jPjQuJAIeESHAt9KCAAAAAXRSTlMAQObYZgAAAK1JREFUeNrN0jEKAlEMBNA0+/sU2u+gJ9ATLMPWojvWKjonELy+xSKIVv7fmDIvkJAk4its+xTRDLYlcXQrFOuwedzZDr6J5GZLrFUPnXS0JvpKDshFPWgiR5PkaJ9Tu2iBeVYA6JvhSg7ggFy6BaKYJFZEn76gHornBgByae1rodg3aSKAzNQuotOr/DeYd6c9MlPS58v8AlHsC9B/ZKsgIjq9vd7fQMTbkavhCSFamVvLPKVJAAAAAElFTkSuQmCC","河鲈":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAG1BMVEUAAADm38PmxD3EmCWWcA9qSgBBKgAlFgAAAADyf6OJAAAAAXRSTlMAQObYZgAAAL9JREFUeNrN1DEOglAMBuBOMNdE9tfBA1DjAbTxAlJmEqCzA6QHcPHY5mEMalzgLXb9hub9708BviazOA1AImRmLcc52HrI3d2tEwp4vzHt1oOPqrVpJUSEG8IiAQaRs/FeuKRoKTCqdcLMcmIKOIe4HCB365WZ44Kt+jUBAKxXORIF1EqSILP45oBYmA9JYC0/s7MmprASprJySYiv7HKfW7wErFe9TH9gn0VeDnFHr28tToDJtP4/APh1PJbCA0q5oPxIYuUtAAAAAElFTkSuQmCC","小嘴鲈鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAIVBMVEUAAADbv7j/k5Obf3+3dBZ/QBlPPENMMzxWLxMzDBkeESGEVIJZAAAAAXRSTlMAQObYZgAAALlJREFUeNq1070KwjAQB/Bs1fHo4O7oJjfUB4hQZxvwCTorDn+6CSLcWIeC9wo+paQFQcxgmnpkyg+S3EeM+V/MREQmgLnKzdlyAtDOLVdPu9MUAIBGXWV9lKLtWMhARNo5u3W9WLkkQM76EFdZvw7vzOPBGDS+fCJCOeNoUmDoBK+JCwRa9DMA8G/dMy3weXMk9BXkjXABnDkRfNpXv4UTJcEwavd+K8PXDEZD4PSxUNd1+HfHwxTxAuuurdqHGfFrAAAAAElFTkSuQmCC","虹鳟鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAG1BMVEUAAAD//wC25Kj3r1P/XVKpagBzOipRCCsjDyfofDv8AAAAAXRSTlMAQObYZgAAALpJREFUeNqt0rEKwjAQBuBO7dzNOYK7nsbdBmeh/HUVor8PIOVewceWtHRocUnSW7+Du0v+olhUpapa/KlIqFR7yHkF0B715iuWfORBpXxB9rVY4pYF2gOtjJUOJflWkmLpGpETpuZooBfcFYAcnRxMDhQl0RGt0IvZCsl0GM7mcxhgQ1MWfMQ1YQC6cH8ilFRVenEXA4Sbp4hEA334AAB8YZa+BCDDgCuX0Y+HcWOzWw1mL5oDw9LZ8ANWxaX6M8KZ2AAAAABJRU5ErkJggg==","鲑鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAG1BMVEUAAAD7/////xPH3uJ6qr5BXIUNJmsbAhsAAEXD6oHeAAAAAXRSTlMAQObYZgAAAL1JREFUeNqt0zEOglAMBuBOhPUFT+DirD94AYuzidTZxPCHG3gAwPTYDgxCcJCHXb+hf9v3RKZFkqTMayH4i1YpClsLqbO27e6JwuwSDyTZuFWKwxa5xkNCLc170xMAIFfeY0GEtXmnAEIGHEdLXA6S0FtgH0IGPa+D1O2KEAKAT9Yo8N6GBtOsUdDpsD53XwVD1o2y8W9j/wwJWRuA4fWPxl4MfEBLs9vsFy0HSd0qnR4nFkS8xb9AEoqshzeeEaDhaSUDWAAAAABJRU5ErkJggg==","白斑狗鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAHlBMVEUAAAD//6X75aDj37bDpkaZgTFzXxs/MgweGAURBBRNiUaFAAAAAXRSTlMAQObYZgAAAL1JREFUeNqt07ENwjAQBdDrTJuCBdIwQDYIX2IAOGUBOCiDFPLZAE+AxLbICUIhocAxbp+lb9+3RabLkbVIOjiytT+AI8/Z4252ZCKwNVXNljrOiAVH20N3AJACZLiwHRTrApvBWWPBEZsuYFsAyFfvPqKBDbRiCABQ5rzobAg1NIOABvOha+IVUId9HxX9DGF8Vx/OWubkaK6R0Fq/SGqVBOLob7ST71tJAhFZ+PDuv/zJeHCc/K250I0yGZ6/f83qYhdsjwAAAABJRU5ErkJggg==","沙鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAJFBMVEUAAAD//xTis3f/k5PfoFLNiEfYcwSjajXTOzuELU50PBoeESHCVJsjAAAAAXRSTlMAQObYZgAAAMFJREFUeNqt0yEOwjAUBuDpuV2hgRPMgF3+IeaA/SBQiPUKu8Jw2LqJkSXPo3Y50mahAkzXPVHxvqT92/QlybqViojMaxzIALWBjK1uaIyJAbv72JJkjXzXmWcEONP3bHqT57x7mEjgRZPUDfN9FHzj8jaxhvQR8CJKewCPGU8qEmyXxEEDWA6poHRZXWJU4t8jHNTWNnltRQSF8mcEggxAoVDNf1cGLASX1XZ7H9JfIhDsDPT/JjMUkuRnWJfDSvUBlY/x4ckYOFkAAAAASUVORK5CYII=","木跃鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAHlBMVEUAAADdxHbgljjbYC/ISACkMxyPLyxfICF9AABGDAoCLJayAAAAAXRSTlMAQObYZgAAAMZJREFUeNqt1L0OQWEMBuCOjG6hkXBWTYhVvoGVdHABp2YJGtuJqaOIn7x3ayKOGByfd306NOkPUT0AcKQP+R5aERUBUFUZIwfiwGkGX3dwUS4yoBVpwriab1VVueePjn8B7qYnyICzoIBv1VZuperypd3mkGawUmVo7u77DCDCzXUhvklc1Ef7A1xNRs7M77vTFNqwUm3lAOr1zQAAbu47A5CmkQUnlqH5Hjgn7ufBRUUER4qIqCgHqA2d86dLbQ5/+QZ/zh2C7vBn6WcgiQAAAABJRU5ErkJggg==","幽灵鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAHlBMVEUAAAD/+fL//9Ho0YbSvHf/k5O1qZmMjIx/a0dWVlZUxwLNAAAAAXRSTlMAQObYZgAAAMFJREFUeNqt0jsOwjAMBmCPZETcwF2Y66HdyQFYuEJgZqjFhoDBbAxIrW+L3PBQYSFN/y35pDhxDDCM9IHf/A2qqp1tee+JSI5jwSk3QS6eKp4viErcrEeCthx24ldEFfMeM8EKEGFhBRDxed10AKcGJcrJdnH5bmI6AMiZqBYsKBdm/bNrMcuG+Ox43c+Hp4JTvVsHY/sG/UgEbZmbYDUQbeKuOhqsRsthyzb9TvmQAXF2X2u9wVQwTDp8H50FU+QBX07YiNMOCQoAAAAASUVORK5CYII=","龙虾":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAD1BMVEUAAADbYC+kMxxfICE6EgDrSYQmAAAAAXRSTlMAQObYZgAAAKFJREFUeNqt08sRgzAMBFAd3MAyNMCSAgLrAvhs/zXlQH4kXGzQ0W/Go7XkiFfZjsMqhWS09hSR7Ok0NPQU+9NKYAdl6x4R31wDyvZC9joLEV6oASSV969ZClu7A7b8J0ED2EvZyt7nKAMv1EgAvBkNPxtTATPYSyO9ih3Q1kIyez2vTrbf7ZaBba8i+fsNKmA+mnMt/I2zEiIZwDWwhb8AHv7NZThcYkMEAAAAAElFTkSuQmCC","螃蟹":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAFVBMVEUAAAAMlABnCwSgOgDaeibgZQDg4OA0dNgkAAAAAXRSTlMAQObYZgAAALJJREFUeF6d0TEOQiEQBNCVwtp/AzLIBSRewHgCzPZW//5HcMKSjfVMKBYeyZD/jQFgBTmgGiPC/c3FPbqjjfcLIhS4+3gg5vF0nzrwNJ8Ipg1UBdA9Ts+v2fXcrRMK7Co7bmaXI98pQDgBK4S4KgCRE7A+34fDKihQAPR1GqFVAyRog8v/M1mjAAsI0ZHAGgEYApO2ChSI/0GLxIwqgs9t+7S7BsyeClD3PTMVEFNuNfgBlnqaRYaVjxsAAAAASUVORK5CYII=","虾":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAD1BMVEUAAAD/lYbnYFR0DiIfDgDPK2xFAAAAAXRSTlMAQObYZgAAAI1JREFUeNq108ENwzAIBVAkJvjyBPleoPHfIOr+M/UQojhVLoT2H3kHg8Bmf4j2vKogiQsAsF8tCx5VAO+Nk6VBgwB45HwjCy6tIMkes5+95oFdACSxi70Ee9VcaEIrAZdYgwa/l5ECM62ILl3XE8nD4DRwCcxFctpEAY7bvf8cSYiza/oJmOv+jQdQzQfU/kdf5BZX3AAAAABJRU5ErkJggg==","蛤":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUAAAAoiKcrSmZ0u7yAzs6+6uHf/+H//+iRHn1NAAAAAXRSTlMAQObYZgAAAKFJREFUeF610csNAjEMBFCUDsI2sJgOsKCCwJ2PQwGAKQCxaZ+x0Cp3G0ZWDnmHcZTFX5IIiQMhq4wYjgFIlAfmreizMXNekhtQK1XLQeXa7DxmGr2w5jYp7wxwtheH4C0GVbF0EPQhuPqC3pzQX74XcH+5A5BE1nkvGBhv8B8umDeWS7E5265e6DU2VuCGXpMHK4hCIqnaJpUTxWGOB36dD6aAk0bQKBD4AAAAAElFTkSuQmCC","鸟蛤":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAElBMVEUAAAARDg0rIyBMPzpbTEaIeWzQN1m8AAAAAXRSTlMAQObYZgAAAJVJREFUeF7N0eENAiEMBWB0Ah/q/+N5DqCNC5hu4LH/Kr4GXYD6w4YQ2i+BNpSfB8mxZ2FPXrvMHp1LCngxrb652J9Mwep2Z38Fx77MA06C6DV48xScu5kJ3F1gN8zDUV0GKMQpqFQet5vJ2Oah7KBEYwPg6qhMwLdKmc4JiOE/k8fXNmRAz6AyogGHkoJhGNUE/F28Af0wZPAnVDAHAAAAAElFTkSuQmCC","牡蛎":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAElBMVEUAAADZ2dnOxrutpJeHfHRRSk1RT0A5AAAAAXRSTlMAQObYZgAAAHRJREFUeNrd0rENgDAMBEA3GYAVzATwsAAxPYL8/qtQhAIRURBTIL694m3ZIh8OSS5vQKBNanNpVRChLQp7DiLcABzmgkAmQ87oBZsJAF2DXk8TV4K2sAgviDAZV83LO+GoUcVgXsg15PVQVSCBtx/8FP6ZHe7eXidJS7SvAAAAAElFTkSuQmCC","蚌":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAFVBMVEUAAACryd6Np7h2i5lIYnMvP0oTGh/AiEPwAAAAAXRSTlMAQObYZgAAAFtJREFUeNrtz7EJgEAQRNGNLhesYLACF2zAwdhkchHd/ksQDU2Euw396Yu+2V9tJFNAUtcngCQfgaEZSnB2d9dqjRA7+JQABwH4FO+JCjgliUsCWIm7zRLg77sLJGA0kLKTfckAAAAASUVORK5CYII=","小龙虾":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAD1BMVEUAAAARDg0rIyBMPzqIeWxWef6OAAAAAXRSTlMAQObYZgAAAJtJREFUeF6t0cERwjAMBEDcQS64AQQNgGgg4fqvictoGD/4naOXpX1ozrqMasAyHjOATgCC4im4JveQHdBggxoBgLhnPjEJavLNArU2aKod8WC+Im5a4EN9ohaQxBpYfKjM3ENWh7FBOZRAyRU7M7n5gE5+UpmVoK5rQoOm3I7+N3IAqjVIoqZN7EL/P6cPClELbRixyVOgwp8BX/RCSVd2GOkbAAAAAElFTkSuQmCC","蜗牛":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAALVBMVEUAAAD9/S79vy5r6m3/nABxxE7veC1MmT0deSJBXBsUWhZhKTgHRAoSLQ0fDgC21OTJAAAAAXRSTlMAQObYZgAAAKBJREFUeNpjYBghgPfu3TtnzhyggsTdO2dWrejo6DlDqQTv3TPHy0ODjcsrOlCtIUviaOiqNWeMLcAS3LspkjheHhpzJjRq1d0LDLs3MFAisWrNmTOnVhnbnLl7e7eg9G7yJRgY7t7oKC8NXbX27sxJSu9eUyDBvRsUH6tWnTnioqSkpKRNvsTubWkgkAISdXFLQ/icDAlUgPAE6RLDGgAAPEfy1LH/b5IAAAAASUVORK5CYII=","玉黍螺":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAHlBMVEUAAACZ+NV0wr6tpJeHfHRBd2pDP0AiSjokMyguIxzUIZu1AAAAAXRSTlMAQObYZgAAAJJJREFUeNrV0rEKwjAYxPFM1jWTswfBBwj4AnZxDRxxLAjfA7ico2OfoJK3dbadmnTQW3/TH865f5ikTUASAsdXK0hiArNaoRMABDKhHZhAEic1gh5AILN4G78jVkInHL33HoF6tsF+ZFZ5yx9mETVg99hfyzyiAnbWX2I82+I4NVAmK5MtHrgenLPB2eA2gR/bByXUeM3/QEmnAAAAAElFTkSuQmCC","野山葵":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACpQTFRFAAAAr+1J2ak3frAwqo0tYYggiXEhSWoTa1cTYz40JD0ALiQCLB8ACRkAjLN2qwAAAAF0Uk5TAEDm2GYAAAEESURBVHjardM9SkNBEAfw6YSQZrAIpHx4AZlCSCmLNwj2EhYLC8ViIGAbXi4gTiqDReSPXiBp0grbp9q7yLxERbB5+xy2WPa3zM5+EX2Fquot/RFtQKcAwMw89M4Pt4UjZWY5U7wI3rOI8EALgcgTrxRA3ul+vULogY9Fp8g5551ipXLKeC4BLFlExpfqCzxkvReveIgC0Dvmgaf27CN4uUsfKYFmq5s1DjPeEvX8IEqgucjN2lPLyGfsL6kAPPrJzGwBvNb13NL2+8UVwZMP1bMYQvgHmMV4VYXzqiPUc4vXdZyE6iR0BLOm1gtvnYAofZg9xjgJ8Sb9+urtgfrpEFsqhU9jgolJd2IsOgAAAABJRU5ErkJggg==","黄水仙":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAJFBMVEUAAAD/+Kz/41yT/wD/vQDqlhcA0zXJXxQApwhWRxYWWAADMitB3TX4AAAAAXRSTlMAQObYZgAAAPlJREFUeNql0rFKA0EQBuDtU03eIKOCrSwE67AvILiVlRaDJK1grUUYLr1gZyUy14gBkfwvJ7MmgUAKd+/num9h9mb/EPYZAUA4kmrAF9OY8TkUAOQr4gnlGxxYDaBEnznNtp/15d4N8C3amdwSn6bHh8QTkrn5mHrw3W0M68hnOefMJ9F67JZaCcXkjlNK+TqlGcvchoA+EY39t4lIuwEQwuuLxAsiojgVewvN8Pck+FE+14PO1cII2hk2pivoCvYuu/q0gNyr9ZBFqYuqLNAGWMc4FcDZJy0lXmqpTz2U+KWXzvahfq4J9hsz88puz4UBUIaFo/kv/AL1j3QoHAW22gAAAABJRU5ErkJggg==","韭葱":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAABGdBTUEAALGPC/xhBQAAADZQTFRFAAAA///4993Ck/8AxLC6RtAAjoCXaVN3AI4AVkcWgiwsAG8YAFs3QixFPzAonQAAAzIrSQAEk78xowAAAAF0Uk5TAEDm2GYAAADeSURBVHjaxdbLboMwEAXQQyCPliKl//+TkaKohNjQhWUEYdNFZWZlae5Z2JZHrmzquljfNt2qIJhzLwZw4riRxcCVOzjQEmjWuM2mDEjpIzWRSEsPaioCLzpuBcEjH2LIGwhEai68iNkUACmdGqkSeDBypKGhLw5OxNx7cl6DQM1AWwr0XHhwBnEBOvrF3V9KgfQCZ1kxLXIWAUXA29S48c2Yn0GzmWUlQaouRwOf/PDcFXQMTIyMTHnCPvcGcZHGVx67O4KJACYq2l3B2zYOfKzTu4Bk5rr/5a/xz+AXW37xIRhzW3cAAAAASUVORK5CYII=","蒲公英":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAABGdBTUEAALGPC/xhBQAAADlQTFRFAAAA///4//is993C/+Nc/9Ul/70AxLC6ltYv6pYXXrQsyV8UQHcvaVN3FWVBdRsXQixFAEZCAzIra5u+XAAAAAF0Uk5TAEDm2GYAAADUSURBVHjaxdPBCsMgEATQNFFjrNXd+f+PLTggrSQlh6pzCKI+yOq6LDfyLFnupzPIORtjrLV3zf+AiLxKmt3Hcazr6pwzxnyZzkBEtm17lHwaAmvtWjIY7PtOUwGAEAKNcy7n/FXxEEAjInV3jBFALmmvuTOgYVJKKAkhALjsyv6gBgANC5gF+NMNqMWcsCHAe88FAKqaUuK3zk8BvFpVZdtxMAtUw33EHPy67M6gHqiqxhi99xxPBHyTLIMNR3b5UDsDnmmzXM3J4Q4Bp6/xar4neAOdTD5NihPJhAAAAABJRU5ErkJggg==","春葱":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAAC1QTFRFAAAA//TR2f+qxdOUev9m4qq1rKB70EbEAMZFjTegAI1DSUJKAFtGSRxKACczyChUYwAAAAF0Uk5TAEDm2GYAAAC+SURBVHjardIrDsJAEAbgOQDdZDWOA2BIOMHIpklFJZYr9Aqrakk9gmy4wVoUWYEjiEmQDWn+M5DSihbX7o6a5BPzJBoFALx/2cpTGJACZyAi7yPAZouO0wjAGdCYcEDrTQV/t8P8IdAYe/UAiMJAwd/YXgwzT2vMBnwsp10BtL6/ykJQsGceGlUw1XLo1zf+vGXgnNvtj5Np1SJIpMi1Xrv/48wHeZZaR4JXXeS6OEgUqE+lPCgcKBERIQqHL1a0IOiMkCGbAAAAAElFTkSuQmCC","鲑鱼莓":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAAB5QTFRFAAAAW/8c/2k/SLUJAIAA2AAzFlgAawAzRAAhACEAP2TgtgAAAAF0Uk5TAEDm2GYAAADJSURBVHjavZOxCsJADIZvax37CgfFrtLJ2T5BIbRPUHBzkTiKWPzdKoiQt5X0CkU6XRRvzHfkuyN/nPvfWYmI/AY4J49MBr3xLUiBa9Xtl6ZIkDAfyRfAXZQNdqDVNVPDRCTPqtyKGeDG1IKZqfby6qpdOWliQaKtVZMTM+Mu5SYzghRUe9XUHr3+fxpMPECvrYMmvFsTYwMXT+2s4cOYGBNwKfgErY6aAKbgRAL0pENtOGjmsJmAL+Bz+qiagC7A2QFYLGU8iD1v8tkBnsXjvugAAAAASUVORK5CYII=","香味浆果":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAHlBMVEUAAAD/yQBb/xw/xAPOYQQrj0onUCySAABPGS0DMiuUK1JEAAAAAXRSTlMAQObYZgAAANpJREFUeNql0z9rAkEQBfApvXLBT7BWabNYpBSmsJcJXBvIgn1gtLO7sRMlh+/bhrkLiYXNzb32B/tm/xERAcCFniQA15xfQI0zgDlADcpa0FdpISIPfZPBzpD3im8pb5Bd8aZLCBamR6CvGFJes7QIA/pa96if4k23knMOQuOzSjuAyNj0ex7Toax9z776quBuerAw+Hx3szPqh98xb4MwzmdmquqniTj41XZqnfImpZT08DfuDGBOS+at2YnCQAuzTvWLmfm/IAbjsxvyUBAFIhvy5LdPh9n5ARA2NUOGcPZgAAAAAElFTkSuQmCC","甜豌豆":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACdQTFRFFlgAAzIrSQBKAAAA/7MA/IODbc0DMZgA0ADEjQCgFlgAAzIrSQBKeu9C2wAAAAR0Uk5TAAAAALOTZpoAAAEaSURBVHjapdGxSsRAEADQrXONq2W6K+WK5LbTK9MItgf6Ayto74K2J6xgqcXgNSIozFUhcELGziowHyVDLsVhNsl50yy7b2BmdpQJhNoLZsw/O8F00gbMzBXAkofCOAAzBgCuwHvflOmG6SQA9RMs2T/MmzKdMA7AKQksMv/EfpFlZ9AHaRwAKpErmF/47JzhOfOPfaDDQETfDC/SqGRcAhX/hVwfHiM1Aa+EK+qGwiRRGxwZg58OV3JH3GR0gTQQgBO0V46+nLsnd2vxTeu4G5JoG95lEQ3cEK2tu0PnnL3GVJsdYbMoGTvX+GGpRFrbgVCoNpBfUTJzKWMj9kJ9BEEpfTAiypWKhoFEGlO9zT+gZWmJMoNhO34BukfPqySQSXIAAAAASUVORK5CYII=","蕨菜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAARtAAMZgAI3QAFlgACT0wAzIrACEAyqy9NQAAAAF0Uk5TAEDm2GYAAADVSURBVHjapdIxbsNADATALawHMEg+wEgfEOXejla9nWjzgsB1GsPfD+hz4PpObAc4LskDAJIAsGPWAc+qhR3NjAfoK2J0e+UW8J4+yHtK4tH+29TDPa4PsjeR1HkTpC0J/h769GYoi+OiTDxoExzNe6JT7BWjR8TttxXm4Bw6m6SYyEVa7weuh3x9Ij9ckr4vlx/G6Nm1AQCt1MoyebZc9Bi+Fjq5ey6xZ+yVcU/lRvUASGnl75LJzVASZ8o5cv4T2qGTvXhMOf/jrs0A3EpdtR2e3A5/frjE6mNd+AEAAAAASUVORK5CYII=","普通蘑菇":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAFVBMVEUAAAA+CABWHgBrLwCSSQO/YwzwgBY1JbcMAAAAAXRSTlMAQObYZgAAAHhJREFUeF7l0LENgFAIBNCvE4g6gB8nUFzAyAQmjKD7jyBoQQ+lV94ryFF+FHyTAW9n4oPUUtBaT0SsUZviACPrAdr4i5wYh8HOfiAitEAceput1X0JrYg1DqUBM4u10JUYuFm8DYHv981p4D0L/sqaBB9vs/OQzwOZ0kJYcAMJTQAAAABJRU5ErkJggg==","野梅":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAAMZgAzC9vhxh4FlgAWQZhAzIrOgA/lfnS2gAAAAF0Uk5TAEDm2GYAAACBSURBVHja7dIhDgIxFIThUV1dwwFKuAATwgX2BpuXtYjNYEkIzPUR64pq2gTDbz8xZoB/P0uSbmMASfkgJO11AaBt1jbnnOuxRpCku/3+HmiEJEl+Mhby6k7A5FjIS5Qj/egAYIdyCnIM8FzGQATJAQD4FRERq+vLtQMm264HWuADiO50RIQtIxMAAAAASUVORK5CYII=","榛子":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABVQTFRFAAAA1msLoEwFvTcEkR8AZAMAQgAAN/i4vAAAAAF0Uk5TAEDm2GYAAACOSURBVHjazdOxDcJADAVQN6RPNsAFC1higTjUFPepERLefwTkMwIpShO7yS/9im+fdETHDnrqAIDP4zjx2vbCqU8jE+OeB3uxp3d4LpaHt9/cZ6yqeiuBLvGG0FmKgKYREZFrHmgwNEXzqc5iTyoBfOOoKcFv4wX/s7PwrVkV5CBqHrbxP/YDDbZRkINqPpH9hIIx/M7KAAAAAElFTkSuQmCC","黑莓":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUAAAADMhcVETY0UCc2MIc3bZk3jyvC6iDvPAKZAAAAAXRSTlMAQObYZgAAALtJREFUeF6lkUEKwkAMRdOeoFHQbQ1eQAbcW+IFxB5AhOnajXN9fwh14+77KJ9h3uInU0kUDJmSMKLTYN/qQ+vSNBl4AcoJXzjACaC7Wp8l5LbUWttLRSjRaWsxKxzyCyeCjbV31JYzkhQIO7qZ4R2hY/QlNmfExvw6+2R+URzsgOlJIb25RwdcHhRQAphFTQ6NnG8mgBa+3t7dJ15kYdbg1kb5R6xrByK8kN5y7fwxpPitGYUXa00iQosP6YeimvA5woMAAAAASUVORK5CYII=","冬根":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABJQTFRFAAAA/8kA/58q4VsAky0ARg0c5nfWhQAAAAF0Uk5TAEDm2GYAAAB+SURBVHjazdMxDoAwCAXQLj2A3kD0BP1xN/G7myj3v4ppO9alwiBDl5dACRDCj0NLOEBUPYPe1NMB6stD7ZCzR8Vqhtr8TR+Iyh2y0A65QBKZwc0MF5BkGMUK5a8AZBp8IAmS+ADQdP4JSAAkmyl1QpkH2Z7BF8jr+3q1HfAAJ2RakZSAxZ4AAAAASUVORK5CYII=","水晶果":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAJ1BMVEUAAAAAKGoC//8DEzIDMisGO84PjP8c/5YnUCwnUE0rgo86vLz///gAsp0wAAAAAXRSTlMAQObYZgAAANpJREFUeF610T9KQ0EQx/ENVnbZRrBd0CqFMFW09QD+m5BacC5gMbx4AcvAA+VnSqvsBQLuFTyUP4K4/QS/PB7LfJpZNv0l7CL1QgCAQ3xUjCJzYB2FY7h7+6ocyWVtO/cBMcC7+0sDGwVs09wd6wjwJGyO349dtSCMkiZZ76VuUT9Fb3M6khiwfGL6cO2r6s+iC8tTzkIwyeXcdPnqbICZlTMNgz0We1JsGt6szL55DoPuy6fg3iwMLO/jlD9lNykE3fSu8DH6NApcmtAXPRAWdjj0+09TAP6hH046+Lzf9YXiAAAAAElFTkSuQmCC","雪山药":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAHlBMVEUAAAD/+fIC//8c/5Y6vLwAnv8rgo8nUE0GO84DEzLol/c7AAAAAXRSTlMAQObYZgAAAJhJREFUeNrd0bEKwjAQxvFvjOM5uXoguMfF2eIDCAEfQPoKoZsWhBsFh3JvK16XUrp4yeR/SvhlCHcAoBas6dkD7xgPjb6AlTanGI9++N7Pbe5Uh9ze7IUbAB2yWLlToAgQJF2Yd0nuKAR5JrLSVUqh5xF4/6dQb1YIMsLCon4H3hKtuQIA8iDaCFADep5P0AsIsvBXH5T2AWkem2VMDWijAAAAAElFTkSuQmCC","番红花":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAHlBMVEUAAAAAjgADEzISAFsnUE06AI86vLxdN+OfbdHN3t78ChuhAAAAAXRSTlMAQObYZgAAALtJREFUeF61kUEKAjEMRYviASoeYIziejCKe80NJOjaxVxAJF5AjEfwtv4ys3Cd6qeUtq/wCD/9KWNW1UqAO7eJd+aPanB2u7KZMRdNDcAEdlN/vfUETRUoziO7OyNtioOJ+tPgAB4cIwoAQAAIeKt4xUFViYIAkQPDaXfH4o3kaRDkmfR9APTtUpMCAIFDVXlddlr01QYBAhMtBbIyM1IBaJ5lTxhYRKipA6sOWjD86C4UBUMlX3sE/DYfUaetiYyX+kEAAAAASUVORK5CYII=","山洞萝卜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUAAAAiHgA+HABOSAtoOAx9dyODSQ+sZyezsoUQAAAAAXRSTlMAQObYZgAAAKZJREFUeF6lkkEKQjEMRNUT/CDuZRBdS/ACn6JrkVxAJEf4vb7TfqG4Td5yHjAT2s0fW5FpBDHBiFDYU5JCDmYvlb3qVUhKkJ6qqpnJFBNjsd6Mc0lK7EBYs16eFGWGSJvb06AAuVR/g6z3hwULnHwKa/rrxgVOLaqLA2lx9nJ3zmXZ+n1jAkB5VG7F8ffADGOChS0lFJ2AGFtnMMgLdNhElxSjNiu+a8xiF0eZwMUAAAAASUVORK5CYII=","红蘑菇":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAG1BMVEUAAAD/7MH/1Zv/k5PEhGDTMwBjHTOSAABPGS3xAKddAAAAAXRSTlMAQObYZgAAAJpJREFUeNqt07EKAjEMgOFMcmt8A4NvUERnKb7AEXR0kOALSBydvDy29BpUDpea+8d+0NCWAsxeZ94jCjYoM3Of9G4h6Cxt2Dvq15h/QG9lsXIEbNAKtbSzCJTd++RyCoGqvmd87rEdysnVLW0nl9gIAPaUanKdvHkzyCV7B4kDESHiPLBCXFIcYCF5T7TOcoYoAMjYj5/eDuFetYHHV7JsgTEAAAAASUVORK5CYII=","紫蘑菇":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAAB5QTFRFAAAA/9Wbo4vlxIRge1A/aTvOOiOPQRCWOhIAAAhWIpI0OgAAAAF0Uk5TAEDm2GYAAAC2SURBVHjardO9CgIxDAfwjHdjcHE+8AGki7v3BEJafICLu3AGNweHji6e9G2lH6LILW3vP5X+hiQlBVg8rUt51IJ7kpw7IpKrq4LWkRGKMfJTpgRkDLcHX6YG3EtkpG6T7NtxAUwc2/WVjNCxFFpHmvkkKRfmIXZcAjyk50vzay4EgLgenjXH82eObPBpbLyyt79NzAZ771UIru0CsEVEVLtagMb2e4UrNTNHLgDYkJmfng/VeQNRhfJoJBw+qwAAAABJRU5ErkJggg==","羊肚菌":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABJQTFRFAAAA/8JZzYhHi0wjdDwaUxwACaAK3AAAAAF0Uk5TAEDm2GYAAACOSURBVHjardO7DcMwEANQAUYGIJIMIDoL2IR7Fxogv9t/lUBx5U9z1rF9BUHhlFJLJMVAJ5JlDgCNBMBHCYABknBrhk7MsI92HW5YCpix7TgHk+EqDVi9ox/sTZK4m0basw1etYMZ7NUO7FULzFbL/ZAutmR3bn74m6YYqCdy+A3OQUYI1PHfcrzDC5v8APbWUet3hmo4AAAAAElFTkSuQmCC","椰子":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAFVBMVEUAAAA5HQJMMANZNBFhOhV/QBmdQycdR78mAAAAAXRSTlMAQObYZgAAAJRJREFUeF610sENwjAMhWG6AQ+Ve7G6ARMUXgegihkAUe8/AilEQbk+xH/Iwd/BPmT3j+ydCO2UE9CzmAwdPLE0uw064FAW+G1742E69NvOTxHhiwodbKTX7pHZBhHIBmLVwVMLT2KvA+cv+GIa5HD0CrE6J+ShDmSxRDvJ0H646znfKkANgI3kxYC8QIdqzVSH33sBS36iHBeH9ZoAAAAASUVORK5CYII=","仙人掌果":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAHlBMVEUAAAAQQDsYWS8eikhUARdg00qOAien/23/BAD/h04+q9ixAAAAAXRSTlMAQObYZgAAALZJREFUeF6tjUEKAjEMRat4AOMJNIO6n3oAgSquheJeJLgX6Q2k3sC5rd9EdR/nUaDkfXihZ0YprUNS/hRpV+WU5FzrTWzhF1vhhdR71z2qHBkLaJ8IQ46rT2OTMfIJXHmeY8tJ4WXBn6ceAbiJ5RKNfCh5zyG4xIAgMHxzzdBE5BTMr6xiJRoHhyBS0eozWvYJa1jm67D2Cmv8HBoOAWiikSbagmcIOAUycAauCLiFOcWuDtEvT6TBqrl5RtAtAAAAAElFTkSuQmCC","松露":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAGFBMVEUAAADbm0PMchilRRJ8NBJ1KxZUGhVBETasbGKdAAAAAXRSTlMAQObYZgAAAL1JREFUeNq10zEOgzAQBEBXpHaeYPICjhfAhgdEHHUUwdJSxd+PsEFBSmWjbOkp1pbvjPlbSPJ5FhiiPdAxH4pwpLpBK3tNMvDlAOhAHchJpUY+TCoiuCunUDPs100HUxBNqFHVHiKHd6SDVE5qbGlcNnD2aMWVIvVa4ErJhILuBo6Qyllr7XUt80sm6MNpH0zWGnTMhDBq/k1gNXQ8A/F346dyBGd/mOhkMBcf14Cz/xbkgTE+ZvnZ13Q4nQ/tkdhJSPEPvwAAAABJRU5ErkJggg==","海藻":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAGFBMVEUAAABZ2wCtiRMAqAAaaDlMRxQQTEEDP1OzjIA/AAAAAXRSTlMAQObYZgAAALBJREFUeNql0zEOgzAMQFFPdM7CAegJWktcoG5OUPbSoH+FXr9DaBsQAzFWBqKHiO0YkWUAPGUj9sF/0xBatt7aC789Y1ie7AHtERGSHgeLLB6OgFn+OpMVx9TDN1FgnXE95OJDu0rXCRbRfu6mE05vckzGGLqzAk7Iw/HqSErS4VE00QFJLaLXbl1HPeQO2n2wiEWKn8oDdlMmIymgl+CHPGe/RVlKNUgzX8rGlOyFDyp3wEbpowYCAAAAAElFTkSuQmCC","石英":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABJQTFRFAAAA+vP+5t3qtqW/fGuFS0BQ2e8ieQAAAAF0Uk5TAEDm2GYAAACOSURBVHjazdKxEYNADERRJRQAHVgeGmBNBSw54+P334oTPDhwwkGA0hdIO9qIew9wDTR4vgZ4p4ZkOQsARW2XQDTsd1dAEasleRJF2ddCg2cAVgMaUmM9tF16Rto2ffPXQD6llzNT40/sCoigyHY+2uzxpP0rxyEaWK0hswc4BRGA7T+dOw5bV5a4BO40H9C6dGh5qWdbAAAAAElFTkSuQmCC","地晶":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABVQTFRFAAAA6NGG36BSzYhHo2o1f0AZYToVEBfHwAAAAAF0Uk5TAEDm2GYAAAB9SURBVHja7dGxDoJQDIXhLrDXgZ2GJ/DgAwiV2USPs4mx7/8IRNbLcrksJHb9hr9NRf4jFXnfB/gALtwBKgKwVpNMNsQHfiOfrk0UQR0+GM6mqtZ5vMvgqujdR6Avg2VdPRkAn5I7MuGXSQPbQCS+5CtWfp4PUsdKYBscemYTmUa0eGWKJgAAAABJRU5ErkJggg==","泪晶":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABJQTFRFAAAA+v//rf//gu3/KJy2CUxSA5TeBwAAAAF0Uk5TAEDm2GYAAABiSURBVHja7dC7EYAwDINhF2QAcyyAjgkIA/AQPQXafxUGCA3BBQV/+xU+2eyvooZRwBWcg2DxGEhC7xgYBd4FgE4C8LYYXwV5BBAD3HKeqOMtWBJJ7rp5yVMwk1QcqIQvdQFXwy/jzHrIvgAAAABJRU5ErkJggg==","火石英":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABVQTFRFAAAA//ny/6Kf+FpVtyEchCYcaSErML/RCQAAAAF0Uk5TAEDm2GYAAACdSURBVHjazdIxDsIwDAVQD1X2IC5Qwwlq2JH66QnIXrXRv/8RkCsqkJiaZqjHvMF2vkWOXXhUggZ6RRXgpNpGjnuBJGdzICUQQDnMxgzrlBmcNJ5LoQEG4pnQG0nrdP2CEogntRtSSgDQ2xrMdgjUi9ndX7WN37ULQITZG/igqj89SkAC0wu2lEciO2BJ19ce+Hc+m+FzK6NUgSPVG5EbdN0sFEeRAAAAAElFTkSuQmCC","紫水晶":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAG1BMVEUAAAAjDVI+GIlVI7ZhKuKANP2jSv+wf/Dduv+wU4qoAAAAAXRSTlMAQObYZgAAAKBJREFUeF7lj0ESAUEMRWduMFHsCScQLkAuQAl7izgAJW5gju334ALpjSpv0VX93+L/NH8CETUtgUqByMxoxLJSvDWCJubuPBc7etyUpxVirHZQXqidon8GdRUCQ0U+HXe3HSVFSzjYL+FnlrUB3Qp1SYF/PPq4lhoFG06KcvnQ4Y6o7J5hblKgBscb2DNSFOTF935ZvodWCUADCBLih3kBkM5s0GftBHAAAAAASUVORK5CYII=","黄玉":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABtQTFRFAAAA//////is/+Nc/9Ul/70A7YkAyV8UdRsXVf18jwAAAAF0Uk5TAEDm2GYAAAB+SURBVHja7dGxDYNADIVhl7SMEAsWyGWDmA0wNU2cNk3yRojHRsdVSGkO0yDlL/1Vton+HRgAM7M5CgB0FBlUJwtB4/ZQuad0Ze4Vr/3gXxTgS8ud2BMRwHsF5nQLw8fy5pKXjwA1DmQrbU5SC0TuqwHuvnlUPRT7Md0F524BWtSJksD6jUYAAAAASUVORK5CYII=","翡翠":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABVQTFRFAAAA1OCYtMF4gp5dUnJOKkw2GTMipTjwvwAAAAF0Uk5TAEDm2GYAAAB7SURBVHjazdOxDQJRDAPQVNcHJiAwwXkEfNRIkB4J5P1HQB8qJBpIinP7mshWzNadzOyBSSTz3AB6EACXbIA7MEccWIVJeUHs3Lf4vPgf4PEFm2gBzOHuLRB7uDtPqsMoMaIOeR3TjnWLYCYN45K6WRHeJunLI/wOa8oTG/pa/dBDiVcAAAAASUVORK5CYII=","红宝石":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAA/93i/4yb90BA2wAApQAAhwAAaAAAOoBbbAAAAAF0Uk5TAEDm2GYAAACCSURBVHjazdMxEoJQDATQVFDjDQwzHIDFExD0AJDecZy1tXDM9a3RSvILtn3FNrsiOw/JMlAHAF4LQLzMF9OOWajDJkevzUHXNZvgTBuhLfKAk8ebNqahIgbjI3xGPNPQKwbj3fKgx0Zb+JIGEd7UJrdL/Mzwb5CKAL4LtkHB4+wqH3XfYp6puB/mAAAAAElFTkSuQmCC","海蓝宝石":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAG1BMVEUAAAAAPlYAYYIdeZMonLYrxeJc7/+t///6//9q0axtAAAAAXRSTlMAQObYZgAAAIJJREFUeF5jGOSASQkIqCDBKKik4uLiGgqUo1BCUNgYKJoGBCkuSgqUSYi4hIalpaWXd7SXUyTBKGhs4gKxo7yiIzRIiUIJIAgNDQVaQ6GEkjLI5y5uaSDSiXwJSCBCrQkBBSJFEkJKxjBAoQTQxUA5IBAUFATyKJGAyEFEyZAYIQAA3HpcAuQ2awIAAAAASUVORK5CYII=","钻石":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABVQTFRFAAAA//ny1v//rf//WfT/MLb0Il2R06S3CAAAAAF0Uk5TAEDm2GYAAACPSURBVHja3dKxDYMwEAVQV+7PG+QHZQBOygI+MQFHTQG3/wjIJhGJRGObJvmlX/FP1nfuv+LtlbkVbFXJ0cmawJtE3oNOPmqKwRbBPb8CuJEMVg+rcg8KoBw8mkBHkcgUUgs/68F5U1WJ6VwK+PqSUnjXcI/j1lpINaMw88l8SmEfymAn6y2HNN/ZXQO/kA3W92iqaXx9uQAAAABJRU5ErkJggg==","五彩碎片":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAABGdBTUEAALGPC/xhBQAAAHVQTFRFAAAA////1/+0q/////8Y/+hotO6Za///ef/N/98S/80SVOimVNb//6oS2Z0G/25U+YEA/1m543YCgY9d50sAk20A1y6QAHzfqE8AAIVT4gAAAFtLywAAmAB0ADWmOTEAbABqkQAAcAAAQwBRTwAAABsAAABUgDRqrgAAAAF0Uk5TAEDm2GYAAADcSURBVHjaxdbLTsJAFADQ004rWEIwfAA7+f8Pkq0rJZpYlVaoCzIkoJiw8DLrOYs79zWFC08RDu5BB2rwcFWwoOeZgTGJhubYRIIFawZ6BjChAbeswsGSRxyDMVOQuMkmBix55YX6PNgwZRULnqiofoCOkp55LPhkTcuIHQMDBTN6SuqTGELAhpYPBkq2JCbUlIxysiMBNrzRk/iiZp4LLpECwcFs2dHRg4pZbhLhYG/a8yCd9HQI2M/6d3a0GdzlS6tfh/H/g4Pp8js2lH/shxCwNxds0RBw7c/JN2ze2zFG6W7tAAAAAElFTkSuQmCC","万象晶球":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAABGdBTUEAALGPC/xhBQAAAG9QTFRFAAAA/f0uVv/z/b8udMK+/5wAraSXn6uXn56fs5eLlo58lod8joeHlnx8Ga5i90BAd25cY3BvY3Bod2dcbGRkb2JiY2NwN3JHZlJKWlJQSlhaSlhSW09SVk1OUkpNUUpNVElJTkREQz9ABjvOYSk4z6/x/wAAAAF0Uk5TAEDm2GYAAAERSURBVHjavdZBTsMwEIXhL3VJk5ZWLBAHyP3PlB0LWLYqDWldsUCOEpRNBHgW0UiOPL+e33hcmItmlLfTpZWFUczufaSjYMNhWmdxhd8hNUTOdERKegIVh0T1/0jrH8J3KQncCfQj4DYXUsM7eKLmTP2HFZYjNRzBNfnnkpQpqah4oM57cDvurLjTJ55b+qPiyiXvwWHPjc8kTj8sgI8kXZMFqU2NtqGgo09UEWyne+dRaaBCz3WkVTWlkrHjIm+sKRPP8A0ECkImLxXfPBf2vPKcmm4MvR1d4NnsXXPikZJIJCC5+kSdseMGI9UEIkdOvCQjVRTsss+4YaDEdG1WKR/mS5sXafaJMfvi+H+kxfEF3XtJxL14kdwAAAAASUVORK5CYII=","铜矿 / 铁矿 / 金矿 / 铱矿":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAElBMVEUAAABnLj6fOTrlZTr/j0T/swCmBP+NAAAAAXRSTlMAQObYZgAAAExJREFUeF7tyUERgDAMRNGAAhYFnY0DUgXMIgH/VoiHZDj1H/7l2S+tdmYtQA9JHA2Ak3reuFgH2xBTunuAHhzWAySOBsgA5AtQbvUBengUJmpO+m0AAAAASUVORK5CYII=","煤炭":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAD1BMVEUAAAAQBgQmHRk6MzBSS0dhHcCZAAAAAXRSTlMAQObYZgAAAEhJREFUeF7tycERgCAQA8BoBR42wMQOiB1I/zV5DiWE8cV+F/9YmOqM2Km7q9GPKF/0R6x2nOKljDjsKFRjmhKDH9hiAIxwLS83Lxm0AnfSLwAAAABJRU5ErkJggg==","古代种子":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAAK/INwWK6QAAABVQTFRF////AAAA969Tt3QWf0AZOR0CUQgrynQ8XAAAAAJ0Uk5TAF76QLHLAAAAWElEQVR42mNgGAXDH6SlpaXRVIIxNNTYWEkpLU2AMglGQUFBmISgoKAAmoSLi7ExkRKCgqgSgoJESYCkQkOhTJpJIAGyJcA+RwKoQUKaBLIcRkSRLEFLAADwZizD5aptCQAAAABJRU5ErkJggg==","恐龙蛋":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAGFBMVEUAAAD//9Hb1qjCsIuYiSOXfGNjWRxhOhWt1LJnAAAAAXRSTlMAQObYZgAAALRJREFUeNql0z0OwjAMBeBsmV24AG5PUFdiryz1AMgnQGRGgupdH4WUikKXJG/MN/gniXNrPHB3e8kED8ym079lA54qPauqnFEFHqrKKa18lSmCMR4SEXdaA5htKXAiOqpOKIeHcCtx7J7pIOXgYRfhTmNGpoZF0vAlEK4iwwIpVSCfdpv1SvLhvcQo/XK1m+3mQyyQrNMaiB2HkJqWYft8csE5AOFmZgb8/I9sSLZzWgTVeQExqrRJfE/CTgAAAABJRU5ErkJggg==","其他古物":"data:image/png;base64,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CACAAAAIAIAAAAgAgAAACACAAAAIAIAAAEcS4G/hkoEACAAXGgQABEAAQAAEAARAAEAABAAEQABAAAQABEAAQAAEAATgdAECACAAAAIAIAAAAgAgAAACACAAAAIAIAAAAgAgAAACACAAAAIAIAAAAgAgAAACACAAAAIAIAAAAgCcHQH+BuCCgQCAAAgACIAAgAAIAAiAAIAACAAIgACAAAgACIAAgACcLkAAAAQAQAAABABAAAAEAEAAAAQAQAAABABAAAAEAEAAAAQAQAAABABAAAAEAEAAAAQAQAAABABAAICzI8BfA1wwEAAQAAEAARAAEAABAAEQABAAAQABEAAQAAEAARAAEIDTBQgAgAAACACAAAAIAIAAAAgAgAAACACAAAAIAIAAAAgAgAAACACAAAAIAIAAAAgAgAAACACAAAAIAIAAAGdCgL8CuGAgACAAAgACIAAgAAIAAiAAIAACAAIgACAAAgACIAAgAKcLEAAAAQAQAAABABAAAAEAEAAAAQAQAAABABAAAAEAEAAAAQAQAAABABAAAAEAEAAAAQAQAAABABAA4OwI8BcA5wIEABgCAQABEAAQAAEAARAAEAABAAEQABAAAQABEAAQAAEAAThdgAAACACAAAAIAIAAAAgAgAAACACAAAAIAIAAAAgAgAAACACAAAAIAIAAAAgAgAAACACAAAAIAIAAAGdDgNjpnQAXDAQABEAAQAAEAAT4/wIELwe4BCjvCAAIgACAAAgAl10ALw4+AHABiWx71hEAEAABAAEQAC6rAIEXBgCXgcj8VQIBAAEAEADgEgoQPAvgEnFVhlMCCACAAACXR4D/ARqrE2qu0CitAAAAAElFTkSuQmCC","蛋":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAD1BMVEUAAAD////56dS8polgOjulZgJ/AAAAAXRSTlMAQObYZgAAAEdJREFUeNpjYBgFZAAWFxcH6ki4OCkpqbhQQYLFxdhISVBICcMaciUEBQedhLGxkpISFSQYGFycjY1NsIYuyRJUTAyjgBAAAPQKH9um+3Y0AAAAAElFTkSuQmCC","大鸡蛋":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAElBMVEUAAAD////56dTMtc28ppdgOjsuGrjHAAAAAXRSTlMAQObYZgAAAGZJREFUeNpjYBg5gDU0NIA6EqHBxkqqoVSQYA11cVISFFLCsIZcCUFByiVCQ1wgEsamoZRKBBu7OBsrKQqie548CRcXYyMlakmAgCulEgysocYmIHEsoUuqBANDKBhgSz4kSwxTAABG4kGANKdtegAAAABJRU5ErkJggg==","牛奶":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAJFBMVEUAAAD/+fL/1HfMzMzltlDGl0WMjIyedjLTOzupODiYRgBrRRfuzPV5AAAAAXRSTlMAQObYZgAAAK1JREFUeNqt1KEOAjEMxvH5U7xCwxsg8EtR2GsgwZ/BgCAVcwRxGncPgACFACa+lyPsICEcgqP7259a28y5V0i5bn2hgJTME8HZCriKBiCqLGCFC+NWVUvwNAPoejAaawaIyp5oyBpsUEADNIWob3P8CzbSrlZKtgO3edKVFUQeRpQBTsdG5nW9zQEHafaUC9hTvWMrqLYvl9nHantCOjhJfbnEnuAKPOt+AL/CHd8xJsei5QfAAAAAAElFTkSuQmCC","大瓶牛奶":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAAXNSR0IB2cksfwAAAD9QTFRFAAAA/8N21o9U/8N2/cF1a0UXa0UXnnYya0UXxpdF//ny/9R3zMzM5bZQxpdFjIyMnnYy0zs7qTg4mEYAa0UXwh7KeQAAAAp0Uk5TAA8PER7g7vDw/mhFjSYAAADDSURBVHjaxdbREoIgEAVQyiILdrvC/v+39rBhaOTEOMh9hD2joCsak0cKGc1G2oKTiDAzLcN8t/ZaBfjXRSqBVgNYrQBA2RwCiEhEnsuk8W4AgPf+keK9B9AR6ByW0ZHdYBiGOqDVs3Epqfo9ez4cfL95Gm2SLoBL0UZ1zgHoBQDEGIkohJDvckcQY2TmEIKa+al3B3rr0zT1BWqKQBtjB7B2rAPGXPJlfB9CwG31WWoPPod0bph566huDzTj/z8ajcALFQpgrudVH1wAAAAASUVORK5CYII=","羊毛":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAElBMVEUAAAD/////9tzcyaWsoHtbSTilgtG3AAAAAXRSTlMAQObYZgAAAK1JREFUeNqt00sSgjAQBFA2HGDwBOnoAWTkAhL2ljj3v4rVZEqxXCVkFmxeiu7Kp+vaTm+cRxvQETrRflcUgz0hIgiSFq44BK+kI2SA3hKCHIGutzQrAAQm6WTV4HUjTa+CywFY1evqlhTVG5eD1w0CMEwGVIOtisgYWtS0WCX0lu7+63wku+RymJkhJzbmbvom1oDZZmfelVy3Ej53bjJ+v3VrIT+k/1daDi3mDWXQjgCqgoOIAAAAAElFTkSuQmCC","鸭蛋":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAGFBMVEUAAAD//9Ho0YbUv2PHs3GghTmRYRpEIBjvbisoAAAAAXRSTlMAQObYZgAAAFZJREFUeNpjYBgFZAC2tLQE6kiUl7i4uKVRQYK9PC1JSVBICcMaciRCg6gnEWxsbGxMFYm01FBjE5fyAoolGBjKy9LS0suxhS7JEgzs5VgsIE9iFBAAAJ2bNe9woi8bAAAAAElFTkSuQmCC","羊奶":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAAB5QTFRFAAAA///44selAv//M83/loFmD4z/VkNSBjvOAChq06cWJwAAAAF0Uk5TAEDm2GYAAACZSURBVHjardIxCsJQDMbxt5WOEUpnAz1BwRMUdwvBAygBtyKU7wqOTkJuK31Il+rwTP5Dlt+QIUlprTZ7pm8Vg71UbxYAtQ1H1euwWfMP6KXvDxoCj1wAVLAcJi9gFs7JGV64MzUCgFofVJATUQsiWnhyAe8zNCIjxwBRDOwYsyzTBzIy5bgTF6yn7eTHzQsgVfi0/cRSCOgN0rCgbEQ9hhEAAAAASUVORK5CYII=","大瓶羊奶":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAHlBMVEUAAAD///jix6UC//8zzf+WgWYPjP9WQ1IGO84AKGrTpxYnAAAAAXRSTlMAQObYZgAAAL1JREFUeNqt0j0Kg0AQBeDpJOUIYp2BkAN4BZuUEQZvsJBOhTBXSLoUQeJtw/MnjRZx9DWyfguzOztEvxw65EWzrIauDcit2wHeeQghv+wBbciybLn4Wvg8kOdmiMzMVBWfyg9Y3FWmaGlOiIxj0UI4FuxoRM5OsJq1NKuZU9MCfzn1g1U0AA9JFJd3QIOr6rWHBE3EuV1AEZ5BjlONdAP07wHomzh20wsoUwhPkZP6gWh5fFwwzO6Y+VD/BV87ieHZcTY/uQAAAABJRU5ErkJggg==","兔子的脚":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAJFBMVEUAAAD//9H//wDqz5T/vgDUv2PgdRyghTl8VzKASjNUIwA6EgD8YXWbAAAAAXRSTlMAQObYZgAAAJJJREFUeNrd0i0OAkEMhuFaBtUQLoDEkXHoVThEww24wiScgKCwdUv4Ee8a/FwOgSFkzc6sIHyyj/maVuT3E6DL+TkCcGsWS2SaKwHgsW821RBIKR1P0Iq71wB3M7N0QCYuIn4uhYBtVecjANeoqrZLtCLyUXcoBOJKdRaB7zsPh75pCXDRuKbnXQsA3gvXw7/nBd4zlNK7r+ypAAAAAElFTkSuQmCC","蜂蜜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAAK/INwWK6QAAAC1QTFRF////AAAAjtH///ny//8U/8gc/8kAupKX3YAA2GERjWpsp1wHdDwaVCsrOhIAiDjZDwAAAAN0Uk5TAABtyXXZOwAAAKJJREFUeNpjYBhowCgoKCh4FwxALAHKJGTvngGDuxcplXj3ejdEYve+d5RKvL27Gwzu3qNMgmuVkt47iM/fPVJatYAiibSMjndg0NGWRpEEe3kaEigvoEjC2DQUKpxsTKkEEqBIgmuVsbFxaIiLi2uosbExSpCQLtHRDLPBooMiCUbBVSs6ZoJBR9cqlORDuoSg1CooWChIqQQyIFICiY1fAgCXTRwlaWQ8RgAAAABJRU5ErkJggg==","果酒":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAAhUExURdWBr4cAf2I9HtCEAOjRhqVVADofCZBksykQQVQqfP///2cPcNUAAAALdFJOU/////////////8ASk8B8gAAAKNJREFUeNrMlUEOgCAMBAuIov9/sGuLFQmJXmydgyGwc6Gl0vaKmTlW9AsB0ZxzSulwfiAUJsYIx1coJyuDxcO1fixoDiwMduqZhyB11TQRYXEdmwtIo8lEkDS+jgLSEyOOXKiU2UXALkJIhxDUAbe0oaDdhlzr1DdgLrTdrw4YpM0FLW2dWUPMBXkAfXXNBa10P7NchXa+P/yRDIW3fC/sAgwAsaVNs4lY7N0AAAAASUVORK5CYII=","果酱":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACdQTFRFAAAA90BAp1wHQ01SdDwaVCsrLzc8rgAAkgAAaQAAOhIASQAENgAA4WAmsgAAAAF0Uk5TAEDm2GYAAACcSURBVHjazdIhDsJQDIDhJiQTuCn8CwdYshuQxw2on3oKM/UEB2A3gDp0D0Dy0iPQQ5HXYcAtneCX/UTTpAD/HVp+QMRo/dpS2HI8hBnCPvLDBXiKwYpHdEGTmKvVKXMaHLDpVZUtVe07H7xELSnkhzm6ZT8QEd2nPLarwHTN7S77QYrtuIgLANJZ692F5Jm+nno5QJM+DeCFFXoDr937sLf68L0AAAAASUVORK5CYII=","泡菜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAGdSURBVHjaYvz//z/DUAZMDEMcjHpg1AMj3QMsxChiZGQkqCZEW5uk4mzN1asEDSWmhBxNQgMNGImJJuQkhCupKAi+J8niB+8FCSat0SQ0bEohKyGG/9iSirHCWzj77ANhkiwONryDVS+yXaDUO5qEhkUSIqb0QE5OxADkZINq5rPRttDwS0JfVW0QEXz7CIL9HDlpaZNk8bPnV7EmG2S7RpPQsElCImJicDa369zNMLZdSNJuajji0Jp5rjA258WtvqNJaFhXZMigxIdxEowtZqCKVU1Zy608GLs8SWcSNjXeXkWbRzv1w7pH5uIXDFe09/w6BmzJ5pXJbeya5zAQVM+8CVEJOkirw9l7Nq0dbU4P71Lo7TM2RPI4gyM5pSCYr+YgxMUYEOrfjuQYGNlJCBm8uoA9eRCTnJjFtEeT0MhMQsJSv5BKEm2k5HQVa3JCSXIMt0djYOS0hZBHp/XNbeAaLj49grWdg1zB/X11FauZyCWPDitiXOjiySOjo9PDOwkhA+TkRAlATjbIYDQJDZskNBoDox7ADQACDABHAorL/gPpugAAAABJRU5ErkJggg==","奶酪":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAElBMVEUAAABjLBm1WCLvjyH/2SH//7J00TxjAAAAAXRSTlMAQObYZgAAAIFJREFUeF7N08ENwjAUA1C6Ab/tAmQDsBigwgyAFO+/Cj/6Er3HF6yc/A5WFOXy91mi4kPslMQX4urBEniqwiNM4FvqHPKxIDao4sNOdebMOMc81LULknG3gKQ0DEC7zUOsrWaRebR82nnYQI72HDDg1+aABWvLnK0B9ZeqtaDi5ws8F2fANItFvgAAAABJRU5ErkJggg==","蛋黄酱":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAAB5QTFRFAAAA//nyzMzMZsH/jIyMAHH/UVFRGiPYGhoaDAB88mkhKAAAAAF0Uk5TAEDm2GYAAACRSURBVHjazdMxCgJBDIXhVKtTzhEcROyDiKUSFq2XIHYWkivMFbYUttDcdllHsLCSN4U/6b4qhBD9dcFLOPjAqqod+x2D4LzREu8cgln+wDZDEFw7LunFIZj3/sh6nsafPQhyet9DjjCIyCHFGNO6BuxjBWhMRNLiBSurBdJiQGS3afO0FLsSCNRY6evVfge8EaRdl738B7gOAAAAAElFTkSuQmCC","淡啤酒":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAA//DY/9KE/64A0IQApVUAgkUAMzMzS9HyMAAAAAF0Uk5TAEDm2GYAAACiSURBVHjardQ7DsJADATQrUidij7cAIM4AMPmAODUSATTgiDM9VE2BUGigHinfYV/kkPIHkvJADPDVmQFO3rBWlQpiOaFkwwgGzqBt3KAck4+zQUPlCmI/Qre80+ATmVZVQtBTd6FVxcAGO7hhFBQDwBgF1oLJ9hZsdO+WD0+yf+QOtbGSI4KTIKC2thno9MB0XQvWcBayFozQAhM+fIAfocXCe+pSGcHpx0AAAAASUVORK5CYII=","啤酒":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAHlBMVEUAAABJQz10SieRYQCtiRPMsgTQxVv87U3//3////JNAI1LAAAAAXRSTlMAQObYZgAAAMxJREFUeF61j0EKwkAMRSu9gCMWtzJeoBgVt+JcQDH0AMKgS4UyaxUk7kU6tzWxrXtTfIQs/lv8JKmBL3mTKEUK9IgyRH4PXQQsKVbExBjp7iHXihT8MTZU0tFF0OMTHSi+PEwtZ2oh0dPBwtMNcOfMwNqxQgh15NbAt2IReOhqdcJOQGoRYY7hbLlDLUyGMHOhRKm9mKRnWCvFKCBTyA4nEbyVIsNQyghbORc3etFQhLpJL4YOselwKyP0E53gV11LG+mEYFo4+FX8gTcdJ/f2YuPdvwAAAABJRU5ErkJggg==","松露油":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACdQTFRFAAAAjtH///8U/7MAqIhm1msLxG4TeXl5a2t8oEwFWzwqkR8AQgAAEajp2wAAAAJ0Uk5TAG1FkNDdAAAAlElEQVR42mNgoAXgOXPmAHUkzhwNDY05Qx2J07tnzqGOxKqFgoJSq6ggwbUqLdnY2Cxt1QJKJVYtSzM2NlZSUjK2WkUVCWMjJRcviiWWl7u4paWlpZVXUUGiAwyoIrFq1aqOrlVUkFjiUl7R0dFejhGIpEssA3nb2Ng4LYtSCVAqAQNsyYdECQaGVWCALVGTLEExAABLKLpnCAyzmwAAAABJRU5ErkJggg==","熏鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAAVUExURcGPYHRHHZZkMmMvEoZWIjodFv///0LTWpsAAAAHdFJOU////////wAaSwNGAAAAnUlEQVR42uSUwQ6AIAxDN1H//5NdaGgmEj1RDvbm0mfoBrPzVUcSKrYOgKmUsjeB0QOlCtaQu4fVzMiIATjoJpBjKAF0EIBXgaEb2fQAAvhd40nPB8B0F25rGr+H+QCeAQ9NNwPogRxgS6J7CTA8ffxFDHB7RkM7K4piIEp0YMZ5v6PLYoAZ6H5u2/ypATjm7p4N9XMAzPml+cAlwABlECoE3ogpaQAAAABJRU5ErkJggg==","布料":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUAAABkTC2AaVKZgWe1m3nmyZ3/68v//fFDbWGXAAAAAXRSTlMAQObYZgAAALVJREFUeF6l0UEOgkAMBVC8ARUu4Bj3YvEAxHIAxe8NqDeA61syhkaX5S8m03mLn0kLC1nK4i8R2BG3Ip1bGKhi6aGq3NB2AKDvWUfweRvs0wKq86QYOAT+c+mBl3pNFKyDavGaO8WhYm5+aqiMQi1y47XGFxMCPMVrRthIZQgqtmGtsdd0ZOkoALYPW2qu4VbwSPkehm8NkZ3phHQIgq0hA1+WNeefx4CvwMDksYIIWHzwBOADrT2/7D8cJy4AAAAASUVORK5CYII=","木材":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAD1BMVEUAAACqai6FUiJjOhRGJwkwRzmNAAAAAXRSTlMAQObYZgAAAG1JREFUeNrl0rsNgDAMRVFLmcDABGYB4GYAirf/TAjR8SmSUIFLn+LZss3+UwkzA9qBJQDvYXoDZo+xGRJ7N4Ks8xKFwBLeRYxotSZIuD8kFwKzS/L+mlwDZPmgy1GL4Rj3HFAHZpLu/7Ycvlsb1LMslSRtij4AAAAASUVORK5CYII=","石头":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAD1BMVEUAAACqoZR3bGRTS0suJyqTglmVAAAAAXRSTlMAQObYZgAAAHhJREFUeNrl0bENAjEQRFEHbmChAsZU4H8FIG76r+kCI4Tl6GwCJCbcl8zupvQfAWx/AbIlqYx2GryjloIfa/BUXF7E5iXYeYPuq6BbtHlcPxpPAVURERHd8uchZVOlwnDHKQCqgO6IE9AaA5u7105ByrbH6RT8Vg5rfkwMRABE/gAAAABJRU5ErkJggg==","硬木":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAElBMVEUAAADbYC+kMxyPLyxfICFGDAqcv5+xAAAAAXRSTlMAQObYZgAAAKJJREFUeNqt0zEOwjAMBVAP9ACmzQFwuQB12Qv67Aj4978KcpGqhq1JPUV+w1csW2Tfaggge1SAXxST8O1mhqkCJFqaiLtFnVED0tBOGt3efawFH6Lv7n5lDfz+HAGVsAQM5iP4lGLgy/QYAdY7HuvkjTCPD7eY4H/yVjhAE0lqmyeXQYeAbh1QCm1shibm57Qd5htQ1TygCET4QX6T5bBTfQFZSmwK04m3HwAAAABJRU5ErkJggg==","纤维":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABJQTFRFAAAAo74AcJQAVG4ATGUADjcRqhB9HwAAAAF0Uk5TAEDm2GYAAADHSURBVHjapZTBDcMgDEW5MIATZQFXWaBWFmidOyX6+69SGVLSSjnE1AcL6yG+vzCE0AJAOA0PAIAUsAnSUfaBEMEzkNlkIvQp/wC5M15kMpvw3Pr2AdTYBJn1UfBhwgky02CNqiqNsjfdBUI0Ab4JYP5t0Wx7wce5LLbDMtAJIlroWvSYi4wbAKDBBOrpNfeBeiWymG1dLcuCY3a9oEwGjSVP3xp+kLlq0PR7H14Q7fTasQlkpgndYH9IxfZe9oE2dun0O7kM3pjTz1KEavVNAAAAAElFTkSuQmCC","黏土":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAFVBMVEUAAABEQEFPSEsuDQBDFgBpLAB6MwApO4zcAAAAA3RSTlMAAAD6dsTeAAAAlklEQVR4Xs3RsQ3CQBBE0ZWuAegAQQOWxuSWPLgBszQAbP8lMCtdQEC0l/Az7wtOI9v5ZL/7f8BMLqNA0hq4Rbw4BA0RgZn+CMWlDjqFeoI3j7cPArcExRWY6pCbSbHC1TW+DDoBslzud/bxBbj03/C9vw6k7/0NBcCsAsdD7uCakLYDk5XBmj6SVb+WIUtWZuPQK0C9D634ms8Sb1yAAAAAAElFTkSuQmCC","树液":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABJQTFRFAAAA//is+tMAs58Ai4AAVkorm1fvLgAAAAF0Uk5TAEDm2GYAAABeSURBVHja7dGxDYAwDERRNx4gbMAxgsUCcAMg4PZfhQEISIncwW9fYcs2+3tJWxK4YlYK6AhMURnTATvKgARwcQHGctu4C9YAkANkRCSAmU6SrJ2kGcwlPfy8Fb7WBUSvL63zHUXgAAAAAElFTkSuQmCC","橡树树脂":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACFQTFRFAAAAle2+28Kaa+ptU65gknoqN3JHWUkVJlE6Gi8vNRwMBUnahgAAAAF0Uk5TAEDm2GYAAACMSURBVHjaY2CgBSgvLw8NoJJEaWh5AXUkOtrLOxqoIcE5s6PFpaNzJuUSM6elGRsbG5ulzZxAmQTnzLRkkLigsHFa5kwKJVycjSHAxZNiCRcXkLCJC+USSiouEKCkSbGEktKqRSBEuYSLkxIEYPiDZIk0OMikTAKcSiAAS/IhUYKBcyYEYEnUpEpQDgA6Cp3/+zXu/QAAAABJRU5ErkJggg==","松焦油":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAIVBMVEUAAACv3qHbwpqjhmWHfHQ3ckd4TD5RSk1ZSRVNMCkuIxwo05HRAAAAAXRSTlMAQObYZgAAAI1JREFUeNpjYBjcoLy8vLyAOhIzp7jMnEAdiVXLy1ctoILEqlWrZk5LmzlrFbocqRJcq9KSjSEgLWsVJRKrFikZw4GREsIasiSUlJQERUMFhUAMiiQWGyspKYWGhoYGKSkpG1MksXKmsZGSoESHoJCSseVMSiQYuFbNhINZqKFLqgQ4aqEAM85JlBi+AAAHSaQvc4bBqgAAAABJRU5ErkJggg==","枫糖浆":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACdQTFRFAAAA28Ka87Mm3Z15/5wA73gtzmkrlTsKcCkFTTApayINNRwMOBAJJiKWZAAAAAF0Uk5TAEDm2GYAAAC3SURBVHjaY2CgBeBatWoBFSTOnDmzapGSoNQqKkgcYDhzNDQ05gzlEgw8Z86cWrVqDRUkzpw5U16WlpZefubMGYokeM6Ul4a6QIBb2pkD5EucOV6elgISVFJxcXENLa85Q7bEzMnGxmZpECtCg42NLWdSIiGIBCiVkN69e6MgBFEiceZEh7EhzAZh446eM+RLHC9HATXkSzDwnOloh4lWdKDEOakS4ATXAQZYUiKJEhA5LKIkSAAAE5AMaXvYcvAAAAAASUVORK5CYII=","史莱姆泥":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAgMAAAAqbBEUAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAADFBMVEUAAADY//Z4opgALyQArosfAAAABHRSTlMAk5OTf6x7FAAAAGNJREFUeNpjYKA64P///wNhDvOvVavWHyDI+bdqVWjUfkIc+1WrVq0MrSeOk/UHP4f/1apVq1YtDSXICQNzVn8ghpNFkLMyCmQ4AQ7YoatWrUK4GjuH4T8oEP8zEOIQGVnUAwDaHacj+5XV3gAAAABJRU5ErkJggg==","蝙蝠翅膀":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAgMAAAAqbBEUAAAADFBMVEUAAAAADxo2PkRTXGNbbHnUAAAAAXRSTlMAQObYZgAAAHVJREFUeF69zrENwkAQRFE2oAT3cyU44O9JlOB+KOECxgElUAWlkFiyjrXI9yQCJpqX/dP/diZgkMMoAZcuKbwFJn/0+zxG3W45an9FhDfIsT2B+i6WwqWdZR2Bq9bedXRkMJAUlSMs3oAywDx9X47DkODXfQB1f3uv0mc9xQAAAABJRU5ErkJggg==","传说鱼（传说之鱼 / 深红鱼 / 鮟鱇鱼 / 冰川鱼）":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAJ1BMVEUAAAD//xTb1qi8uI//k5PMsgRnxwCHlnMAjgAWWAAaLy8DMiseESFPdoRFAAAAAXRSTlMAQObYZgAAAOZJREFUeNql06FOxFAQBdCxTdV61EPi3kgsDoXgC0hemiBXPLEebqkkaXrDF7AKB839BT4K0d0AWUyHa4+YyWSu2c+0OuTN7H+gmQAA8EUxIGkNJZHcnH2i59V1FMbCsWgmJ9zebNDTL0PQkBPKvThh/0o8lHLnYSgdMAhPe44Fj9VzShchMFt2xaDSAT3dPQzWcAEM4rN7TnUXBTN9AD31Xj0nz+n7S1ZBqwVKh7p1zymdeww0U9LhfO4pHXcNAQCORVLdet0dO7AerNVyQTP73aX1YGatFjhJBEielD4EZtKfM1bBFxAahlXi9PetAAAAAElFTkSuQmCC","垃圾 / 浮木 / 湿报纸 / 破损眼镜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAAA9QTFRFAAAAlpaWcnJyUVFRMTU/+sKKtgAAAAF0Uk5TAEDm2GYAAAB6SURBVHja7dLBCUIxEIThPaSBgA04pAHfpABx//5r8iDoM+Ah8V0E5/odZmA34p+PAY6BgjdxPQBI+1LVGJuWACA9Ns1CAXDHm+oJNZaBNGlJpNVw/wJuIq1zVYP0a+4SuEP6sfitYxKi8OywvTvJPESwy/iGk/AruQOs0FZrmLRRfwAAAABJRU5ErkJggg==","铜矿":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAElBMVEUAAABnLj6fOTrlZTr/j0T/swCmBP+NAAAAAXRSTlMAQObYZgAAAExJREFUeF7tyUERgDAMRNGAAhYFnY0DUgXMIgH/VoiHZDj1H/7l2S+tdmYtQA9JHA2Ak3reuFgH2xBTunuAHhzWAySOBsgA5AtQbvUBengUJmpO+m0AAAAASUVORK5CYII=","铁矿":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAA//nyyufpvNbZnL29bJCbT2d2NUdSVZKVYAAAAAF0Uk5TAEDm2GYAAAB1SURBVHjaY2AYMSAtLY06EmxpLs7GoaGhVJFQUlJSUjYODaCGhKKgoJBSKBhQIlFe4qKkKKikAiKNTSmTKA01NlJycVISFFJycaVMogwciEFKLu7lKJ4nXYKBvTwtFeTn8gK0QCRdgoGhHAywpBPSJUYBIQAAK3xNUB4O+CgAAAAASUVORK5CYII=","金矿":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAA///M//9R/+dQ/7472IM6o1NGejMAWasJhQAAAAF0Uk5TAEDm2GYAAABpSURBVHja7dGhDYBAEETRVYe+Fg46WCqAgQpYNAnJlMC2TxAIAuY4JN8+MWJE/r4rkOQnwFUBcCmGQG2hLTCyHFKt6FVVrzP5UDm6FGNMDcrBJhwNVgoivtHMbL5dkg9Subs/HPUC/s52ymJDQqP1tEUAAAAASUVORK5CYII=","铱矿":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAFVBMVEUAAAAQANMVAJxMAJoA48AAs6sJADZXOMuiAAAAB3RSTlMAksvk5urtFVd7BAAAAGxJREFUeNpjYBhJQElJiToSbGmhQdSRSEs2NjZLo1SCSUlJLc3YUDA02DgtgVKJ0GDj0BAXF0dBVGtIlwC7VVDExcU11Ng0VEmBIgkGtjRj01BBYeO0JCVKJagV7JAkohqKGoIUSFArfQ5bAABGQjlhXcUbUgAAAABJRU5ErkJggg==","传说之鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAJ1BMVEUAAAD//xTb1qi8uI//k5PMsgRnxwCHlnMAjgAWWAAaLy8DMiseESFPdoRFAAAAAXRSTlMAQObYZgAAAOZJREFUeNql06FOxFAQBdCxTdV61EPi3kgsDoXgC0hemiBXPLEebqkkaXrDF7AKB839BT4K0d0AWUyHa4+YyWSu2c+0OuTN7H+gmQAA8EUxIGkNJZHcnH2i59V1FMbCsWgmJ9zebNDTL0PQkBPKvThh/0o8lHLnYSgdMAhPe44Fj9VzShchMFt2xaDSAT3dPQzWcAEM4rN7TnUXBTN9AD31Xj0nz+n7S1ZBqwVKh7p1zymdeww0U9LhfO4pHXcNAQCORVLdet0dO7AerNVyQTP73aX1YGatFjhJBEielD4EZtKfM1bBFxAahlXi9PetAAAAAElFTkSuQmCC","深红鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUAAABbGj6ELU6pODjCYgjLODj/ZWX/mhZrmyWDAAAAAXRSTlMAQObYZgAAAKZJREFUeF6l0lEKwjAQhOF4g0xV++wKHsDgAYReQCUHEDDvBTHXd2AggI+7PyDQr7AMNv0FlVMUNijsWoMAti12bgQAftigfxY7FTPjlXr3A+a+3EBQdgwBJmOFXcwN2sHZ3ExjyMkBQuwrR9TnOOACNRkPaDNzwtzbu9aH6Sl2S19doD/122gazPf46wNNoenL0AgnyA4CFQDtf4Vh7F+jMALLEfgBqdhsf7HYWXkAAAAASUVORK5CYII=","鮟鱇鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAJ1BMVEUAAAAAAKwJGQAeESEfSSMrxeI+PQBZjwpjVxCYiSPGsi/H3uL//xTj0n3CAAAAAXRSTlMAQObYZgAAALxJREFUeF7V0rEKwkAMgOHo0Nm+QTmEPkDBJyg6O7h3Crq63BtIqHsh4gNocHETOgpOeSgbKQg63XXRf7wPcscR+JcQcQi4VwYJmlUDIPflHK0KYJSulmkE2OwMYOxwwyLCDXbQXqMg937rIEGqxTozVpBOIBxsernwuCY+iKrKRfWBABFguWlJRCKi94KPWsyGQx834fD1XDlReyPat1jFwPsTyYxq40joyvqVtZuYaYcAwfBZ0u9cOPxsTwIu97dXQ4EUAAAAAElFTkSuQmCC","冰川鱼":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAABGdBTUEAAK/INwWK6QAAAB5QTFRF////39W3VM3//2mdOZv/LFbBoSFtFD6HYB5SAxQ1QI8QegAAAAF0Uk5TAEDm2GYAAAC9SURBVHjazZXBCsQwCEQb3VHz/z+8kKGSlBZ6WbNzKGnig4lWexyb1VftAuYIdwfwGQLg7jVAnMogd+fCzFRVhlQ1IgqAiFBVM+u9AxCRtAvAhgiYWSVAxyKSTCZUTnGzBuAFaJ0MgP6gGmD+yPhkpYm11hjKRQHABpjjbpth6YcSgO+0yETn3ag8LQPoNbfYsZcJssyV3wN0uRg9jy6LGmBmWO8cuhuBrDfHxP1/oBzgIHsbXQXMCf0H4KW+CvckHGaKTyIAAAAASUVORK5CYII=","垃圾":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAAA9QTFRFAAAAlpaWcnJyUVFRMTU/+sKKtgAAAAF0Uk5TAEDm2GYAAAB6SURBVHja7dLBCUIxEIThPaSBgA04pAHfpABx//5r8iDoM+Ah8V0E5/odZmA34p+PAY6BgjdxPQBI+1LVGJuWACA9Ns1CAXDHm+oJNZaBNGlJpNVw/wJuIq1zVYP0a+4SuEP6sfitYxKi8OywvTvJPESwy/iGk/AruQOs0FZrmLRRfwAAAABJRU5ErkJggg==","浮木":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAABJQTFRFejMAAAAA36BSvHQthVMlWDELjjjENwAAAAJ0Uk5TAAB2k804AAAAhUlEQVR42q3TwQ3CUAwD0M8GRKILpLAAhgVadwBUvP8qCLXSF1W51D+XHN4hsqyU+DNlWedSTrtwISe1guyhVwvoxCHx/J4haUGEZuSVkvImE6JT9uCI5ZIJuCceXPN7wCFrKzbUSkwY0QpqbA/05tqEDzN+PuEwbGKbQLaBCGn3z4/Adj4pSInd1PoPwgAAAABJRU5ErkJggg==","湿报纸":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAABGdBTUEAALGPC/xhBQAAAA9QTFRFAAAAtamZpKSkeXl5PDw8j1MLUQAAAAF0Uk5TAEDm2GYAAACiSURBVHjazdPBDcIwDIVhH7JAYIK+dgF4GaBq/v1n4lCCqMSBmgs5WfoiOc9WIv72AKyjGHUGCprNGlFwQ5IbOWBTvciNKPiuWuvzXgJAC3QDdNer6VnYVF/nIi0jfAK62cSmvdmYRwaioOnQ4xdwQwv7Q58TzMEx/K+wr2Tkf5vKeTiuJA8FTXVPrgXNhjzYptsN3449zkIEEAXWT7/2e3gAfGWPuWEA7ZUAAAAASUVORK5CYII=","破损眼镜":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAgMAAAAqbBEUAAAADFBMVEUAAAAeESErxeKt///XXmrJAAAAAXRSTlMAQObYZgAAAEFJREFUeF5jGNKA1YE6HNZQME80BC+HMYAhNADIYggNIMBhYK1nDA1dweqAhwMEDKxZfwNEmZYS4jBAjcbDGSoAANu+HI01P3VoAAAAAElFTkSuQmCC"};
+function ico(n){
+  const s = ICONS[n];
+  return s ? `<img class="ico" src="${s}" alt="" loading="lazy">` : `<span class="ico ph"></span>`;
+}
+
+const ITEM_TAGS = {
+  '卖':  {c:'t-sell',   w:'卖掉'},
+  '捐':  {c:'t-museum', w:'捐博物馆'},
+  '中心':{c:'t-cc',     w:'交中心'},
+  '送礼':{c:'t-gift',   w:'送礼'},
+  '加工':{c:'t-craft',  w:'加工'},
+  '自用':{c:'t-keep',   w:'留着自用'},
+  '留种':{c:'t-seed',   w:'留种'},
+  '警告':{c:'t-warn',   w:'别卖'}
+};
+
+const ITEMS = [
+  // ===== 春季野采 =====
+  {n:'野山葵', c:'野采', p:50, get:'春季 · 森林和山区草丛里', use:'春季采集包', t:['中心','卖'], r:'留 1 个交包，多的卖掉。'},
+  {n:'黄水仙', c:'野采', p:30, get:'春季 · 全镇草地', use:'春季采集包；皮埃尔、格斯喜欢', t:['中心','送礼'], r:'留 1 个交包，再留 1 朵送皮埃尔或格斯，刷好感很划算。'},
+  {n:'韭葱', c:'野采', p:60, get:'春季 · 森林和山区', use:'春季采集包', t:['中心','卖'], r:'留 1 个交包。'},
+  {n:'蒲公英', c:'野采', p:40, get:'春季 · 全镇草地', use:'春季采集包', t:['中心','卖'], r:'留 1 个交包。'},
+  {n:'春葱', c:'野采', p:8, get:'春季 · 镇南河边成片长', use:'不能交包，当免费食物', t:['卖'], r:'卖不上价，当下矿时的免费回血食物最划算。'},
+  {n:'鲑鱼莓', c:'野采', p:5, get:'春季 · 灌木丛，一次能摘一大片', use:'只有卖', t:['卖'], r:'量很大，攒一批卖掉当零花钱。'},
+  // ===== 夏季野采 =====
+  {n:'香味浆果', c:'野采', p:80, get:'夏季 · 森林和山区', use:'夏季采集包', t:['中心','卖'], r:'留 1 个交包。'},
+  {n:'甜豌豆', c:'野采', p:50, get:'夏季 · 全镇草地', use:'夏季采集包；花类可送礼', t:['中心','送礼'], r:'留 1 个交包。'},
+  {n:'蕨菜', c:'野采', p:90, get:'夏季 · 秘密森林、铁路一带', use:'主厨包', t:['中心','卖'], r:'主厨包必需，留 1 个。'},
+  // ===== 秋季野采 =====
+  {n:'普通蘑菇', c:'野采', p:40, get:'秋季 · 森林、山洞', use:'秋季采集包', t:['中心','卖'], r:'留 1 个交包。'},
+  {n:'野梅', c:'野采', p:80, get:'秋季 · 全镇', use:'秋季采集包', t:['中心','卖'], r:'留 1 个交包。'},
+  {n:'榛子', c:'野采', p:90, get:'秋季 · 全镇', use:'秋季采集包', t:['中心','卖'], r:'留 1 个交包。'},
+  {n:'黑莓', c:'野采', p:20, get:'秋季 · 灌木丛，一次一大片', use:'秋季采集包；阿比盖尔喜欢', t:['中心','送礼'], r:'留 1 个交包，多的送人或卖掉。'},
+  // ===== 冬季野采 =====
+  {n:'冬根', c:'野采', p:70, get:'冬季 · 全图，挖蚯蚓也出', use:'冬季采集包', t:['中心','卖'], r:'只有冬天有，留 1 个交包。'},
+  {n:'水晶果', c:'野采', p:75, get:'冬季 · 全图', use:'冬季采集包', t:['中心','卖'], r:'留 1 个交包。'},
+  {n:'雪山药', c:'野采', p:75, get:'冬季 · 全图', use:'冬季采集包', t:['中心','卖'], r:'留 1 个交包。'},
+  {n:'番红花', c:'野采', p:60, get:'冬季 · 全图', use:'冬季采集包', t:['中心','卖'], r:'留 1 个交包。'},
+  // ===== 洞窟 / 稀有野采 =====
+  {n:'山洞萝卜', c:'野采', p:25, get:'矿洞 · 锄地或直接长在洞里', use:'异国采集包（9 选 5）', t:['中心','卖'], r:'留 1 个凑异国采集包。'},
+  {n:'红蘑菇', c:'野采', p:75, get:'矿洞、秘密森林 · 夏季', use:'异国采集包 + 染料包', t:['中心','卖'], r:'两个包都要，至少留 2 个。'},
+  {n:'紫蘑菇', c:'野采', p:250, get:'矿洞深处（80 层以下）', use:'异国采集包 + 土地研究包', t:['中心','卖'], r:'卖价高但两个包都要，留 2 个再卖。'},
+  {n:'羊肚菌', c:'野采', p:150, get:'春季 · 森林和秘密森林', use:'异国采集包（9 选 5）', t:['中心','卖'], r:'留 1 个凑包。'},
+  {n:'椰子', c:'野采', p:100, get:'沙漠 · 地上捡', use:'异国采集包；海莉的最爱', t:['中心','送礼'], r:'留 1 个交包，多的送海莉。'},
+  {n:'仙人掌果', c:'野采', p:75, get:'沙漠 · 地上捡', use:'异国采集包；山姆喜欢', t:['中心','送礼'], r:'留 1 个交包。'},
+  {n:'松露', c:'野采', p:625, get:'猪拱出来的（要先养猪）', use:'主厨包；进榨油机做松露油', alts:[['直接卖',625],['松露油',1065]], t:['加工','中心','卖'], r:'做成松露油 1065g，直接卖等于白丢 440g。主厨包也要 1 个。'},
+  {n:'海藻', c:'野采', p:20, get:'海边钓鱼时大量钓上来', use:'只有卖（或做肥料）', t:['卖'], r:'占地方，直接卖。'},
+  // ===== 矿物 / 宝石 =====
+  {n:'石英', c:'矿物', p:25, get:'矿洞 · 到处都有', use:'地质学家包；熔炉烧成精炼石英', t:['中心','捐','自用'], r:'留 1 个交包，捐 1 个。精炼石英是造机器的原料。'},
+  {n:'地晶', c:'矿物', p:50, get:'矿洞 · 敲石头和晶洞', use:'地质学家包', t:['中心','捐'], r:'留 1 个交包，捐 1 个。'},
+  {n:'泪晶', c:'矿物', p:75, get:'矿洞 40 层以下 · 敲石头', use:'地质学家包；塞巴斯蒂安喜欢', t:['中心','捐'], r:'留 1 个交包，捐 1 个。'},
+  {n:'火石英', c:'矿物', p:100, get:'矿洞 80 层以下 · 敲石头', use:'地质学家包', t:['中心','捐'], r:'留 1 个交包，捐 1 个。'},
+  {n:'紫水晶', c:'矿物', p:100, get:'矿洞 · 紫水晶矿', use:'捐博物馆；阿比盖尔、艾米丽的最爱', t:['捐','送礼','卖'], r:'捐 1 个，剩下的送人比卖掉更值（好感能换东西）。'},
+  {n:'黄玉', c:'矿物', p:80, get:'矿洞 · 黄玉矿', use:'捐博物馆；克林特、艾米丽喜欢', t:['捐','送礼','卖'], r:'捐 1 个，多的卖掉。'},
+  {n:'翡翠', c:'矿物', p:200, get:'矿洞 · 翡翠矿', use:'捐博物馆；潘妮的最爱', t:['捐','送礼','卖'], r:'捐 1 个，剩下的送潘妮。'},
+  {n:'红宝石', c:'矿物', p:250, get:'矿洞 · 红宝石矿', use:'捐博物馆', t:['捐','送礼','卖'], r:'捐 1 个，多的卖掉。'},
+  {n:'海蓝宝石', c:'矿物', p:180, get:'矿洞 · 海蓝宝石矿', use:'染料包必需要 1 个；捐博物馆', t:['中心','捐','送礼'], r:'染料包要它，先留 1 个别卖。'},
+  {n:'钻石', c:'矿物', p:750, get:'矿洞 50 层以下 · 钻石矿、晶洞', use:'捐博物馆；几乎人人都喜欢的万能礼物', t:['捐','送礼','卖'], r:'捐 1 个，剩下的留着送礼最省心——不用查谁喜欢什么。'},
+  {n:'五彩碎片', c:'矿物', p:2000, get:'矿洞深处、沙漠矿洞 · 极稀有', use:'做银河剑的材料；万能礼物', t:['警告','捐','送礼'], r:'千万别卖。后期能做银河剑，也是谁都喜欢的礼物。'},
+  {n:'万象晶球', c:'矿物', p:0, get:'矿洞 · 敲石头掉落', use:'拿去找铁匠花 25g 敲开', t:['自用'], r:'别攒着，敲开可能是矿石、宝石、古物。'},
+  {n:'铜矿', c:'矿物', sub:'矿石与资源', p:5, get:'矿洞 1–39 层最多；敲带铜色的石头', use:'熔炉 +1 煤 → 铜锭（工具升级、造机器）', t:['自用'], r:'永远别卖。5g 一个卖不了钱，熔成铜锭才是它的价值。'},
+  {n:'铁矿', c:'矿物', sub:'矿石与资源', p:10, get:'矿洞 40 层往下；敲带铁色的石头', use:'熔炉 +1 煤 → 铁锭（升级工具、造小桶）', t:['自用'], r:'永远别卖。小桶（酿酒）要一堆铁锭，中期最缺的就是它。'},
+  {n:'金矿', c:'矿物', sub:'矿石与资源', p:25, get:'矿洞 80 层往下', use:'熔炉 +1 煤 → 金锭（高级工具、洒水器）', t:['自用'], r:'别卖。铱洒水器、高级工具都要金锭。'},
+  {n:'铱矿', c:'矿物', sub:'矿石与资源', p:100, get:'矿洞 100 层以下、骷髅洞穴；陨石', use:'熔炉 → 铱锭（铱制工具、铱洒水器）', t:['自用','卖'], r:'优先留着自用。真缺钱可以卖，100g 一个但很浪费。'},
+  {n:'煤炭', c:'矿物', p:0, get:'矿洞、煤炭窑（烧木材）', use:'所有加工机器都要烧煤', t:['自用'], r:'从头到尾都不够用，别卖。'},
+  // ===== 古物 =====
+  {n:'古代种子', c:'古物', p:5, get:'挖蚯蚓、矿洞、钓鱼宝箱 · 极稀有', use:'捐博物馆 → 解锁上古种子配方', t:['警告','捐','留种'], r:'全游戏最重要的一件东西。捐了能种上古水果（550g，酿酒 1650g）。绝对别卖。'},
+  {n:'恐龙蛋', c:'古物', p:350, get:'山区挖蚯蚓、矿洞 · 稀有', use:'捐博物馆；放孵化器孵小恐龙', t:['捐','留种'], r:'捐 1 个，剩下的留着孵恐龙（要大鸡舍）。'},
+  {n:'其他古物', c:'古物', p:0, get:'挖蚯蚓（地上三条小虫）、矿洞、钓鱼宝箱', use:'捐博物馆，捐满 60 件给星之果实', t:['捐','卖'], r:'每种捐 1 个，重复的卖掉。别嫌占地方，博物馆奖励很值。'},
+  // ===== 动物产品 =====
+  {n:'蛋', c:'动物', p:50, get:'养鸡，每天早上收', use:'进蛋黄酱机；动物制品包要大蛋', alts:[['直接卖',50],['蛋黄酱',190]], t:['加工','中心'], r:'做成蛋黄酱 190g，接近 4 倍。'},
+  {n:'大鸡蛋', c:'动物', p:95, get:'养鸡，好感高时产出', use:'动物制品包（6 选 5）', alts:[['直接卖',95],['蛋黄酱',190]], t:['中心','加工'], r:'留 1 个交包，其余做蛋黄酱。'},
+  {n:'牛奶', c:'动物', p:125, get:'养牛，每天早上挤', use:'进奶酪机', alts:[['直接卖',125],['奶酪',230]], t:['加工','中心'], r:'做成奶酪 230g，下矿还能当回血食物。'},
+  {n:'大瓶牛奶', c:'动物', p:190, get:'养牛，好感高时产出', use:'动物制品包（6 选 5）', alts:[['直接卖',190],['奶酪',230]], t:['中心','加工'], r:'留 1 个交包。'},
+  {n:'羊毛', c:'动物', p:340, get:'养羊，用剪刀剪', use:'进织布机；动物制品包', alts:[['直接卖',340],['布料',470]], t:['加工','中心'], r:'织成布料 470g；中心也要 1 个。'},
+  {n:'鸭蛋', c:'动物', p:95, get:'养鸭', use:'动物制品包（6 选 5）；可做蛋黄酱', alts:[['直接卖',95],['蛋黄酱',190]], t:['中心','加工'], r:'留 1 个交包。'},
+  {n:'羊奶', c:'动物', p:225, get:'养山羊', use:'进奶酪机做山羊奶酪', alts:[['直接卖',225],['山羊奶酪',400]], t:['加工','中心'], r:'做成山羊奶酪 400g。'},
+  {n:'大瓶羊奶', c:'动物', p:345, get:'养山羊，好感高时产出', use:'动物制品包（6 选 5）', alts:[['直接卖',345],['山羊奶酪',400]], t:['中心','加工'], r:'留 1 个交包。'},
+  {n:'兔子的脚', c:'动物', p:565, get:'养兔子，好感高时产出', use:'万金油礼物（潘妮除外）；附魔师包', t:['送礼','中心','卖'], r:'通用礼物第一名，先留 1 个交包，剩下的送人。'},
+  {n:'蜂蜜', c:'动物', p:100, get:'蜂房放野外，每 4 天产一次', use:'工匠物品包（12 选 6）', t:['中心','卖'], r:'不用加工，直接交包或卖。'},
+  // ===== 工匠品 =====
+  {n:'果酒', c:'工匠', p:0, pt:'水果价 × 3', get:'水果放进小桶（酿酒桶）', use:'附魔师包；纯粹卖钱', t:['中心','卖'], r:'价值 = 水果价 × 3。上古水果、杨桃、草莓酿酒最赚。'},
+  {n:'果酱', c:'工匠', p:0, pt:'水果价 × 2 + 50', get:'水果放进罐头瓶', use:'只有卖钱', t:['卖'], r:'小桶还没解锁时就用它，前期比直接卖划算得多。'},
+  {n:'泡菜', c:'工匠', p:0, pt:'蔬菜价 × 2 + 50', get:'蔬菜放进罐头瓶', use:'只有卖钱', t:['卖'], r:'南瓜泡菜 690g。罐头瓶比小桶早得多，前期全靠它。'},
+  {n:'奶酪', c:'工匠', p:230, get:'牛奶放奶酪机', use:'卖钱 + 下矿回血', t:['卖'], r:'230g 一个，还是很好的回复食物，下矿带几个。'},
+  {n:'蛋黄酱', c:'工匠', p:190, get:'蛋放蛋黄酱机', use:'只有卖钱', t:['卖'], r:'190g 一个，前期最稳定的加工收入。'},
+  {n:'淡啤酒', c:'工匠', p:300, get:'啤酒花放小桶', use:'只有卖钱', t:['卖'], r:'300g 一个，夏天靠它印钞。'},
+  {n:'啤酒', c:'工匠', p:200, get:'小麦放小桶', use:'只有卖钱', t:['卖'], r:'200g 一个。'},
+  {n:'松露油', c:'工匠', p:1065, get:'松露放进榨油机，6 小时', use:'卖钱；工匠包可选；做雨水图腾要用 1 瓶', t:['卖','中心'], r:'1065g 一瓶，比松露直接卖（625g）多 440g。'},
+  {n:'熏鱼', c:'工匠', p:0, pt:'鱼价 × 2', get:'任意鱼 + 1 个煤炭，放进鱼熏制器，50 分钟', use:'卖钱；浣熊的请求也要 1 条', t:['加工','卖'], r:'价值 = 原鱼价 × 2，且保留品质。注意：熏鱼算工匠品，威利鱼店不收，只能扔出货箱或卖给皮埃尔。'},
+  {n:'布料', c:'工匠', p:470, get:'羊毛放织布机', use:'工匠物品包（12 选 6）', t:['中心','卖'], r:'留 1 个交包。'},
+  // ===== 材料 =====
+  {n:'木材', c:'材料', p:2, get:'砍树、捡树枝', use:'建造、围栏、煤炭窑；建筑包要 198 个', t:['警告','自用'], r:'永远不够用，绝对别卖。'},
+  {n:'石头', c:'材料', p:2, get:'敲石头、矿洞', use:'建造；建筑包要 99 个', t:['警告','自用'], r:'别卖，建筑包就要 99 个。'},
+  {n:'硬木', c:'材料', p:15, get:'用铜斧砍大树桩、秘密森林', use:'建筑包要 10 个；升级房子', t:['警告','自用'], r:'很稀缺，一个都别卖。'},
+  {n:'纤维', c:'材料', p:1, get:'割草、矿洞里的杂草', use:'做稻草人、基础肥料', t:['自用'], r:'割草时顺手攒，别专门捡也别卖。'},
+  {n:'黏土', c:'材料', p:20, get:'锄地、挖蚯蚓', use:'做花盆和某些配方', t:['自用'], r:'顺手攒着。'},
+  {n:'树液', c:'材料', p:2, get:'砍树时掉落', use:'做基础肥料', t:['加工'], r:'做成肥料比卖值。'},
+  {n:'橡树树脂', c:'材料', p:150, get:'橡树上装取液器', use:'异国采集包 + 附魔师包；做小桶的材料', t:['中心','加工'], r:'小桶要用它，多存点。'},
+  {n:'松焦油', c:'材料', p:100, get:'松树上装取液器', use:'异国采集包（9 选 5）', t:['中心'], r:'留 1 个凑包。'},
+  {n:'枫糖浆', c:'材料', p:200, get:'枫树上装取液器', use:'异国采集包 + 主厨包', t:['中心'], r:'两个包都要，至少留 2 个。'},
+  {n:'史莱姆泥', c:'材料', p:5, get:'打史莱姆', use:'冒险家包要 99 个', t:['中心'], r:'打怪会一直掉，攒着别卖。'},
+  {n:'蝙蝠翅膀', c:'材料', p:15, get:'矿洞打蝙蝠', use:'冒险家包要 10 个', t:['中心'], r:'留 10 个凑包。'},
+  // ===== 其他 =====
+  {n:'传说之鱼', c:'鱼', sub:'特殊水域', p:5000, pt:'5000g', get:'春季 · 山湖（矿洞湖）· 雨天 · 钓鱼 10 级', use:'收藏；也能熏', t:['警告','卖'], r:'一个存档只能钓一条。5000g 是全游戏最贵的鱼，留着当收藏比卖更有意义。'},
+  {n:'深红鱼', c:'鱼', sub:'特殊水域', p:1500, pt:'1500g', get:'夏季 · 海滩东侧码头 · 钓鱼 5 级', use:'收藏；也能熏', t:['警告','卖'], r:'一条存档只能钓一条。熏一下 3000g，是四条传说鱼里最好卖的一条。'},
+  {n:'鮟鱇鱼', c:'鱼', sub:'特殊水域', p:900, pt:'900g', get:'秋季 · 镇上河流（木桥北侧）· 钓鱼 3 级', use:'收藏；也能熏', t:['警告','卖'], r:'一条存档只能钓一条。熏过 1800g。'},
+  {n:'冰川鱼', c:'鱼', sub:'特殊水域', p:1000, pt:'1000g', get:'冬季 · 森林湖（箭头岛南侧）· 钓鱼 6 级', use:'收藏；也能熏', t:['警告','卖'], r:'一条存档只能钓一条。熏过 2000g。'},
+  {n:'垃圾', c:'其他', sub:'杂项', p:0, get:'钓鱼时钓上来（蟹笼也会出）', use:'扔回收机 → 精炼石英', t:['卖'], r:'0g，卖不掉。扔回收机换精炼石英，或直接丢掉，别占背包。'},
+  {n:'浮木', c:'其他', sub:'杂项', p:0, get:'钓鱼时钓上来', use:'扔回收机 → 木材', t:['卖'], r:'0g。回收机出木材，前期造东西缺木头时有点用。'},
+  {n:'湿报纸', c:'其他', sub:'杂项', p:0, get:'钓鱼时钓上来', use:'扔回收机 → 火把', t:['卖'], r:'0g。回收机出火把，基本没用，直接丢。'},
+  {n:'破损眼镜', c:'其他', sub:'杂项', p:0, get:'钓鱼时钓上来', use:'扔回收机 → 精炼石英', t:['卖'], r:'0g。回收机出精炼石英，比垃圾划算一点点。'}
+];
+
+
+/* ===== 鱼类 =====
+   生鱼片固定 75g，所以规则很简单：鱼价 < 75 做生鱼片更值，>= 75 直接卖。
+   b = 需要的社区中心收集包；extra = 特殊加工路径
+*/
+const FISH = [
+  // ----- 海洋 -----
+  {n:'沙丁鱼',   p:40,  get:'海洋 · 任意时间 · 春/秋/冬', b:'海洋鱼'},
+  {n:'鳀鱼',     p:30,  get:'海洋 · 任意时间 · 春/秋', b:null},
+  {n:'金枪鱼',   p:100, get:'海洋 · 6:00–19:00 · 夏/冬', b:'海洋鱼'},
+  {n:'鲱鱼',     p:30,  get:'海洋 · 任意时间 · 春/冬', b:null},
+  {n:'红鲷鱼',   p:50,  get:'海洋 · 6:00–19:00 · 夏/秋 · 雨天', b:'海洋鱼'},
+  {n:'红鲻鱼',   p:75,  get:'海洋 · 6:00–19:00 · 夏/冬', b:null},
+  {n:'罗非鱼',   p:75,  get:'海洋 · 6:00–14:00 · 夏/秋', b:'海洋鱼'},
+  {n:'鳗鱼',     p:85,  get:'海洋 · 16:00–次日 2:00 · 春/秋 · 雨天', b:'夜间钓鱼'},
+  {n:'章鱼',     p:150, get:'海洋 · 6:00–13:00 · 夏', b:null},
+  {n:'河豚',     p:200, get:'海洋 · 12:00–16:00 · 夏 · 晴天', b:'特色鱼'},
+  {n:'大比目鱼', p:80,  get:'海洋 · 6:00–19:00 · 春/夏/冬', b:null},
+  {n:'比目鱼',   p:100, get:'海洋 · 6:00–20:00 · 春/夏', b:null},
+  {n:'鱿鱼',     p:80,  get:'海洋 · 18:00–次日 2:00 · 冬', b:null},
+  {n:'海参',     p:75,  get:'海洋 · 6:00–19:00 · 秋/冬', b:null},
+  {n:'青花鱼',   p:75,  get:'海洋 · 6:00–11:00 和 18:00–次日 2:00 · 秋/冬', b:null},
+  // ----- 河流 / 湖泊 -----
+  {n:'太阳鱼',   p:30,  get:'镇河、森林河 · 6:00–19:00 · 春/夏 · 晴或刮风', b:'河鱼'},
+  {n:'鲶鱼',     p:200, get:'镇河、森林河、秘密森林 · 6:00–24:00 · 春/秋 · 雨天', b:'河鱼'},
+  {n:'虎纹鳟鱼', p:150, get:'镇河、森林河 · 6:00–19:00 · 秋/冬', b:'河鱼'},
+  {n:'大嘴鲈鱼', p:100, get:'山涧湖 · 6:00–19:00 · 全季', b:'湖鱼'},
+  {n:'鲤鱼',     p:30,  get:'山涧湖、秘密森林、下水道 · 任意时间 · 全季', b:'湖鱼'},
+  {n:'大头鱼',   p:75,  get:'山涧湖 · 任意时间 · 全季', b:'湖鱼'},
+  {n:'鲟鱼',     p:200, get:'山涧湖 · 6:00–19:00 · 夏/冬', b:'湖鱼',
+    extra:['鱼籽酱', 500, '鱼塘养鲟鱼产鱼籽+罐头瓶']},
+  {n:'鲢鱼',     p:50,  get:'山涧湖、森林河 · 任意时间 · 全季', b:'土地研究'},
+  {n:'鲷鱼',     p:45,  get:'镇河、森林河 · 18:00–次日 2:00 · 全季', b:'夜间钓鱼'},
+  {n:'大眼鱼',   p:105, get:'河/湖/池塘 · 12:00–次日 2:00 · 秋/冬 · 雨天', b:'夜间钓鱼'},
+  {n:'河鲈',     p:55,  get:'河流、湖泊、池塘 · 任意时间 · 冬', b:null},
+  {n:'小嘴鲈鱼', p:50,  get:'镇河、森林池塘 · 任意时间 · 春/秋', b:null},
+  {n:'虹鳟鱼',   p:65,  get:'河流、山涧湖 · 6:00–19:00 · 夏 · 晴天', b:null},
+  {n:'鲑鱼',     p:75,  get:'镇河、森林河、森林瀑布 · 6:00–19:00 · 秋', b:null},
+  {n:'白斑狗鱼', p:100, get:'河流、池塘 · 任意时间 · 夏/冬', b:null},
+  // ----- 特殊地点 -----
+  {n:'沙鱼',     p:75,  get:'沙漠（要先修好公交车）· 6:00–20:00 · 全季', b:'特色鱼'},
+  {n:'木跃鱼',   p:75,  get:'秘密森林 · 任意时间 · 全季', b:'特色鱼'},
+  {n:'幽灵鱼',   p:45,  get:'矿洞 20 层和 60 层的池塘 · 任意时间 · 全季', b:'特色鱼'},
+  // ----- 蟹笼（海水） -----
+  {n:'龙虾',     p:120, get:'蟹笼 · 海洋', b:'蟹笼'},
+  {n:'螃蟹',     p:100, get:'蟹笼 · 海洋', b:'蟹笼'},
+  {n:'虾',       p:60,  get:'蟹笼 · 海洋', b:'蟹笼'},
+  {n:'蛤',       p:50,  get:'蟹笼 · 海洋；沙滩也能捡', b:'蟹笼'},
+  {n:'鸟蛤',     p:50,  get:'蟹笼 · 海洋', b:'蟹笼'},
+  {n:'牡蛎',     p:40,  get:'蟹笼 · 海洋', b:'蟹笼'},
+  {n:'蚌',       p:30,  get:'蟹笼 · 海洋', b:'蟹笼'},
+  // ----- 蟹笼（淡水） -----
+  {n:'小龙虾',   p:75,  get:'蟹笼 · 淡水（农场池塘、河流、下水道）', b:'蟹笼'},
+  {n:'蜗牛',     p:65,  get:'蟹笼 · 淡水', b:'蟹笼'},
+  {n:'玉黍螺',   p:20,  get:'蟹笼 · 淡水', b:'蟹笼'}
+];
+
+/* 生成鱼类条目：自动补「直接卖 / 熏鱼 / 生鱼片」三档对比
+   熏鱼 = 原价 × 2（保留品质），需要鱼熏制器 + 1 煤炭
+   生鱼片 = 固定 75g，需要厨房 + 莱纳斯 3 心给的配方
+*/
+function fishItems(){
+  const SASHIMI = 75;
+  return FISH.map(f=>{
+    const smoked = f.p * 2;
+    const vsSashimi = f.p - SASHIMI;      // 直接卖 vs 生鱼片
+    const vsSmoked  = smoked - SASHIMI;   // 熏鱼 vs 生鱼片
+
+    // 生鱼片注解
+    let sNote;
+    if(vsSashimi > 0) sNote = '亏 '+vsSashimi+'g';
+    else if(vsSashimi === 0) sNote = '同价';
+    else if(vsSmoked > 0) sNote = '没熏制器时用它';
+    else sNote = '比熏鱼更值';
+
+    // 熏鱼注解：便宜鱼熏了还不如生鱼片
+    const kNote = (vsSmoked > 0) ? '熏制器 +1 煤' : (vsSmoked < 0 ? '便宜鱼不值得熏' : '和生鱼片同价');
+
+    const alts = [['直接卖', f.p], ['熏鱼', smoked, kNote], ['生鱼片', SASHIMI, sNote]];
+    if(f.extra) alts.push(f.extra);
+
+    const tags = [];
+    if(f.b) tags.push('中心');
+    tags.push('卖');
+
+    let r = f.b ? `留 1 条交${f.b}包，剩下的` : '';
+    if(vsSmoked > 0){
+      // 熏鱼最划算
+      r += (vsSashimi > 0)
+        ? `有鱼熏制器就熏（${smoked}g，翻倍）；没有就直接卖 ${f.p}g，别做生鱼片（固定只有 ${SASHIMI}g，亏 ${vsSashimi}g）。`
+        : `有鱼熏制器就熏（${smoked}g）；没熏制器就做生鱼片 ${SASHIMI}g，比直接卖 ${f.p}g 更值。`;
+    } else if(vsSmoked === 0){
+      r += `熏鱼和生鱼片都是 ${SASHIMI}g，直接卖只有 ${f.p}g。有熏制器就熏，没有就做生鱼片，两条路一样。`;
+    } else {
+      // 便宜鱼：生鱼片 > 熏鱼 > 直接卖
+      r += `做生鱼片 ${SASHIMI}g 最划算，比熏鱼（${smoked}g）和直接卖（${f.p}g）都强——这种便宜鱼别浪费煤炭去熏。`;
+    }
+    if(vsSashimi < 0) r += ' 也可以留着接「求助」公告栏任务，通常给三倍价钱。';
+    if(f.note) r = f.note + '。' + r;
+
+    return {n:f.n, c:'鱼', p:f.p, get:f.get, use:f.b ? `社区中心${f.b}包` : '没有收集包需求', alts, t:tags, r};
+  });
+}
+
+
+/* 路线图 */
+const ROADMAP = [
+  {
+    id:'s0', tag:'阶段 0', name:'开局头 5 天', sub:'春 1 – 春 5 · 别慌，先把地基打了',
+    goal:'种下第一批防风草，拿到鱼竿，摸进矿洞',
+    tasks:[
+      {t:'清出房子周围 20–30 格地，种下防风草', w:'防风草 4 天就熟，是让你最快看到「有收成」的作物。手上有多少种子先种多少，别贪多——前期体力只够浇这么多。'},
+      {t:'每天起床第一件事：浇水', w:'这是唯一不能忘的事。作物没浇水当天就不长，等于白等一天。'},
+      {t:'去海滩找威利，拿免费的竹鱼竿', w:'钓鱼是前期来钱最快的方式，不需要种子也不需要地。'},
+      {t:'砍树攒 50 个木材，做 2 个箱子放门口', w:'前期背包只有 12 格，箱子是你唯一的仓库。东西别乱扔，也别乱卖。'},
+      {t:'春 5 收到信后进矿洞，往下挖到 20 层', w:'铜矿是升级工具和造机器的原料，越早开始越好。挖到 5 的倍数层会开电梯，之后可以直接跳。'},
+      {t:'钱先别乱花，攒着', w:'第一笔大钱有两个明确去处：2000g 升级背包，和蛋蛋节的草莓种子。'}
+    ]
+  },
+  {
+    id:'s1', tag:'阶段 1', name:'第一周（关键期）', sub:'春 6 – 春 13 · 这一周做对，整局都顺',
+    goal:'背包升到 24 格，蛋蛋节买草莓种子并当晚种下',
+    tasks:[
+      {t:'攒够 2000g，去杂货店把背包升到 24 格', w:'优先级最高的一件事。12 格背包会让你每次下矿都在纠结丢什么，24 格是质变。'},
+      {t:'春 6 左右会触发社区中心的剧情，进去看看', w:'这是主线。里面 6 个房间的收集包决定了你能解锁哪些设施（温室、矿车、公交车、采石场）。'},
+      {t:'每天顺手捡野食：黄水仙、韭葱、野山葵、蒲公英各留 1 个', w:'春季采集包就要这 4 样，而且夏天一到就采不到了，错过要等明年。'},
+      {t:'春 13 蛋蛋节：把身上的钱全买草莓种子', w:'100g 一包，全年只有这一天能买。草莓 8 天熟，之后每 4 天收一次，是春季最赚的作物。'},
+      {t:'节日当天晚上回家就把草莓种下去', w:'早种一天就多收一轮。别拖到第二天。'},
+      {t:'挖蚯蚓（地上那三条小虫），出古物和黏土', w:'有概率挖到古代种子——那是游戏里最值钱的东西，一定捐给博物馆。'}
+    ]
+  },
+  {
+    id:'s2', tag:'阶段 2', name:'春季后半', sub:'春 14 – 春 28 · 扩产 + 升级工具',
+    goal:'水壶和镐子升级，把春季该交的东西都交掉',
+    tasks:[
+      {t:'浇水壶先升到铜级', w:'铜壶一次浇 3 格，浇水的耗时会直接砍掉一半以上，是性价比最高的一次升级。'},
+      {t:'然后升镐子（铜 → 铁）', w:'想快点下矿就先升镐，想省时间就先升壶。两把都升完再考虑斧头。'},
+      {t:'砍大树桩、进秘密森林拿硬木', w:'需要铜斧。硬木是建筑包必需品（要 10 个），后面建房也要。'},
+      {t:'草莓开始收之后，留一部分做种子', w:'用种子生产器能把草莓变回种子，扩大种植规模，比重新买便宜。'},
+      {t:'春季作物各留 1 个：防风草、青豆、花椰菜、土豆', w:'春作物包就这 4 样。夏天一到，春季作物就没了，没交就得等明年。'},
+      {t:'春 28 之前把该交的收集包都交掉', w:'季节一换，上一季的作物和野采就彻底断供，这是新手最容易翻车的地方。'}
+    ]
+  },
+  {
+    id:'s3', tag:'阶段 3', name:'夏季', sub:'夏 1 – 夏 28 · 上产量，开始有机器',
+    goal:'蓝莓 + 啤酒花铺开，做出第一批淡啤酒，矿洞推到 80 层',
+    tasks:[
+      {t:'夏 1 先把枯死的春作物清掉，重新整地', w:'换季时上一季的作物会全枯。提前一天清好，夏天第一天就能直接种。'},
+      {t:'主攻蓝莓：一次结 3 个，复收', w:'夏季最稳的作物。种一片，整个夏天每 4 天收一次，收益很可观。'},
+      {t:'种啤酒花 + 做小桶，做淡啤酒', w:'啤酒花每天都能收，做成淡啤酒 300g 一个。机器越多赚得越快，这是夏季的印钞机。'},
+      {t:'把洒水器铺起来', w:'有了洒水器，早上不用浇水，一天能多出好几个小时去钓鱼或下矿。'},
+      {t:'矿洞推到 80 层，拿金矿', w:'金矿是升级工具到金级的原料。80 层以下才开始多。'},
+      {t:'夏 11 夏威夷宴会：往锅里放最好的食材', w:'放金星/铱星的东西，村长评分高会给奖励。'},
+      {t:'攒钱建鸡舍（4000g + 400 木材）', w:'有动物之后每天有蛋和奶，是你稳定的加工原料来源。'}
+    ]
+  },
+  {
+    id:'s4', tag:'阶段 4', name:'秋季', sub:'秋 1 – 秋 28 · 冲刺社区中心',
+    goal:'蔓越莓 + 南瓜，把社区中心推到完成，拿到温室',
+    tasks:[
+      {t:'主攻蔓越莓：7 天熟，之后每 5 天收 2 个', w:'秋季性价比最高的复收作物，收一季能撑起整个冬天的开销。'},
+      {t:'南瓜种一片，留 3–5 个', w:'秋作物包要 1 个；金星南瓜能做展览会比赛；还能长成巨型作物。'},
+      {t:'秋 16 展览会：带 9 个金星农产品去参赛', w:'赢了拿星之果实（永久加体力上限），很值。'},
+      {t:'集中精力把社区中心剩下的房间补齐', w:'重点是金库（要 42500g，最费钱）和锅炉房（修好矿车，全图跑起来方便太多）。'},
+      {t:'社区中心全部完成 → 解锁温室', w:'温室里任何季节都能种任何作物，从此不再看季节脸色。上古水果种进去就是长期收益。'},
+      {t:'种下的上古水果别卖，全部留着酿酒', w:'上古水果 550g，酿成酒 1650g 以上，是后期主要收入。'}
+    ]
+  },
+  {
+    id:'s5', tag:'阶段 5', name:'冬季', sub:'冬 1 – 冬 28 · 不能种地，那就搞基建',
+    goal:'挖矿、钓鱼、升级工具、为第二年备料',
+    tasks:[
+      {t:'冬 1 全部作物枯死，提前把地清好', w:'冬天什么都种不了（温室除外），把地整干净，开春直接种。'},
+      {t:'矿洞推到 120 层，拿骷髅钥匙', w:'120 层是矿洞底层，之后能去沙漠矿洞（骷髅洞），那里有铱矿。'},
+      {t:'把工具全部升到金级 / 铱级', w:'冬天时间多，正好用来跑铁匠铺。升级期间工具会离手 2 天，冬天不影响。'},
+      {t:'冬季采集包：冬根、水晶果、雪山药、番红花', w:'只有冬天能采，错过等一年。'},
+      {t:'钓鱼刷钱 + 攒鱼交收集包', w:'冬天钓鱼不受季节限制太多，正好把鱼缸包缺的鱼补齐。'},
+      {t:'清点库存：卖掉不值钱的，囤好木石铜铁煤', w:'第二年要扩建、要造机器，材料永远不够。'}
+    ]
+  },
+  {
+    id:'s6', tag:'长期', name:'贯穿全年的主线', sub:'不是某一天的事，是一直要推进的',
+    goal:'社区中心 6 个房间 + 工具升级 + 矿洞 + 好感度',
+    tasks:[
+      {t:'社区中心 6 个房间，一个都不能落下', w:'储藏室→温室，工艺室→采石场桥，鱼缸→铜锅，锅炉房→矿车，布告栏→全村民好感，金库→公交车（沙漠）。'},
+      {t:'每个季节开始前查一遍收集包，缺什么提前种', w:'这是避免「错过等一年」的唯一办法。'},
+      {t:'工具升级顺序：水壶 → 镐 → 斧 → 锄', w:'水壶省时间，镐子下矿，斧头砍硬木，锄头最后。'},
+      {t:'每人每周最多送 2 次礼，生日当天送效果翻好几倍', w:'前期不用刻意刷，遇到就送。生日送礼是快速涨好感最划算的方式。'},
+      {t:'攒钱：金库要 42500g，是社区中心最贵的一项', w:'可以分 4 次交（2500 / 5000 / 10000 / 25000），不用一次凑齐。'},
+      {t:'早点买鱼熏制器配方（10000g，威利鱼店）', w:'一台机器就能让所有鱼价翻倍，还保留品质。材料要硬木 10 + 海果冻/河果冻/洞穴果冻各 1。如果你经常钓鱼，这是回本最快的投资。'},
+      {t:'别把东西随手卖掉', w:'新手最大的坑。不确定的东西先塞箱子，等确定不需要了再卖。'}
+    ]
+  }
+];
+
+/* 社区中心 */
+const CC = [
+  {
+    room:'储藏室', reward:'温室（任何季节种任何作物）', star:true,
+    bundles:[
+      {n:'春季作物', need:'防风草、青豆、花椰菜、土豆', tip:'各 1 个，普通品质即可'},
+      {n:'夏季作物', need:'番茄、辣椒、蓝莓、甜瓜', tip:'各 1 个'},
+      {n:'秋季作物', need:'玉米、茄子、南瓜、山药', tip:'各 1 个'},
+      {n:'高品质作物', need:'防风草 / 甜瓜 / 南瓜 / 玉米 金星各 5 个', tip:'要施肥才容易出金星'},
+      {n:'动物制品', need:'大瓶牛奶、棕色大鸡蛋、白色大鸡蛋、大瓶羊奶、羊毛、鸭蛋（6 选 5）', tip:'养动物后自然会出'},
+      {n:'工匠物品', need:'松露油、布料、山羊奶酪、奶酪、蜂蜜、果冻、苹果、杏子、橙子、桃子、石榴、樱桃（12 选 6）', tip:'挑你手上有现成的 6 样交'}
+    ]
+  },
+  {
+    room:'工艺室', reward:'修复通往采石场的桥', star:false,
+    bundles:[
+      {n:'春季采集', need:'野山葵、黄水仙、韭葱、蒲公英', tip:'春季限定，各 1 个'},
+      {n:'夏季采集', need:'葡萄、香味浆果、甜豌豆', tip:'各 1 个。野采的葡萄和种的葡萄是同一个物品'},
+      {n:'秋季采集', need:'普通蘑菇、野梅、榛子、黑莓', tip:'各 1 个'},
+      {n:'冬季采集', need:'冬根、水晶果、雪山药、番红花', tip:'冬季限定，各 1 个'},
+      {n:'建筑', need:'木材 ×99、木材 ×99、石头 ×99、硬木 ×10', tip:'最费材料的一包，木材要 198 个'},
+      {n:'异国采集', need:'椰子、仙人掌果、山洞萝卜、红蘑菇、紫蘑菇、枫糖浆、橡树树脂、松焦油、羊肚菌（9 选 5）', tip:'凑齐 5 样就行'}
+    ]
+  },
+  {
+    room:'鱼缸', reward:'移除闪亮巨石 + 获得铜锅', star:false,
+    bundles:[
+      {n:'河鱼', need:'太阳鱼、鲶鱼、鲱鱼、虎纹鳟鱼', tip:'河流里钓'},
+      {n:'湖鱼', need:'大嘴鲈鱼、鲤鱼、大头鱼、鲟鱼', tip:'山涧湖'},
+      {n:'海鱼', need:'沙丁鱼、金枪鱼、红鲷鱼、罗非鱼', tip:'海边'},
+      {n:'夜间钓鱼', need:'大眼鱼、鲷鱼、鳗鱼', tip:'晚上 6 点后'},
+      {n:'蟹笼', need:'龙虾、螃蟹、蛤蜊、虾、蜗牛、牡蛎、鸟蛤、蚌、小龙虾、紫海胆（10 选 5）', tip:'放蟹笼最省事'},
+      {n:'特色鱼', need:'河豚、幽灵鱼、沙鱼、木跃鱼', tip:'最难的一包，要特定时间天气'}
+    ]
+  },
+  {
+    room:'锅炉房', reward:'修复矿车（全图快速移动）', star:true,
+    bundles:[
+      {n:'铁匠', need:'铜锭、铁锭、金锭', tip:'各 1 个。优先做这个，矿车太方便了'},
+      {n:'地质学家', need:'石英、地晶、泪晶、火石英', tip:'各 1 个，矿洞里挖'},
+      {n:'冒险家', need:'史莱姆泥 ×99、蝙蝠翅膀 ×10、太阳精华、虚空精华', tip:'打怪慢慢攒，史莱姆泥要 99 个'}
+    ]
+  },
+  {
+    room:'布告栏', reward:'全体村民好感度 +2 颗心', star:false,
+    bundles:[
+      {n:'主厨', need:'枫糖浆、蕨菜、松露、罂粟、鲑鱼寿司、煎蛋', tip:'鲑鱼寿司和煎蛋要自己做'},
+      {n:'染料', need:'红蘑菇、海胆、向日葵、鸭毛、海蓝宝石、红叶卷心菜', tip:'红叶卷心菜要第 2 年才有种子，注意'},
+      {n:'土地研究', need:'紫蘑菇、鹦鹉螺壳、鲢鱼、冰封晶球', tip:'鹦鹉螺壳在海滩捡'},
+      {n:'饲料', need:'小麦 ×10、干草 ×10、苹果 ×3', tip:'干草要在玛妮那买'},
+      {n:'附魔师', need:'橡树树脂、果酒、兔子的脚、石榴', tip:'果酒要自己酿一瓶'}
+    ]
+  },
+  {
+    room:'金库', reward:'修复公交车（去沙漠）', star:true,
+    bundles:[
+      {n:'2500g', need:'2500 金币', tip:'分四次交，不用一次凑齐'},
+      {n:'5000g', need:'5000 金币', tip:''},
+      {n:'10000g', need:'10000 金币', tip:''},
+      {n:'25000g', need:'25000 金币', tip:'全部加起来 42500g'}
+    ]
+  }
+];
+
+/* 通用决策流程 */
+const FLOW = [
+  {t:'先别急着卖', d:'新手最常犯的错就是把东西卖光了，后来发现收集包要它，只能干等一年。不确定的一律先塞箱子。'},
+  {t:'问一句：社区中心要吗', d:'每个季节开始前对一遍收集包清单。季节性的东西（作物、野采）错过就等明年，优先度最高。'},
+  {t:'问一句：博物馆捐过没', d:'古物和矿物每种捐 1 个，捐满 60 件有星之果实。重复的才拿来卖。'},
+  {t:'问一句：能加工吗', d:'水果蔬菜一律优先加工。罐头瓶：蔬菜变泡菜（×2+50），水果变果酱（×2+50）。小桶：水果变酒（×3）。'},
+  {t:'材料永远不卖', d:'木材、石头、硬木、纤维、煤炭、所有矿石——这些是建造和造机器的原料，卖了要花十倍价钱买回来。'},
+  {t:'实在用不上的，卖', d:'重复的鱼、普通宝石、多余的作物，直接卖。前期现金流也很重要。'}
+];
+</script>
+
+<script>
+/* ============================================================
+   状态与工具
+   ============================================================ */
+const LS_KEY = 'sdv_guide_v1';
+const state = {
+  season:'春', day:1, tab:'now',
+  checks:{}, itemQ:'', itemCat:'全部', itemSub:'全部', itemTag:'全部'
+};
+
+function save(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      season:state.season, day:state.day, tab:state.tab, checks:state.checks
+    }));
+  }catch(e){}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return;
+    const o = JSON.parse(raw);
+    if(o.season) state.season = o.season;
+    if(o.day) state.day = o.day;
+    if(o.tab) state.tab = o.tab;
+    if(o.checks) state.checks = o.checks;
+  }catch(e){}
+}
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => {
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+};
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+/* 剩余可生长天数（种下当天不算生长日） */
+function daysLeft(){ return 28 - state.day; }
+
+/* 本季还能收几次；0 = 来不及 */
+function harvestCount(c){
+  if(c.t === 'none' || !c.grow) return 0;
+  const left = daysLeft();
+  if(left < c.grow) return 0;
+  if(!c.re) return 1;
+  return 1 + Math.floor((left - c.grow) / c.re);
+}
+
+/* 加工后价值 */
+function craftValue(c){
+  if(c.t === 'fruit')   return {k:'果酒', v:c.price*3};
+  if(c.t === 'veg')     return {k:'泡菜', v:c.price*2+50};
+  if(c.t === 'flower')  return null;
+  if(c.n === '啤酒花')  return {k:'淡啤酒', v:300};
+  if(c.n === '小麦')    return {k:'啤酒', v:200};
+  return null;
+}
+
+/* 日均收益：复收按稳定期，单次按整轮 */
+function goldPerDay(c){
+  if(!c.grow) return 0;
+  if(c.re) return (c.price * c.y) / c.re;
+  return (c.price * c.y - c.seed) / c.grow;
+}
+
+/* ============================================================
+   导航
+   ============================================================ */
+const TABS = [
+  {id:'now',  label:'现在该干嘛'},
+  {id:'road', label:'先做什么（路线图）'},
+  {id:'item', label:'东西怎么处理'},
+  {id:'crop', label:'四季作物表'},
+  {id:'cc',   label:'社区中心清单'}
+];
+
+function renderNav(){
+  const n = $('#nav');
+  n.innerHTML = '';
+  TABS.forEach(t=>{
+    const b = el('button', 'tab' + (state.tab===t.id?' on':''), t.label);
+    b.onclick = ()=>{ state.tab = t.id; save(); renderNav(); switchPage(); setHash(t.id); window.scrollTo({top:0,behavior:'auto'}); };
+    n.appendChild(b);
+  });
+}
+function setHash(id){
+  try{ history.replaceState(null, '', '#' + id); }
+  catch(e){ /* file:// 下部分浏览器不允许，忽略 */ }
+}
+function switchPage(){
+  TABS.forEach(t=>{
+    const p = $('#p-'+t.id);
+    if(p) p.className = 'page' + (state.tab===t.id ? ' on' : '');
+  });
+  const r = {now:renderNow, road:renderRoad, item:renderItems, crop:renderCrop, cc:renderCC}[state.tab];
+  if(r) r();
+}
+
+/* ============================================================
+   页面：现在该干嘛
+   ============================================================ */
+function headline(){
+  const s = state.season, d = state.day;
+  if(s==='春'){
+    if(d<=5)  return {t:'开地、种防风草、去海滩领鱼竿', k:'春 1–5 · 开局',
+      d:'先把房子周围清出 20–30 格，种下防风草。然后去海滩找威利拿免费的竹鱼竿——钓鱼是前期来钱最快的方式。'};
+    if(d<=12) return {t:'攒够 2000g 升背包，其余的钱全部留着', k:'春 6–12 · 憋钱期',
+      d:'这周唯一的理财目标：杂货店 2000g 把背包从 12 格升到 24 格。剩下的钱一分都别花，13 号要买草莓种子。'};
+    if(d===13)return {t:'今天蛋蛋节：把身上的钱全买草莓种子，晚上回家就种', k:'春 13 · 全年唯一机会',
+      d:'草莓种子 100g 一包，一年只有这一天能买。草莓 8 天熟、之后每 4 天收一次，是春季最赚的作物。买完别拖到第二天再种。'};
+    if(d<=20) return {t:'草莓在收了。把浇水壶升到铜级，然后升镐子', k:'春 14–20 · 升级期',
+      d:'铜壶一次浇 3 格，浇水时间直接砍半，这是性价比最高的一次升级。升工具期间工具会离手 2 天，挑下雨天去升。'};
+    if(d<=27) return {t:'春季作物各留 1 个交中心，别拖到换季', k:'春 21–27 · 收尾',
+      d:'防风草、青豆、花椰菜、土豆各留 1 个，春季采集的 4 样野食也各留 1 个。夏天一到这些就彻底没了，没交要等明年。'};
+    return {t:'春季最后一天：该交的收集包今天必须交完', k:'春 28',
+      d:'把箱子里所有春季限定物品都拿去社区中心交了。今天的作物不收也没关系，明天全枯。'};
+  }
+  if(s==='夏'){
+    if(d<=7)  return {t:'清掉枯死的春作物，铺开蓝莓和啤酒花', k:'夏 1–7 · 换季重启',
+      d:'蓝莓一次结 3 个、每 4 天收一次，是夏季最稳的作物。啤酒花每天都能收，做成淡啤酒 300g 一个。'};
+    if(d<=14) return {t:'做第一批小桶，矿洞推到 80 层', k:'夏 8–14 · 上产线',
+      d:'11 号夏威夷宴会，往锅里放金星食材。小桶是夏季的印钞机，机器越多赚得越快。'};
+    return {t:'淡啤酒产线跑起来，把洒水器铺满', k:'夏 15–28 · 稳产',
+      d:'有了洒水器，早上不用浇水，一天能多出好几个小时去钓鱼或下矿。'};
+  }
+  if(s==='秋'){
+    if(d<=15) return {t:'蔓越莓 + 南瓜铺开，全力冲社区中心', k:'秋 1–15 · 冲刺',
+      d:'蔓越莓 7 天熟、之后每 5 天收 2 个，是秋季收益最高的作物。南瓜留几个交包和比赛。'};
+    return {t:'16 号展览会带金星农产品，然后把社区中心收尾', k:'秋 16–28 · 拿温室',
+      d:'社区中心全部完成就能解锁温室，之后任何季节都能种任何作物，这是全年最重要的一个节点。'};
+  }
+  if(d<=10) return {t:'地全枯了，先清地，然后一头扎进矿洞', k:'冬 1–10 · 转场',
+    d:'冬天不能种地。矿洞推到 120 层拿骷髅钥匙，之后能去沙漠矿洞挖铱矿。'};
+  return {t:'刷材料、升工具、把冬季采集包补齐', k:'冬 11–28 · 备料',
+    d:'冬天时间最多，正好用来把工具全升到金级，顺手把第二年要用的木材、石头、铜铁锭都囤好。'};
+}
+
+function nextFestival(){
+  const list = FESTIVALS[state.season] || [];
+  const next = list.filter(f => f.d >= state.day).sort((a,b)=>a.d-b.d)[0];
+  if(next) return {inDays: next.d - state.day, f: next};
+  const idx = SEASONS.indexOf(state.season);
+  const ns = SEASONS[(idx+1) % 4];
+  const nf = (FESTIVALS[ns] || [])[0];
+  if(nf){
+    const gap = (28 - state.day) + nf.d;
+    return {inDays: gap, f: nf};
+  }
+  return null;
+}
+
+const DAILY = [
+  {t:'看电视', w:'看天气和「每日运气」。运气好的日子下矿，运气差的日子钓鱼或砍树。'},
+  {t:'浇水', w:'有洒水器就跳过。没浇水当天作物就不长，等于白等一天。'},
+  {t:'收动物产品、摸摸动物', w:'蛋、奶、羊毛都是加工原料，摸一下能提升产出品质。'},
+  {t:'顺手捡野食、砍树、挖蚯蚓', w:'路上的野食都捡，蚯蚓有概率挖出古物和古代种子。'},
+  {t:'送礼（每人每周最多 2 次）', w:'生日当天送效果翻好几倍，看到日历上有人过生日就优先送。'},
+  {t:'选一件事做到底：下矿 / 钓鱼 / 砍树', w:'别什么都想干一点，那样一天下来什么都没做成。'},
+  {t:'睡前把东西塞进箱子，别乱卖', w:'不确定要不要的东西先存着。卖掉容易，再想要回来要等一年。'}
+];
+
+function renderNow(){
+  const box = $('#p-now');
+  const hl = headline();
+  const left = daysLeft();
+  const fest = nextFestival();
+  const doneCount = Object.values(state.checks).filter(Boolean).length;
+  const totalCount = countChecks();
+
+  let html = '';
+
+  html += `<div class="card" style="border-color:#4c7a3c;box-shadow:6px 6px 0 rgba(76,122,60,.22)">`;
+  html += `<div class="small" style="letter-spacing:2px;color:#4c7a3c;font-weight:700">${esc(hl.k)}</div>`;
+  html += `<div style="font-size:17.5px;font-weight:700;line-height:1.5;margin:8px 0 10px">${esc(hl.t)}</div>`;
+  html += `<p style="font-size:13px;color:#5f4c3a;line-height:1.85">${esc(hl.d)}</p>`;
+  html += `</div>`;
+
+  html += `<div class="stats" style="margin-bottom:18px">`;
+  html += `<div class="stat"><div class="k">本季剩余</div><div class="v">${left}<span class="u">天</span></div></div>`;
+  if(fest){
+    const fn = fest.f;
+    html += `<div class="stat"><div class="k">下个节日</div><div class="v" style="font-size:15px;padding-top:5px">${esc(fn.n)}<span class="u">${fest.inDays===0?'今天':'还有 '+fest.inDays+' 天'}</span></div></div>`;
+  }
+  html += `<div class="stat"><div class="k">当前日期</div><div class="v" style="font-size:20px;padding-top:2px">${state.season} ${state.day}<span class="u">日</span></div></div>`;
+  html += `<div class="stat"><div class="k">已勾选</div><div class="v" id="statDone">${doneCount}<span class="u">/ ${totalCount}</span></div></div>`;
+  html += `</div>`;
+
+  if(state.day >= 26){
+    html += `<div class="note red"><b>还剩 ${left} 天换季。</b>上一季的作物会全部枯死，野采也会换一批。今天就把能收的收了、该交的收集包交了，别拖到最后一天晚上。</div>`;
+  }
+
+  html += `<div class="grid g2">`;
+
+  const canPlant = CROPS
+    .filter(c => c.s === state.season && c.t !== 'none')
+    .map(c => ({c, n:harvestCount(c), g:goldPerDay(c)}))
+    .sort((a,b) => b.g - a.g);
+
+  html += `<div class="card"><h2>本季现在种，还来得及吗</h2>`;
+  if(canPlant.length){
+    html += `<div class="small muted" style="margin-bottom:10px">按日均收益从高到低排。</div>`;
+    canPlant.forEach(o=>{
+      const c = o.c;
+      let mark, mcls;
+      if(o.n === 0){ mark = '来不及了'; mcls = 'no'; }
+      else if(o.n === 1){ mark = '只能收 1 次'; mcls = 'maybe'; }
+      else { mark = `可收 ${o.n} 次`; mcls = 'yes'; }
+      const cv = craftValue(c);
+      const gpd = Math.round(o.g);
+      const gpTag = gpd < 0 ? `<span class="no">亏 ${Math.abs(gpd)}g/天</span>` : `<span class="muted">${gpd}g/天</span>`;
+      const hard = /沙漠|买不到|第 2 年/.test(c.note || '');
+      html += `<div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed #e2d6bb">
+        ${ico(c.n)}
+        <div style="flex:1;min-width:0">
+          <b style="font-size:13.5px">${esc(c.n)}</b>${c.b?`<span class="tag t-cc" style="font-size:10.5px;margin-left:6px">交中心</span>`:''}${hard?`<span class="tag t-warn" style="font-size:10.5px">暂时买不到</span>`:''}
+          <span class="small muted"> · ${c.grow} 天${c.re?' · 每 '+c.re+' 天复收':''}${c.y>1?' · 每次 '+c.y+' 个':''}</span>
+          ${cv?`<div class="small muted">加工后：${cv.k} ${cv.v}g</div>`:''}
+        </div>
+        <div class="small" style="text-align:right;white-space:nowrap">
+          <span class="${mcls}">${mark}</span><br>
+          ${gpTag}
+        </div>
+      </div>`;
+    });
+  } else {
+    html += `<div class="empty">${state.season==='冬'?'冬天不能种地。去挖矿、钓鱼，或者等温室':'这个季节没有可种的作物'}</div>`;
+  }
+  html += `</div>`;
+
+  const stage = currentStage();
+  html += `<div>`;
+  html += `<div class="card"><h2>这个季节的节日</h2>`;
+  (FESTIVALS[state.season]||[]).forEach(f=>{
+    const passed = f.d < state.day;
+    html += `<div style="padding:8px 0;border-bottom:1px dashed #e2d6bb;${passed?'opacity:.5':''}">
+      <b style="font-size:13.5px">${esc(f.n)}</b>
+      <span class="small muted"> · ${state.season} ${f.d} 日${passed?'（已过）':''}</span>
+      <div class="small" style="color:#5f4c3a;line-height:1.7;margin-top:2px">${esc(f.k)}</div>
+    </div>`;
+  });
+  if(state.season==='冬') html += `<div class="small muted" style="padding-top:8px">冬 25 冬星节别忘了提前准备礼物。</div>`;
+  html += `</div>`;
+
+  if(stage){
+    const prog = stageProgress(stage);
+    html += `<div class="card"><h2>现在的阶段目标</h2>`;
+    html += `<div style="font-size:12px;color:#4c7a3c;font-weight:700;letter-spacing:1px;margin-bottom:4px">${esc(stage.tag)}</div>`;
+    html += `<div style="font-weight:700;font-size:14.5px;margin-bottom:6px">${esc(stage.name)}</div>`;
+    html += `<div class="small" style="color:#5f4c3a;line-height:1.75">${esc(stage.goal)}</div>`;
+    html += `<div class="pixbar" style="margin-top:10px">`;
+    stage.tasks.forEach((t,i)=>{
+      const on = state.checks['r-'+stage.id+'-'+i];
+      html += `<i class="${on?'f':''}"></i>`;
+    });
+    html += `</div>`;
+    html += `<div class="small muted" style="margin-top:6px">${prog.done} / ${prog.total} 已完成 · 去路线图看细项</div>`;
+    html += `</div>`;
+  }
+  html += `</div>`;
+  html += `</div>`;
+
+  html += `<div class="card"><h2>每天固定的那几件事</h2>`;
+  html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+    <div class="small muted">每天都一样，做完打个勾。换了游戏内日期就点右边清空。</div>
+    <button class="btn sm" id="clearDaily">新的一天 · 清空</button>
+  </div>`;
+  DAILY.forEach((d,i)=>{
+    const id = 'd-'+i;
+    const on = !!state.checks[id];
+    html += `<div class="row ${on?'done':''}" data-chk="${id}">
+      <div class="chk ${on?'on':''}"></div>
+      <div class="txt"><b>${esc(d.t)}</b><span class="why">${esc(d.w)}</span></div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  box.innerHTML = html;
+  bindChecks(box);
+  const cd = $('#clearDaily');
+  if(cd) cd.onclick = ()=>{
+    DAILY.forEach((d,i)=>{ delete state.checks['d-'+i]; });
+    save(); renderNow();
+  };
+}
+
+/* ============================================================
+   页面：路线图
+   ============================================================ */
+function currentStage(){
+  if(state.season === '春'){
+    if(state.day <= 5) return ROADMAP[0];
+    if(state.day <= 13) return ROADMAP[1];
+    if(state.day <= 28) return ROADMAP[2];
+  }
+  if(state.season === '夏') return ROADMAP[3];
+  if(state.season === '秋') return ROADMAP[4];
+  if(state.season === '冬') return ROADMAP[5];
+  return ROADMAP[6];
+}
+function stageProgress(st){
+  let done = 0;
+  st.tasks.forEach((t,i)=>{ if(state.checks['r-'+st.id+'-'+i]) done++; });
+  return {done, total:st.tasks.length};
+}
+function countChecks(){
+  let n = ROADMAP.reduce((a,s)=>a+s.tasks.length, 0);
+  n += CC.reduce((a,r)=>a+r.bundles.length, 0);
+  n += DAILY.length;
+  return n;
+}
+
+function renderRoad(){
+  const box = $('#p-road');
+  let html = `<div class="card tight">
+    <div class="small" style="line-height:1.8;color:#5f4c3a">
+      按游戏进度分阶段，从上往下做就行。<b>顺手把勾打上</b>，下次打开还在这儿。
+      没到那一步的先看看要提前准备什么——很多坑是提前一个季节埋下的。
+    </div>
+  </div>`;
+
+  ROADMAP.forEach(st=>{
+    const p = stageProgress(st);
+    const pct = Math.round(p.done / p.total * 100);
+    html += `<div class="stage">`;
+    html += `<div class="sh">
+      <span class="badge ${pct===100?'g':''}">${esc(st.tag)}</span>
+      <div style="min-width:0">
+        <h4>${esc(st.name)}</h4>
+        <div class="sub">${esc(st.sub)}</div>
+      </div>
+      <div class="pg">
+        <span data-cnt="${st.id}">${p.done}/${p.total}</span>
+        <div class="pixbar" data-bar="${st.id}">`;
+    st.tasks.forEach((t,i)=>{
+      html += `<i class="${state.checks['r-'+st.id+'-'+i]?'f':''}"></i>`;
+    });
+    html += `</div></div></div>`;
+    html += `<div class="sb">`;
+    html += `<div class="small" style="background:#fdf3dc;border-left:5px solid #d97b34;padding:7px 11px;margin-bottom:6px">
+        <b>这一阶段的目标：</b>${esc(st.goal)}</div>`;
+    st.tasks.forEach((t,i)=>{
+      const id = 'r-'+st.id+'-'+i;
+      const on = !!state.checks[id];
+      html += `<div class="row ${on?'done':''}" data-chk="${id}">
+        <div class="chk ${on?'on':''}"></div>
+        <div class="txt"><b>${esc(t.t)}</b><span class="why">${esc(t.w)}</span></div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  box.innerHTML = html;
+  bindChecks(box);
+}
+
+/* ============================================================
+   页面：物品怎么处理
+   ============================================================ */
+/* ---------- 两级分类体系 ----------
+   一级 = 物品来源（你从哪儿搞到的）
+   二级 = 更细的归类，点一下就缩小范围
+*/
+const GROUPS = ['作物','野采','鱼','矿物','古物','动物','工匠','材料','其他'];
+const GLABEL = {'作物':'作物','野采':'野采','鱼':'鱼','矿物':'矿物','古物':'古物','动物':'动物制品','工匠':'工匠品','材料':'材料','其他':'杂项'};
+const TAXONOMY = {
+  '作物':   ['蔬菜','水果','花','其他作物'],
+  '野采':   ['春季','夏季','秋季','冬季','洞穴与沙漠','特殊采集'],
+  '鱼':     ['海鱼','河湖鱼','特殊水域','蟹笼'],
+  '矿物':   ['宝石','矿石与资源'],
+  '古物':   ['古物'],
+  '动物':   ['蛋类','奶类','毛与杂项'],
+  '工匠':   ['酒类','腌制品','乳制品与油','布料与杂项'],
+  '材料':   ['木石','树脂与采集','怪物掉落'],
+  '其他':   ['杂项']
+};
+/* 二级分类名 → 中文短说明（显示在分组标题后面） */
+const SUBDESC = {
+  '蔬菜':'进罐头瓶做泡菜','水果':'进小桶酿酒','花':'送礼、做蜂房','其他作物':'啤酒花、小麦这类',
+  '春季':'春天捡的','夏季':'夏天捡的','秋季':'秋天捡的','冬季':'冬天捡的','洞穴与沙漠':'矿洞 / 沙漠 / 秘密森林','特殊采集':'猪拱的、海里飘的',
+  '海鱼':'海边钓的','河湖鱼':'河流湖泊钓的','特殊水域':'矿洞 / 沙漠 / 秘密森林','蟹笼':'放水里隔天收',
+  '宝石':'敲石头、开晶球','矿石与资源':'熔炼和加工全靠它',
+  '古物':'挖蚯蚓、矿洞、钓鱼宝箱',
+  '蛋类':'鸡和鸭','奶类':'牛和羊','毛与杂项':'羊毛、兔脚、蜂蜜',
+  '酒类':'小桶','腌制品':'罐头瓶 / 熏鱼机','乳制品与油':'奶酪机 / 蛋黄酱机 / 榨油机','布料与杂项':'织布机',
+  '木石':'砍树挖石头','树脂与采集':'取液器','怪物掉落':'打怪掉的',
+  '杂项':'钓上来的垃圾'
+};
+/* 物品名 → 二级分类（作物和鱼可自动推导，这里只列剩下的） */
+const SUBMAP = {
+  // 野采
+  '野山葵':'春季','黄水仙':'春季','韭葱':'春季','蒲公英':'春季','春葱':'春季','鲑鱼莓':'春季','羊肚菌':'春季',
+  '香味浆果':'夏季','甜豌豆':'夏季','蕨菜':'夏季',
+  '普通蘑菇':'秋季','野梅':'秋季','榛子':'秋季','黑莓':'秋季',
+  '冬根':'冬季','水晶果':'冬季','雪山药':'冬季','番红花':'冬季',
+  '山洞萝卜':'洞穴与沙漠','红蘑菇':'洞穴与沙漠','紫蘑菇':'洞穴与沙漠','椰子':'洞穴与沙漠','仙人掌果':'洞穴与沙漠',
+  '松露':'特殊采集','海藻':'特殊采集',
+  // 矿物
+  '石英':'宝石','地晶':'宝石','泪晶':'宝石','火石英':'宝石','紫水晶':'宝石','黄玉':'宝石','翡翠':'宝石',
+  '红宝石':'宝石','海蓝宝石':'宝石','钻石':'宝石','五彩碎片':'宝石','万象晶球':'宝石',
+  '铜矿':'矿石与资源','铁矿':'矿石与资源','金矿':'矿石与资源','铱矿':'矿石与资源','煤炭':'矿石与资源',
+  // 古物
+  '古代种子':'古物','恐龙蛋':'古物','其他古物':'古物',
+  // 动物
+  '蛋':'蛋类','大鸡蛋':'蛋类','鸭蛋':'蛋类',
+  '牛奶':'奶类','大瓶牛奶':'奶类','羊奶':'奶类','大瓶羊奶':'奶类',
+  '羊毛':'毛与杂项','兔子的脚':'毛与杂项','蜂蜜':'毛与杂项',
+  // 工匠
+  '果酒':'酒类','啤酒':'酒类','淡啤酒':'酒类',
+  '果酱':'腌制品','泡菜':'腌制品','熏鱼':'腌制品',
+  '奶酪':'乳制品与油','蛋黄酱':'乳制品与油','松露油':'乳制品与油',
+  '布料':'布料与杂项',
+  // 材料
+  '木材':'木石','石头':'木石','硬木':'木石','纤维':'木石','黏土':'木石',
+  '树液':'树脂与采集','橡树树脂':'树脂与采集','松焦油':'树脂与采集','枫糖浆':'树脂与采集',
+  '史莱姆泥':'怪物掉落','蝙蝠翅膀':'怪物掉落',
+  // 杂项
+  '垃圾':'杂项','浮木':'杂项','湿报纸':'杂项','破损眼镜':'杂项'
+};
+const CROP_TSUB = {veg:'蔬菜', fruit:'水果', flower:'花', special:'其他作物'};
+
+function cropSubName(name){
+  const c = CROPS.find(x=>x.n===name);
+  return c ? (CROP_TSUB[c.t] || '其他作物') : '其他作物';
+}
+function fishSub(it){
+  const g = it.get || '';
+  if(g.indexOf('蟹笼') !== -1) return '蟹笼';
+  if(g.indexOf('海洋') === 0) return '海鱼';
+  if(/沙漠|秘密森林|矿洞/.test(g)) return '特殊水域';
+  return '河湖鱼';
+}
+function subOf(it){
+  if(it.sub) return it.sub;
+  if(it.c === '作物') return cropSubName(it.n);
+  if(it.c === '鱼') return fishSub(it);
+  return SUBMAP[it.n] || '杂项';
+}
+const TAGFILTERS = ['全部','中心','捐','加工','送礼','自用','卖'];
+
+function cropItems(){
+  return CROPS.filter(c => c.t !== 'none').map(c=>{
+    const tags = [];
+    const alts = [['直接卖', c.price]];
+    const hard = /沙漠|买不到|第 2 年/.test(c.note || '');
+    let r = '', use = '';
+
+    if(c.b){ tags.push('中心'); use = `社区中心${c.b}包`; }
+    if(c.t === 'fruit'){
+      tags.push('加工');
+      alts.push(['果酱', c.price*2+50]);
+      alts.push(['果酒', c.price*3]);
+      use += (use?'；':'') + '小桶酿果酒 / 罐头瓶做果酱';
+      r = `进小桶酿酒 ${c.price*3}g 最值，没小桶就先做果酱 ${c.price*2+50}g。`;
+    } else if(c.t === 'veg'){
+      tags.push('加工');
+      alts.push(['泡菜', c.price*2+50]);
+      use += (use?'；':'') + '罐头瓶做泡菜';
+      r = `进罐头瓶做泡菜 ${c.price*2+50}g，比直接卖多 ${c.price+50}g。`;
+    } else if(c.t === 'flower'){
+      tags.push('送礼');
+      use += (use?'；':'') + '送礼、做蜂房原料';
+      r = '花卖不了多少钱，主要用途是送礼和做蜂房原料。';
+    } else if(c.n === '啤酒花'){
+      tags.push('加工');
+      alts.push(['淡啤酒', 300]);
+      use += (use?'；':'') + '小桶做淡啤酒';
+      r = '进小桶做淡啤酒 300g，每天都能收，夏季印钞机。';
+    } else if(c.n === '小麦'){
+      tags.push('加工');
+      alts.push(['啤酒', 200]);
+      use += (use?'；':'') + '小桶做啤酒；饲料包要 10 个';
+      r = '进小桶做啤酒 200g。';
+    }
+    if(c.b) r = `社区中心「${c.b}包」需要，留 1 个。` + r;
+    tags.push('卖');
+
+    const get = `${c.s}季 · 种子 ${c.seed}g / ${c.grow} 天成熟${c.re?`，之后每 ${c.re} 天收一次`:''}${hard?' · 种子前期买不到':''}`;
+
+    return {n:c.n, c:'作物', p:c.price, get, use, alts, t:tags, r};
+  });
+}
+function allItems(){ return [...cropItems(), ...fishItems(), ...ITEMS]; }
+
+function renderItems(){
+  const box = $('#p-item');
+  const items = allItems();
+
+  let html = '';
+
+  // 核心澄清：星露谷没有「卖贵」的商人
+  html += `<div class="card" style="border-color:#3f6f8f;box-shadow:6px 6px 0 rgba(63,111,143,.16)">
+    <h2 style="border-bottom-color:#b9cfe0">先说清楚：星露谷里没有「卖得贵」的商人</h2>
+    <p style="font-size:13px;line-height:1.85;color:#5f4c3a">
+      出货箱、皮埃尔、罗宾、克林特…… <b>收购普通物品时价格完全一样</b>，都是物品的基础售价。
+      所以「卖给谁更贵」在星露谷基本不成立——出货箱只是省得跑腿、隔夜结算，直接卖给商人只是当场拿钱。
+    </p>
+    <p style="font-size:13px;line-height:1.85;color:#5f4c3a;margin-top:8px">
+      但<b style="color:#b3403a">有一个真实例外</b>：<b>熏鱼、果酒、奶酪这类「工匠品」威利鱼店不收</b>，只能扔出货箱或卖给皮埃尔。
+      反过来，生鱼、蟹笼产物卖给谁都一样。所以鱼该考虑的不是「卖给谁」，而是「要不要先加工」。
+    </p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(400px,1fr));margin-top:14px">
+      <div class="flow"><div class="step" style="border:0;padding:4px 0">
+        <div class="no" style="background:#3f6f8f;box-shadow:2px 2px 0 #b9cfe0">1</div>
+        <div class="bd"><b>品质</b><span>银星 ×1.25、金星 ×1.5、铱星 ×2。同一个甜瓜，金星比普通多 125g。</span></div>
+      </div></div>
+      <div class="flow"><div class="step" style="border:0;padding:4px 0">
+        <div class="no" style="background:#3f6f8f;box-shadow:2px 2px 0 #b9cfe0">2</div>
+        <div class="bd"><b>技能加成</b><span>农耕 +10%，渔夫 +25%，垂钓者 +50%。钓鱼技能点满，鱼价直接多一半。</span></div>
+      </div></div>
+      <div class="flow"><div class="step" style="border:0;padding:4px 0">
+        <div class="no" style="background:#3f6f8f;box-shadow:2px 2px 0 #b9cfe0">3</div>
+        <div class="bd"><b>加工</b><span>果酒 ×3、泡菜/果酱 ×2+50、<b>熏鱼 ×2</b>。只有加工能让收益真正翻倍。</span></div>
+      </div></div>
+      <div class="flow"><div class="step" style="border:0;padding:4px 0">
+        <div class="no" style="background:#3f6f8f;box-shadow:2px 2px 0 #b9cfe0">4</div>
+        <div class="bd"><b>处理方式选错</b><span>生鱼片固定 75g。200g 的鱼做生鱼片亏 125g；反过来 20g 的玉黍螺做生鱼片赚 55g。</span></div>
+      </div></div>
+    </div>
+    <div class="note" style="margin-bottom:0">
+      下面每张卡片都带一个<b>收益对比</b>条，把几种处理方式的实际价值并排摆出来，<b style="color:#2f5c22">绿色</b>就是最划算的那条路。
+      <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #d8c6a4">
+        <b>鱼的分界线是 38g</b>：熏鱼 = 鱼价 × 2，生鱼片固定 75g。所以鱼价 <b>高于 38g 就熏</b>，
+        <b>低于 38g 就做生鱼片</b>（玉黍螺 20g、鳀鱼 30g、鲱鱼 30g、太阳鱼 30g、鲤鱼 30g、蚌 30g 都属于这一类，熏了反而亏）。
+      </div>
+      <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #d8c6a4">
+        <b>鱼熏制器怎么拿</b>：威利鱼店花 <b>10000g</b> 买配方，材料是硬木 ×10 + 海果冻 / 河果冻 / 洞穴果冻各 1。
+        每条鱼要搭 1 个煤炭——煤炭紧张的时候，优先熏贵的鱼。
+      </div>
+    </div>
+  </div>`;
+
+  html += `<div class="card"><h2>拿到一样东西，先问这几句</h2>`;
+  html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 22px">`;
+  FLOW.forEach((f,i)=>{
+    html += `<div class="step" style="display:flex;gap:11px;padding:7px 0;border-bottom:1px dashed #e2d6bb">
+      <div class="no">${i+1}</div>
+      <div class="bd" style="flex:1;min-width:0"><b style="display:block;font-size:13.5px;margin-bottom:2px">${esc(f.t)}</b>
+      <span style="font-size:12.5px;color:#7a6553;line-height:1.7">${esc(f.d)}</span></div>
+    </div>`;
+  });
+  html += `</div>`;
+  html += `<div class="note green"><b>一句话版本：</b>季节性作物和野采 → 先交社区中心；古物和矿物 → 先捐博物馆；水果蔬菜 → 加工；材料 → 别卖；剩下的 → 卖掉换钱。</div>`;
+  html += `</div>`;
+
+  /* 用最多的「按分类查」放最前面，说明卡片挪到后面 */
+  const introHtml = html;
+  html = '';
+
+  html += `<div class="card" id="catalog"><h2>按分类查物品（不用打字）<span style="font-size:11.5px;font-weight:400;color:#9b8a74;letter-spacing:0;margin-left:8px">先点大分类，再点小分类</span></h2>`;
+  html += `<div class="crumb" id="crumb"></div>`;
+  html += `<div class="catbar" id="catBar"></div>`;
+  html += `<div class="subbar" id="subBar"></div>`;
+  html += `<div class="filters" id="tagFilters"><span class="lead">处理方式</span>`;
+  TAGFILTERS.forEach(t=>{ html += `<button class="chip sm ${state.itemTag===t?'on':''}" data-tag="${t}">${t==='全部'?'不限':t}</button>`; });
+  html += `</div>`;
+  html += `<div class="searchrow">
+    <input type="text" id="itemQ" placeholder="也可以直接打字搜：草莓 / 紫水晶 / 硬木 / 松露" value="${esc(state.itemQ)}">
+    <button class="chip sm" id="qClear">清空</button>
+  </div>`;
+  html += `<div class="items" id="itemList"></div>`;
+  html += `</div>`;
+
+  html += introHtml;
+
+  box.innerHTML = html;
+
+  const qi = $('#itemQ');
+  qi.oninput = e => { state.itemQ = e.target.value; paintItems(); };
+  $('#qClear').onclick = ()=>{ state.itemQ = ''; qi.value = ''; paintItems(); };
+  $('#catBar').onclick = e => {
+    const b = e.target.closest('[data-cat]');
+    if(!b) return;
+    state.itemCat = b.dataset.cat;
+    state.itemSub = '全部';
+    renderCatBars();
+    paintItems();
+  };
+  $('#subBar').onclick = e => {
+    const b = e.target.closest('[data-sub]');
+    if(!b) return;
+    state.itemSub = b.dataset.sub;
+    renderCatBars();
+    paintItems();
+  };
+  $('#tagFilters').onclick = e => {
+    const b = e.target.closest('[data-tag]');
+    if(!b) return;
+    state.itemTag = b.dataset.tag;
+    document.querySelectorAll('#tagFilters .chip').forEach(x=>x.classList.toggle('on', x.dataset.tag===state.itemTag));
+    paintItems();
+  };
+  renderCatBars();
+  paintItems();
+}
+
+/* 统计每个一级 / 二级分类下有多少条 */
+function groupCounts(){
+  const map = {};
+  GROUPS.forEach(g=> map[g] = {n:0, subs:{}});
+  allItems().forEach(it=>{
+    const g = it.c, s = subOf(it);
+    if(!map[g]) map[g] = {n:0, subs:{}};
+    map[g].n++;
+    map[g].subs[s] = (map[g].subs[s] || 0) + 1;
+  });
+  return map;
+}
+
+/* 重绘一级 / 二级分类按钮 + 面包屑 */
+function renderCatBars(){
+  const catBar = $('#catBar'), subBar = $('#subBar'), crumb = $('#crumb');
+  if(!catBar) return;
+  const total = allItems().length;
+  const gc = groupCounts();
+
+  let h = `<button class="chip ${state.itemCat==='全部'?'on':''}" data-cat="全部">全部<i>${total}</i></button>`;
+  GROUPS.forEach(g=>{
+    const n = gc[g] ? gc[g].n : 0;
+    if(!n) return;
+    h += `<button class="chip ${state.itemCat===g?'on':''}" data-cat="${g}">${GLABEL[g]}<i>${n}</i></button>`;
+  });
+  catBar.innerHTML = h;
+
+  const subs = (state.itemCat === '全部' || (TAXONOMY[state.itemCat] || []).length <= 1)
+    ? [] : (TAXONOMY[state.itemCat] || []);
+  if(!subs.length){
+    subBar.style.display = 'none';
+    subBar.innerHTML = '';
+  } else {
+    subBar.style.display = 'flex';
+    const sc = (gc[state.itemCat] || {subs:{}}).subs;
+    let sh = `<button class="chip sm ${state.itemSub==='全部'?'on':''}" data-sub="全部">全部<i>${gc[state.itemCat]?gc[state.itemCat].n:0}</i></button>`;
+    subs.forEach(s=>{
+      const n = sc[s] || 0;
+      if(!n) return;
+      sh += `<button class="chip sm ${state.itemSub===s?'on':''}" data-sub="${s}">${s}<i>${n}</i></button>`;
+    });
+    subBar.innerHTML = sh;
+  }
+
+  renderCrumb();
+}
+
+/* 面包屑：反映当前分类 + 搜索词，并提供一键清空 */
+function renderCrumb(){
+  const crumb = $('#crumb');
+  if(!crumb) return;
+  const bits = [];
+  if(state.itemCat === '全部') bits.push('全部物品');
+  else {
+    bits.push(GLABEL[state.itemCat] || state.itemCat);
+    if(state.itemSub !== '全部') bits.push(state.itemSub);
+  }
+  const dirty = state.itemCat !== '全部' || state.itemSub !== '全部' || state.itemTag !== '全部' || !!state.itemQ;
+  crumb.innerHTML = `当前位置：<b>${bits.join(' › ')}</b>`
+    + (state.itemTag !== '全部' ? ` · 只看「${state.itemTag}」` : '')
+    + (state.itemQ ? ` · 搜索「${esc(state.itemQ)}」` : '')
+    + (dirty ? ` · <a id="resetAll">清空全部筛选</a>` : '');
+  const ra = $('#resetAll');
+  if(ra) ra.onclick = ()=>{
+    state.itemCat = '全部'; state.itemSub = '全部'; state.itemTag = '全部'; state.itemQ = '';
+    const qi2 = $('#itemQ'); if(qi2) qi2.value = '';
+    document.querySelectorAll('#tagFilters .chip').forEach(x=>x.classList.toggle('on', x.dataset.tag === '全部'));
+    renderCatBars();
+    paintItems();
+  };
+}
+
+function paintItems(){
+  const list = $('#itemList');
+  if(!list) return;
+  renderCrumb();
+  const kw = state.itemQ.trim();
+  let arr = allItems().filter(it=>{
+    if(state.itemCat !== '全部' && it.c !== state.itemCat) return false;
+    if(state.itemSub !== '全部' && subOf(it) !== state.itemSub) return false;
+    if(state.itemTag !== '全部' && !it.t.includes(state.itemTag)) return false;
+    if(kw && it.n.indexOf(kw) === -1 && it.r.indexOf(kw) === -1 && (it.get||'').indexOf(kw) === -1) return false;
+    return true;
+  });
+
+  const order = {'中心':0,'警告':1,'捐':2,'加工':3,'自用':4,'送礼':5,'卖':6,'留种':7};
+  arr.sort((a,b)=>{
+    const ra = Math.min(...a.t.map(t=>order[t]===undefined?9:order[t]));
+    const rb = Math.min(...b.t.map(t=>order[t]===undefined?9:order[t]));
+    if(ra !== rb) return ra - rb;
+    return a.n.localeCompare(b.n,'zh');
+  });
+
+  if(!arr.length){
+    list.innerHTML = `<div class="empty" style="grid-column:1/-1">没找到。换个关键词，或者把筛选点回「全部」。</div>`;
+    return;
+  }
+
+  /* 分组：选了具体二级就直接平铺，否则按一级›二级分节 */
+  const buckets = [];
+  if(state.itemSub !== '全部'){
+    buckets.push({g:state.itemCat, s:null, items:arr});
+  } else {
+    const map = {};
+    arr.forEach(it=>{
+      const k = it.c + '|' + subOf(it);
+      (map[k] = map[k] || []).push(it);
+    });
+    GROUPS.forEach(g=>{
+      (TAXONOMY[g] || ['杂项']).forEach(s=>{
+        const k = g + '|' + s;
+        if(map[k]) buckets.push({g, s, items:map[k]});
+      });
+    });
+    // 兜底：没落进任何二级的
+    const rest = Object.keys(map).filter(k=>{
+      const [g,s] = k.split('|');
+      return !GROUPS.includes(g) || !(TAXONOMY[g]||[]).includes(s);
+    });
+    rest.forEach(k=>{
+      const [g,s] = k.split('|');
+      buckets.push({g, s, items:map[k]});
+    });
+  }
+
+  list.innerHTML = buckets.map(b=>{
+    const head = b.s
+      ? `<div class="grp"><b>${esc(b.s)}</b><span>${esc(SUBDESC[b.s] || '')}${SUBDESC[b.s]?' · ':''}${b.items.length} 条</span></div>`
+      : '';
+    return head + b.items.map(it=>{
+    const tags = it.t.map(t=>{
+      const cfg = ITEM_TAGS[t];
+      return cfg ? `<span class="tag ${cfg.c}">${cfg.w}</span>` : '';
+    }).join('');
+
+    const price = it.pt || (it.p ? `${it.p}g` : '—');
+
+    // 收益对比：绿色 = 最划算
+    let altHtml = '';
+    if(it.alts && it.alts.length > 1){
+      const vals = it.alts.map(a => a[1]);
+      const max = Math.max.apply(null, vals);
+      altHtml = '<div class="alts">' + it.alts.map(a=>{
+        const k = a[0], v = a[1], note = a[2];
+        let cls = 'alt';
+        if(v === max) cls = 'alt best';
+        else if(k === '生鱼片') cls = 'alt bad';
+        return `<div class="${cls}"><span>${esc(k)}</span><b>${v ? v+'g' : '—'}</b>${note ? `<i>${esc(note)}</i>` : ''}</div>`;
+      }).join('') + '</div>';
+    }
+
+    // 获取 / 用途
+    const kv = (it.get || it.use) ? `<div class="kv">
+      ${it.get ? `<div><span class="k">获取</span><span class="v">${esc(it.get)}</span></div>` : ''}
+      ${it.use ? `<div><span class="k">用途</span><span class="v">${esc(it.use)}</span></div>` : ''}
+    </div>` : '';
+
+    return `<div class="item">
+      <div class="hd">${ico(it.n)}<div class="nm">${esc(it.n)}</div><div class="pr">${price}</div></div>
+      <div>${tags}</div>
+      ${kv}
+      ${altHtml}
+      <div class="rs">${esc(it.r)}</div>
+    </div>`;
+    }).join('');
+  }).join('');
+}
+
+/* ============================================================
+   页面：四季作物表
+   ============================================================ */
+function renderCrop(){
+  const box = $('#p-crop');
+  const isNow = s => s === state.season;
+
+  let html = `<div class="card tight">
+    <div class="small" style="color:#5f4c3a;line-height:1.8">
+      「现在种」这一列是按你上面设的日期（<b>${state.season} ${state.day} 日</b>）实时算的：种下去还来不来得及、能收几次。
+      日均收益 = 稳定期每天大约赚多少，用来横向比较。
+    </div>
+  </div>`;
+
+  SEASONS.forEach(s=>{
+    const rows = CROPS.filter(c => c.s === s);
+    if(!rows.length) return;
+    html += `<div class="card"><h2>${s}季${isNow(s)?' · 你现在的季节':''}</h2>`;
+    if(s === '冬'){
+      html += `<div class="note red"><b>冬天不能种地。</b>所有作物会枯死（温室除外）。这个月去挖矿、钓鱼、升工具、刷材料。</div>`;
+      html += `</div>`;
+      return;
+    }
+
+    html += `<div class="tw"><table><thead><tr>
+      <th>作物</th><th>种子价</th><th>生长</th><th>售价</th><th>复收</th>
+      <th>加工后</th><th>日均</th><th>现在种</th><th>备注</th>
+    </tr></thead><tbody>`;
+
+    rows.slice().sort((a,b)=> goldPerDay(b) - goldPerDay(a)).forEach(c=>{
+      const cv = craftValue(c);
+      let nowCell = '<span class="muted">—</span>';
+      if(isNow(s)){
+        const n = harvestCount(c);
+        if(n === 0) nowCell = '<span class="no">来不及</span>';
+        else if(n === 1) nowCell = '<span class="maybe">收 1 次</span>';
+        else nowCell = `<span class="yes">收 ${n} 次</span>`;
+      }
+      html += `<tr>
+        <td><div class="cellico">${ico(c.n)}<div><b>${esc(c.n)}</b>${c.b?`<div class="small" style="color:#4c7a3c">交中心·${esc(c.b)}包</div>`:''}</div></div></td>
+        <td class="num">${c.seed}g</td>
+        <td class="num">${c.grow} 天</td>
+        <td class="num">${c.price}g</td>
+        <td class="num">${c.re?`每 ${c.re} 天${c.y>1?` ×${c.y}`:''}`:'单次'}</td>
+        <td class="num">${cv?`${cv.k} ${cv.v}g`:'<span class="muted">—</span>'}</td>
+        <td class="num">${(()=>{const g=Math.round(goldPerDay(c));return g<0?`<span class="no">${g}g</span>`:`<b>${g}g</b>`;})()}</td>
+        <td>${nowCell}</td>
+        <td class="small" style="min-width:190px;color:#6b584a">${esc(c.note||'')}</td>
+      </tr>`;
+    });
+    html += `</tbody></table></div>`;
+    const tip = s==='春' ? '春季核心：蛋蛋节买草莓，靠它滚雪球。'
+              : s==='夏' ? '夏季核心：蓝莓铺量，啤酒花做淡啤酒。'
+              : '秋季核心：蔓越莓复收，南瓜交包兼比赛。';
+    html += `<div class="note small" style="margin-bottom:0">${tip}</div>`;
+    html += `</div>`;
+  });
+
+  box.innerHTML = html;
+}
+
+/* ============================================================
+   页面：社区中心
+   ============================================================ */
+function renderCC(){
+  const box = $('#p-cc');
+  let total = 0, done = 0;
+  CC.forEach(r=>{ total += r.bundles.length; r.bundles.forEach((b,i)=>{ if(state.checks['c-'+r.room+'-'+i]) done++; }); });
+
+  let html = `<div class="card tight">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      <div class="small" style="color:#5f4c3a;line-height:1.8;flex:1;min-width:220px">
+        这是游戏的主线。6 个房间全部完成 → 解锁温室。<b>季节性的东西错过要等一年</b>，每个季节开始前对一遍这张表。
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums" id="ccDone">${done} <span style="font-size:13px;color:#7a6553">/ ${total} 包</span></div>
+      </div>
+    </div>
+    <div class="pixbar" id="ccBars" style="margin-top:10px">`;
+  CC.forEach(r=>r.bundles.forEach((b,i)=>{ html += `<i class="${state.checks['c-'+r.room+'-'+i]?'f':''}"></i>`; }));
+  html += `</div></div>`;
+
+  CC.forEach(r=>{
+    html += `<div class="stage"><div class="sh">
+      <span class="badge ${r.star?'g':''}">${r.star?'优先':'常规'}</span>
+      <div><h4>${esc(r.room)}</h4><div class="sub">完成奖励：${esc(r.reward)}</div></div>
+    </div><div class="sb">`;
+    r.bundles.forEach((b,i)=>{
+      const id = 'c-'+r.room+'-'+i;
+      const on = !!state.checks[id];
+      html += `<div class="row ${on?'done':''}" data-chk="${id}">
+        <div class="chk ${on?'on':''}"></div>
+        <div class="txt"><b>${esc(b.n)}</b>
+          <span class="why">${esc(b.need)}${b.tip?' · '+esc(b.tip):''}</span>
+        </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  box.innerHTML = html;
+  bindChecks(box);
+}
+
+/* ============================================================
+   勾选绑定
+   ============================================================ */
+function bindChecks(root){
+  root.querySelectorAll('[data-chk]').forEach(row=>{
+    row.onclick = ()=>{
+      const id = row.dataset.chk;
+      if(state.checks[id]) delete state.checks[id];
+      else state.checks[id] = true;
+      save();
+      row.classList.toggle('done', !!state.checks[id]);
+      const box = row.querySelector('.chk');
+      if(box) box.classList.toggle('on', !!state.checks[id]);
+      refreshCounters(id);
+    };
+  });
+}
+
+/* 勾选后即时刷新各处计数，避免「点了但数字没动」 */
+function refreshCounters(id){
+  // 顶部「已勾选」
+  const sd = $('#statDone');
+  if(sd){
+    const n = Object.values(state.checks).filter(Boolean).length;
+    sd.innerHTML = n + `<span class="u">/ ${countChecks()}</span>`;
+  }
+  // 社区中心总进度 + 进度格
+  if(id && id.indexOf('c-') === 0){
+    const cd = $('#ccDone');
+    const bars = $('#ccBars');
+    if(cd && bars){
+      let t = 0, dn = 0;
+      CC.forEach(r=>{
+        t += r.bundles.length;
+        r.bundles.forEach((b,i)=>{ if(state.checks['c-'+r.room+'-'+i]) dn++; });
+      });
+      cd.innerHTML = dn + ` <span style="font-size:13px;color:#7a6553">/ ${t} 包</span>`;
+      let k = 0;
+      const cells = bars.querySelectorAll('i');
+      CC.forEach(r=>r.bundles.forEach((b,i)=>{
+        if(cells[k]) cells[k].className = state.checks['c-'+r.room+'-'+i] ? 'f' : '';
+        k++;
+      }));
+    }
+  }
+  // 路线图某一阶段的进度
+  if(id && id.indexOf('r-') === 0){
+    const sid = id.split('-')[1];
+    const st = ROADMAP.find(r=>r.id === sid);
+    if(st){
+      const p = stageProgress(st);
+      const cnt = document.querySelector(`[data-cnt="${sid}"]`);
+      const bar = document.querySelector(`[data-bar="${sid}"]`);
+      if(cnt) cnt.textContent = p.done + '/' + p.total;
+      if(bar){
+        const cells = bar.querySelectorAll('i');
+        st.tasks.forEach((t,i)=>{ if(cells[i]) cells[i].className = state.checks['r-'+st.id+'-'+i] ? 'f' : ''; });
+      }
+    }
+  }
+}
+
+/* ============================================================
+   初始化
+   ============================================================ */
+function init(){
+  load();
+
+  // 支持 #now / #road / #item / #crop / #cc 直达
+  const h = (location.hash || '').replace('#','');
+  if(TABS.some(t=>t.id === h)) state.tab = h;
+
+  const sel = $('#seasonSel');
+  sel.innerHTML = SEASONS.map(s=>`<option value="${s}" ${s===state.season?'selected':''}>${s}季</option>`).join('');
+  sel.onchange = e=>{ state.season = e.target.value; save(); switchPage(); };
+
+  const di = $('#dayInput');
+  di.value = state.day;
+  const commit = v=>{
+    v = Math.max(1, Math.min(28, parseInt(v,10) || 1));
+    state.day = v;
+    save(); switchPage();
+  };
+  di.onchange = e=>{ e.target.value = Math.max(1, Math.min(28, parseInt(e.target.value,10) || 1)); commit(e.target.value); };
+  di.oninput = e=>{ const v = parseInt(e.target.value,10); if(!isNaN(v) && v>=1 && v<=28) commit(v); };
+  di.onblur = e=>{ e.target.value = state.day; };
+
+  renderNav();
+  switchPage();
+}
+init();
+</script>
+</body>
+</html>

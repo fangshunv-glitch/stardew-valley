@@ -1,0 +1,13 @@
+# WorkBuddy 本地数据
+.workbuddy/
+
+# 发布记录
+*.genie
+
+# 临时文件
+_*.png
+_*.html
+_*.json
+_*.js
+chk*.mjs
+_dom*.html
