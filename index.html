@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>星露谷 · 全流程攻略</title>
+<meta name="author" content="清羽墨染">
+<meta name="copyright" content="Copyright (c) 2026 清羽墨染">
+<!--
+  星露谷 · 全流程攻略  /  Stardew Valley Full-Progress Guide
+  整理、文案、排版与代码：清羽墨染   Copyright (c) 2026
+  原版地址：https://stardew-first-year.app.workbuddy.host/?sharecode=WSQCYG4LBH
+  源码仓库：https://github.com/fangshunv-glitch/stardew-valley
+  授权范围：允许分享本页链接、个人使用、注明出处的少量摘录；
+            禁止去除署名、冒充原创、整页镜像、二次分发源码及任何商业使用。
+            本仓库未附开源许可证，未授予的权利一律保留。
+  游戏名称、商标与物品图标版权归 ConcernedApe 所有，本页为非官方攻略整理。
+  来源标记：SDVG-QYM-2026-1204-A7F3  （请勿删除，用于证明本页原始出处）
+-->
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <style>
 :root{
@@ -491,6 +504,17 @@ footer p{font-size:11.5px;color:#9b8b76;line-height:1.9}
   <p style="margin-top:10px"><b>进度只存在你自己这台设备的浏览器里</b>：别人打开同一个链接看到的是他自己那份，
   互相看不到也改不了对方。同一台电脑多人共用，用顶栏「档案」各建一份。</p>
   <p style="margin-top:10px">覆盖第一年到后期 · 单文件离线可用 · 无账号、无服务器、无同步</p>
+
+  <div id="mirrorTip" style="display:none;margin:12px 0;padding:9px 12px;background:#fdf0d8;border:2px solid #d97b34;font-size:12.5px;line-height:1.8;color:#5f4c3a"></div>
+
+  <p style="margin-top:12px;border-top:1px dashed #d8c8ae;padding-top:10px">
+    <b>关于这份攻略</b>：整理、文案与排版 © 2026 清羽墨染。
+    欢迎把<b>本页链接</b>分享给任何人，个人随便用；摘录文字请注明出处和作者。
+    未经许可请不要去掉署名、冒充原创、整页搬到别的网站、二次分发源码，或拿去收费 / 挂广告。
+    需要其他用途，在 GitHub 仓库提 issue 说明即可。
+  </p>
+  <p>《星露谷物语》名称、商标与物品图标版权归 <b>ConcernedApe</b> 所有。
+  本页是非官方攻略整理，仅供个人学习与游玩参考，不用于商业用途，与官方无关。</p>
 </footer>
 
 <div class="pfmask" id="pfMask" hidden>
@@ -3288,6 +3312,24 @@ function init(){
   switchPage();
   bindPF();
   renderPF();
+  checkMirror();
+}
+
+/* 整页被搬到别的域名时，自动亮出原版出处。本地双击打开、localhost 不提示。 */
+function checkMirror(){
+  try{
+    const h = location.hostname;
+    if(!h || location.protocol === 'file:') return;
+    if(/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(h)) return;
+    if(h === 'stardew-first-year.app.workbuddy.host') return;
+    const el = $('#mirrorTip');
+    if(!el) return;
+    el.style.display = 'block';
+    el.innerHTML = `<b>你看到的这个页面不是原版。</b>本页已被转载 / 镜像到 ${esc(h)}。<br>
+      原版与最新版由作者 清羽墨染 维护：<a href="https://stardew-first-year.app.workbuddy.host/?sharecode=WSQCYG4LBH" style="color:#8a4a12;font-weight:700">点这里打开原版</a>
+      · <a href="https://github.com/fangshunv-glitch/stardew-valley" style="color:#8a4a12;font-weight:700">源码仓库</a><br>
+      <span style="font-size:11.5px">整理、文案与代码 © 2026 清羽墨染，未经许可不得镜像或商用。</span>`;
+  }catch(e){}
 }
 init();
 </script>
