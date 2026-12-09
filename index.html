@@ -1117,7 +1117,8 @@ const state = {
   quality:0,    // 默认星级：0 普通 / 1 银 / 2 金 / 3 铱
   itemQual:{},  // 单卡覆盖：物品名 -> 星级，只影响这一张卡
   gear:'all',   // 现有加工设备：all 两样都有 / jar 只有罐头瓶 / none 都还没有
-  rankSkill:0,  // 利润排行口径：0 无技能 / 1 农耕人 + 工匠
+  rankSkill:0,  // 利润排行口径：0 无技能 / 1 农耕人 + 工匠（鱼类为钓鱼人 + 工匠）
+  rankKind:'crop', // 利润排行：crop 作物 / fish 鱼类，两套列不同
   rankSort:'base', rankAsc:false, rankCat:'全部' // 利润排行的排序与筛选（默认按原价降序）
 };
 
@@ -1144,7 +1145,8 @@ function snapshot(){
   return {
     year:state.year, season:state.season, day:state.day, tab:state.tab,
     checks:state.checks, quality:state.quality, itemQual:state.itemQual, gear:state.gear,
-    rankSkill:state.rankSkill, rankSort:state.rankSort, rankAsc:state.rankAsc, rankCat:state.rankCat, rankV:2
+    rankSkill:state.rankSkill, rankKind:state.rankKind,
+    rankSort:state.rankSort, rankAsc:state.rankAsc, rankCat:state.rankCat, rankV:2
   };
 }
 function save(){
@@ -1158,7 +1160,7 @@ function resetState(){
   state.year=1; state.season='春'; state.day=1; state.tab='now';
   state.checks={}; state.itemQ=''; state.itemCat='全部'; state.itemSub='全部'; state.itemTag='全部';
   state.quality=0; state.itemQual={}; state.gear='all';
-  state.rankSkill=0; state.rankSort='base'; state.rankAsc=false; state.rankCat='全部';
+  state.rankSkill=0; state.rankKind='crop'; state.rankSort='base'; state.rankAsc=false; state.rankCat='全部';
 }
 function applyData(o){
   if(!o || typeof o !== 'object') return;
@@ -1172,10 +1174,16 @@ function applyData(o){
   if(o.itemQual && typeof o.itemQual === 'object') state.itemQual = o.itemQual;
   if(['all','jar','none'].includes(o.gear)) state.gear = o.gear;
   if(o.rankSkill === 0 || o.rankSkill === 1) state.rankSkill = o.rankSkill;
+  if(o.rankKind === 'fish' || o.rankKind === 'crop') state.rankKind = o.rankKind;
   // 旧档案（无 rankV）默认曾是烘干机降序，统一改回原价降序；用户主动点过表头的按新版本记忆
-  if(['base','keg','jar','dry'].includes(o.rankSort) && (o.rankV === 2 || o.rankSort !== 'dry')) state.rankSort = o.rankSort;
+  const validSort = state.rankKind === 'fish'
+    ? ['base','smoke','sashimi','roe','aged'] : ['base','keg','jar','dry'];
+  if(validSort.includes(o.rankSort) && (o.rankV === 2 || o.rankSort !== 'dry')) state.rankSort = o.rankSort;
+  if(!validSort.includes(state.rankSort)) state.rankSort = 'base';
   if(typeof o.rankAsc === 'boolean') state.rankAsc = o.rankAsc;
   if(typeof o.rankCat === 'string') state.rankCat = o.rankCat;
+  const validCat = state.rankKind === 'fish' ? ['全部','普通鱼','蟹笼','传说'] : ['全部','作物','野采','蘑菇'];
+  if(!validCat.includes(state.rankCat)) state.rankCat = '全部';
 }
 function load(){
   // 旧版单档数据迁移到「我的档」，老用户打开后进度不会丢
@@ -2775,40 +2783,71 @@ function itemHTML(it){
 const RANK_MUSH = new Set(['普通蘑菇','紫蘑菇','羊肚菌','鸡油菌','岩浆菌菇','熔岩菇']);
 const RANK_NO_ARTISAN = new Set(['咖啡豆','玉米','向日葵','葵花籽','未碾米']); // 咖啡 / 油 / 醋不吃工匠加成
 const RANK_FLOWERS = new Set(CROPS.filter(c=>c.t==='flower').map(c=>c.n));
+const RANK_LEGEND  = /传说之鱼|深红鱼|鮟鱇鱼|冰川鱼/;
 
-function rankRows(){
+function rankPick(ms, m){
+  const x = (ms || []).find(v => v.m === m && typeof v.v === 'number');
+  return x ? x.v : null;
+}
+function rankCropRows(){
   const out = [];
   allItems().forEach(it=>{
     if(typeof it.p !== 'number' || it.p <= 0) return;
     if(!(it.c === '作物' || it.c === '野采' || it.n === '蜂蜜')) return;
     if(RANK_FLOWERS.has(it.n)) return;
     const ms = it.methods || [];
-    const pick = m => {
-      const x = ms.find(v => v.m === m && typeof v.v === 'number');
-      return x ? x.v : null;
-    };
-    out.push({it, base:it.p, keg:pick('小桶'), jar:pick('罐头瓶'), dry:pick('脱水机')});
+    out.push({it, base:it.p, keg:rankPick(ms,'小桶'), jar:rankPick(ms,'罐头瓶'), dry:rankPick(ms,'脱水机')});
   });
   return out;
 }
-function rankMul(it, kind){
+function rankFishRows(){
+  const out = [];
+  allItems().forEach(it=>{
+    if(it.c !== '鱼' || typeof it.p !== 'number' || it.p <= 0) return;
+    const ms = it.methods || [];
+    out.push({
+      it, base:it.p,
+      smoke:rankPick(ms,'鱼熏制器'),
+      sashimi:rankPick(ms,'厨房'),
+      roe:rankPick(ms,'鱼塘'),
+      aged:rankPick(ms,'罐头瓶')
+    });
+  });
+  return out;
+}
+function rankRows(){ return state.rankKind === 'fish' ? rankFishRows() : rankCropRows(); }
+function rankMul(it, k){
   if(!state.rankSkill) return 1;
-  if(kind === 'raw') return it.c === '作物' ? 1.1 : 1; // 农耕人只加作物，不加野采
-  return RANK_NO_ARTISAN.has(it.n) ? 1 : 1.4;          // 工匠只加工匠品
+  if(state.rankKind === 'fish'){
+    if(k === 'base') return 1.25;                       // 钓鱼人：钓到的鱼卖价 +25%
+    if(k === 'smoke' || k === 'aged') return 1.4;       // 工匠：熏鱼 / 腌鱼籽 +40%
+    return 1;                                           // 生鱼片是料理、鱼籽无分类，都不吃加成
+  }
+  if(k === 'base') return it.c === '作物' ? 1.1 : 1;     // 农耕人只加作物，不加野采
+  return RANK_NO_ARTISAN.has(it.n) ? 1 : 1.4;            // 工匠只加工匠品
 }
 
 function renderRank(){
   const box = $('#p-rank');
-  const cols = [{k:'base',n:'单价'},{k:'keg',n:'小桶'},{k:'jar',n:'罐头瓶'},{k:'dry',n:'烘干机'}];
+  const isFish = state.rankKind === 'fish';
+  const cols = isFish
+    ? [{k:'base',n:'单价'},{k:'smoke',n:'熏鱼'},{k:'sashimi',n:'生鱼片'},{k:'roe',n:'鱼籽'},{k:'aged',n:'腌鱼籽/酱'}]
+    : [{k:'base',n:'单价'},{k:'keg',n:'小桶'},{k:'jar',n:'罐头瓶'},{k:'dry',n:'烘干机'}];
+  const catList = isFish ? ['全部','普通鱼','蟹笼','传说'] : ['全部','作物','野采','蘑菇'];
   const val = (r,k) => {
     const v = r[k];
     if(v == null) return null;
-    const m = rankMul(r.it, k === 'base' ? 'raw' : 'art');
+    const m = rankMul(r.it, k);
     return k === 'base' ? Math.floor(v * m) : Math.round(v * m);
   };
-  const rows = rankRows().filter(r =>
-    state.rankCat === '全部' || r.it.c === state.rankCat ||
-    (state.rankCat === '蘑菇' && RANK_MUSH.has(r.it.n)));
+  const rows = rankRows().filter(r=>{
+    if(state.rankCat === '全部') return true;
+    if(!isFish) return r.it.c === state.rankCat || (state.rankCat === '蘑菇' && RANK_MUSH.has(r.it.n));
+    const legend = RANK_LEGEND.test(r.it.n), crab = SET_CRAB.has(r.it.n) || r.it.b === '蟹笼';
+    if(state.rankCat === '传说') return legend;
+    if(state.rankCat === '蟹笼') return crab;
+    return !legend && !crab;
+  });
   rows.sort((a,b)=>{
     const av = val(a,state.rankSort), bv = val(b,state.rankSort);
     if(av == null && bv == null) return 0;
@@ -2817,33 +2856,43 @@ function renderRank(){
     return state.rankAsc ? av - bv : bv - av;
   });
 
+  const intro = isFish
+    ? `把每条鱼 / 蟹笼产物的<b>直接卖、熏鱼、生鱼片、鱼籽、腌鱼籽（鲟鱼是鱼籽酱）</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序。鱼籽和腌鱼籽要鱼塘，别当成钓到就能做。`
+    : `把每个作物 / 野采的<b>直接卖、小桶、罐头瓶、烘干机</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序，一眼看出哪条路赚得多。
+       数字全部由工具自己的加工规则现算，不是照抄长图——那张图里有几处对不上（例如黑莓单价、啤酒花的罐头瓶）。
+       想和那张长图对上，把下面的口径切到「农耕人 + 工匠」，多数数字就一致了。`;
+  const warn = isFish
+    ? `<b>别只看数字大小。</b>鱼籽价 = 30 + 鱼价÷2；腌鱼籽 = 鱼籽 ×2（罐头瓶 2~3 天），鲟鱼籽只能做<b>鱼籽酱 500g</b>。
+       熏鱼要鱼熏制器 + 1 煤、50 分钟，是<b>唯一保留星级</b>的加工——表里按无星算，铱星鱼熏完再 ×2。
+       生鱼片固定 75g、丢品质，只有原价低于 75g 的鱼才值得做。蟹笼产物也能熏、也能放鱼塘，只是产籽率很低。
+       <b>传说鱼的鱼籽价格特殊</b>，表里记 —，按实际为准。`
+    : `<b>别只看数字大小。</b>烘干机是 <b>5 个同种同品质原料换 1 份</b>、次日早上出；罐头瓶 2~3 天；小桶 4~7 天。
+       表里写的是<b>一份成品的售价</b>，不是单个原料的利润，也没扣机器和原料数量。绿色只是这一行售价最高，
+       真要决定还得看你有多少台机器、多少原料、几天后要用钱。所有加工品都<b>丢星级</b>，按无星基础价算。`;
   let html = `<div class="card">
-    <h2>利润排行：四种处理方式并排看</h2>
-    <div class="small" style="color:#5f4c3a;line-height:1.85">
-      把每个作物 / 野采的<b>直接卖、小桶、罐头瓶、烘干机</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序，一眼看出哪条路赚得多。
-      数字全部由工具自己的加工规则现算，不是照抄长图——那张图里有几处对不上（例如黑莓单价、啤酒花的罐头瓶）。
-      想和那张长图对上，把下面的口径切到「农耕人 + 工匠」，多数数字就一致了。
+    <h2>${isFish ? '鱼类利润排行：直接卖 / 熏鱼 / 生鱼片 / 鱼籽' : '利润排行：四种处理方式并排看'}</h2>
+    <div class="rankctl">
+      <span class="lb">排行</span>
+      <button data-rkind="crop" class="${isFish?'':'on'}">作物 / 野采</button>
+      <button data-rkind="fish" class="${isFish?'on':''}">鱼类</button>
     </div>
-    <div class="note green" style="line-height:1.85">
-      <b>别只看数字大小。</b>烘干机是 <b>5 个同种同品质原料换 1 份</b>、次日早上出；罐头瓶 2~3 天；小桶 4~7 天。
-      表里写的是<b>一份成品的售价</b>，不是单个原料的利润，也没扣机器和原料数量。绿色只是这一行售价最高，
-      真要决定还得看你有多少台机器、多少原料、几天后要用钱。所有加工品都<b>丢星级</b>，按无星基础价算。
-    </div>
+    <div class="small" style="color:#5f4c3a;line-height:1.85">${intro}</div>
+    <div class="note green" style="line-height:1.85">${warn}</div>
     <div class="rankctl">
       <span class="lb">技能口径</span>
       <button data-rskill="0" class="${state.rankSkill?'':'on'}">无技能</button>
-      <button data-rskill="1" class="${state.rankSkill?'on':''}">农耕人 + 工匠</button>
-      <span class="lb" style="margin-left:12px">作物单价 ×1.1、工匠品 ×1.4（咖啡 / 油 / 醋除外）</span>
+      <button data-rskill="1" class="${state.rankSkill?'on':''}">${isFish?'钓鱼人 + 工匠':'农耕人 + 工匠'}</button>
+      <span class="lb" style="margin-left:12px">${isFish?'鱼价 ×1.25、熏鱼 / 腌鱼籽 ×1.4（生鱼片和鱼籽不吃加成）':'作物单价 ×1.1、工匠品 ×1.4（咖啡 / 油 / 醋除外）'}</span>
     </div>
     <div class="rankctl">
       <span class="lb">只看</span>
-      ${['全部','作物','野采','蘑菇'].map(c=>`<button data-rcat="${c}" class="${state.rankCat===c?'on':''}">${c}</button>`).join('')}
+      ${catList.map(c=>`<button data-rcat="${c}" class="${state.rankCat===c?'on':''}">${c}</button>`).join('')}
       <span class="lb" style="margin-left:12px">共 ${rows.length} 项</span>
     </div>
   </div>`;
 
   html += `<div class="card tight"><div class="tw"><table class="ranktbl"><thead><tr>
-    <th>农作物</th>
+    <th>${isFish?'鱼 / 蟹笼':'农作物'}</th>
     ${cols.map(c=>`<th data-rsort="${c.k}" class="${state.rankSort===c.k?'sorted':''}">${c.n}${state.rankSort===c.k?(state.rankAsc?' ↑':' ↓'):''}</th>`).join('')}
     <th>最值</th>
   </tr></thead><tbody>`;
@@ -2866,6 +2915,18 @@ function renderRank(){
       const k = th.dataset.rsort;
       if(state.rankSort === k) state.rankAsc = !state.rankAsc;
       else { state.rankSort = k; state.rankAsc = false; }
+      save(); renderRank();
+    };
+  });
+  box.querySelectorAll('[data-rkind]').forEach(b=>{
+    b.onclick = ()=>{
+      const k = b.dataset.rkind;
+      if(state.rankKind === k) return;
+      state.rankKind = k;
+      const vs = k === 'fish' ? ['base','smoke','sashimi','roe','aged'] : ['base','keg','jar','dry'];
+      const cs = k === 'fish' ? ['全部','普通鱼','蟹笼','传说'] : ['全部','作物','野采','蘑菇'];
+      if(!vs.includes(state.rankSort)){ state.rankSort = 'base'; state.rankAsc = false; }
+      if(!cs.includes(state.rankCat)) state.rankCat = '全部';
       save(); renderRank();
     };
   });
