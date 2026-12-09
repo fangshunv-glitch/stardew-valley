@@ -826,27 +826,28 @@ const FISH = [
 ];
 
 /* 生成鱼类条目：自动补「直接卖 / 熏鱼 / 生鱼片」三档对比
-   熏鱼 = 原价 × 2（保留品质），需要鱼熏制器 + 1 煤炭
+   熏鱼 = 原价 × 2（保留品质），要鱼熏制器 + 1 煤炭；对比时扣掉 1 个煤的成本
    生鱼片 = 固定 75g，需要厨房 + 莱纳斯 3 心给的配方
-*/
+   煤炭成本按 state.coalCost 口径，默认 150g（第一年铁匠买价） */
 function fishItems(){
-  const SASHIMI = 75;
+  const SASHIMI = 75, C = state.coalCost;
   return FISH.map(f=>{
-    const smoked = f.p * 2;
-    const vsSashimi = f.p - SASHIMI;      // 直接卖 vs 生鱼片
-    const vsSmoked  = smoked - SASHIMI;   // 熏鱼 vs 生鱼片
+    const smokeRaw = f.p * 2;               // 熏鱼售价（未扣煤）
+    const smokeNet = smokeRaw - C;          // 扣煤后的净收益
+    const vsSashimi = f.p - SASHIMI;        // 直接卖 vs 生鱼片
+    const vsSmokeNet = smokeNet - SASHIMI;  // 熏鱼净 vs 生鱼片
+    const vsSmokeSell = smokeNet - f.p;     // 熏鱼净 vs 直接卖
 
-    // 生鱼片注解
     let sNote;
     if(vsSashimi > 0) sNote = '亏 '+vsSashimi+'g';
     else if(vsSashimi === 0) sNote = '同价';
-    else if(vsSmoked > 0) sNote = '没熏制器时用它';
-    else sNote = '比熏鱼更值';
+    else if(vsSmokeNet > 0) sNote = '没熏制器时用它';
+    else sNote = '更划算';
 
-    // 熏鱼注解：便宜鱼熏了还不如生鱼片
-    const kNote = (vsSmoked > 0) ? '熏制器 +1 煤' : (vsSmoked < 0 ? '便宜鱼不值得熏' : '和生鱼片同价');
+    const kNote = vsSmokeNet > 0 ? '熏制器 +1 煤'
+      : (vsSmokeNet < 0 ? '扣煤不划算' : '和生鱼片同价');
 
-    const alts = [['直接卖', f.p], ['熏鱼', smoked, kNote], ['生鱼片', SASHIMI, sNote]];
+    const alts = [['直接卖', f.p], ['熏鱼', smokeRaw, kNote], ['生鱼片', SASHIMI, sNote]];
     if(f.extra) alts.push(f.extra);
 
     const tags = [];
@@ -854,16 +855,17 @@ function fishItems(){
     tags.push('卖');
 
     let r = f.b ? `留 1 条交${f.b}包，剩下的` : '';
-    if(vsSmoked > 0){
-      // 熏鱼最划算
+    if(vsSmokeNet > 0 && vsSmokeSell > 0){
+      // 扣掉煤钱后熏仍最优
       r += (vsSashimi > 0)
-        ? `有鱼熏制器就熏（${smoked}g，翻倍）；没有就直接卖 ${f.p}g，别做生鱼片（固定只有 ${SASHIMI}g，亏 ${vsSashimi}g）。`
-        : `有鱼熏制器就熏（${smoked}g）；没熏制器就做生鱼片 ${SASHIMI}g，比直接卖 ${f.p}g 更值。`;
-    } else if(vsSmoked === 0){
-      r += `熏鱼和生鱼片都是 ${SASHIMI}g，直接卖只有 ${f.p}g。有熏制器就熏，没有就做生鱼片，两条路一样。`;
+        ? `有熏制器就熏（售价 ${smokeRaw}g，扣 1 煤 ${C}g 净赚 ${smokeNet}g）；没有就直接卖 ${f.p}g，别做生鱼片（固定 ${SASHIMI}g，亏 ${vsSashimi}g）。`
+        : `有熏制器就熏（净 ${smokeNet}g，已扣煤钱）；没熏制器就做生鱼片 ${SASHIMI}g，比直接卖 ${f.p}g 更值。`;
+    } else if(vsSashimi < 0){
+      // 生鱼片最划算
+      r += `做生鱼片 ${SASHIMI}g 最划算。直接卖只有 ${f.p}g；熏鱼售价 ${smokeRaw}g 看着翻倍，扣 1 煤 ${C}g 只剩 ${smokeNet}g，别浪费煤。`;
     } else {
-      // 便宜鱼：生鱼片 > 熏鱼 > 直接卖
-      r += `做生鱼片 ${SASHIMI}g 最划算，比熏鱼（${smoked}g）和直接卖（${f.p}g）都强——这种便宜鱼别浪费煤炭去熏。`;
+      // 直接卖最划算：煤钱吃掉翻倍收益
+      r += `直接卖 ${f.p}g 最省心。熏鱼售价 ${smokeRaw}g 翻倍不假，但扣 1 煤 ${C}g 后净 ${smokeNet}g，还没直接卖高；生鱼片固定 ${SASHIMI}g 也不如直接卖。`;
     }
     if(vsSashimi < 0) r += ' 也可以留着接「求助」公告栏任务，通常给三倍价钱。';
     if(f.note) r = f.note + '。' + r;
@@ -1120,6 +1122,7 @@ const state = {
   rankSkill:0,  // 利润排行口径：0 无技能 / 1 农耕人 + 工匠（鱼类为钓鱼人 + 工匠）
   rankKind:'crop', // 利润排行：crop 作物 / fish 鱼类，两套列不同
   rankQuality:0,   // 鱼类榜统一星级：0 无星 / 1 银 / 2 金 / 3 铱（只影响单价与熏鱼）
+  coalCost:150,    // 熏鱼耗 1 煤的成本口径：0 自采 / 15 卖价 / 100 第一年木材烧 / 150 第一年买 / 250 第二年买
   rankSort:'base', rankAsc:false, rankCat:'全部' // 利润排行的排序与筛选（默认按原价降序）
 };
 
@@ -1146,7 +1149,7 @@ function snapshot(){
   return {
     year:state.year, season:state.season, day:state.day, tab:state.tab,
     checks:state.checks, quality:state.quality, itemQual:state.itemQual, gear:state.gear,
-    rankSkill:state.rankSkill, rankKind:state.rankKind, rankQuality:state.rankQuality,
+    rankSkill:state.rankSkill, rankKind:state.rankKind, rankQuality:state.rankQuality, coalCost:state.coalCost,
     rankSort:state.rankSort, rankAsc:state.rankAsc, rankCat:state.rankCat, rankV:2
   };
 }
@@ -1161,7 +1164,7 @@ function resetState(){
   state.year=1; state.season='春'; state.day=1; state.tab='now';
   state.checks={}; state.itemQ=''; state.itemCat='全部'; state.itemSub='全部'; state.itemTag='全部';
   state.quality=0; state.itemQual={}; state.gear='all';
-  state.rankSkill=0; state.rankKind='crop'; state.rankQuality=0;
+  state.rankSkill=0; state.rankKind='crop'; state.rankQuality=0; state.coalCost=150;
   state.rankSort='base'; state.rankAsc=false; state.rankCat='全部';
 }
 function applyData(o){
@@ -1178,6 +1181,7 @@ function applyData(o){
   if(o.rankSkill === 0 || o.rankSkill === 1) state.rankSkill = o.rankSkill;
   if(o.rankKind === 'fish' || o.rankKind === 'crop') state.rankKind = o.rankKind;
   if(typeof o.rankQuality === 'number' && o.rankQuality >= 0 && o.rankQuality <= 3) state.rankQuality = o.rankQuality;
+  if([0,15,100,150,250].includes(o.coalCost)) state.coalCost = o.coalCost;
   // 旧档案（无 rankV）默认曾是烘干机降序，统一改回原价降序；用户主动点过表头的按新版本记忆
   const validSort = state.rankKind === 'fish'
     ? ['base','smoke','sashimi','roe','aged'] : ['base','keg','jar','dry'];
@@ -1305,12 +1309,14 @@ function starSVG(i){
 }
 
 /* 按星级换算某条收益。
-   直接卖 = 基础价 × 品质倍率；熏鱼 = (基础价 ×2) × 品质倍率（熏制保留品质）；
-   生鱼片 / 罐头瓶 / 小桶 / 奶酪机 / 织布机等的产物一律丢弃品质，价格不变。 */
+   直接卖 = 基础价 × 品质倍率；熏鱼 = (基础价 ×2) × 品质倍率（熏制保留品质），再扣 1 个煤炭的成本；
+   生鱼片 / 罐头瓶 / 小桶 / 奶酪机 / 织布机等的产物一律丢弃品质，价格不变。
+   煤炭成本只从「熏鱼」这一条扣，不进别的产品，也不随星级放大。 */
 function altVal(a, qi){
   const v = a[1];
   if(typeof v !== 'number') return v;
-  if(a[0] === '直接卖' || a[0] === '熏鱼') return Math.floor(v * QUAL[qi].m);
+  if(a[0] === '熏鱼') return Math.floor(v * QUAL[qi].m) - state.coalCost;
+  if(a[0] === '直接卖') return Math.floor(v * QUAL[qi].m);
   return v;
 }
 
@@ -2208,7 +2214,7 @@ function methodsOf(it){
   if(SET_FISH.has(n)){
     const roe = Math.floor(30 + p/2);
     const legend = /传说之鱼|深红鱼|鮟鱇鱼|冰川鱼/.test(n);
-    A('鱼熏制器','熏鱼',p*2,'1 个煤 · 50 分钟 · 唯一保留星级的加工');
+    A('鱼熏制器','熏鱼（售价）',p*2,'1 个煤 · 50 分钟 · 唯一保留星级的加工 · 无星扣煤后净 '+(p*2-state.coalCost)+'g（按 '+state.coalCost+'g/煤）');
     A('厨房','生鱼片',75,'固定 75g · 丢品质 · 莱纳斯 3 心寄配方');
     A('鱼塘','鱼籽', legend ? '特殊' : roe,
       legend ? '传说鱼一塘只能养 1 条，鱼籽价格不按通用公式算'
@@ -2295,14 +2301,36 @@ function renderItems(){
     <div class="note" style="margin-bottom:0">
       下面每张卡片都带一个<b>收益对比</b>条，把几种处理方式的实际价值并排摆出来，<b style="color:#2f5c22">绿色</b>就是最划算的那条路。
       <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #d8c6a4">
-        <b>普通品质下，鱼的分界线是 38g</b>：熏鱼 = 鱼价 × 2，生鱼片固定 75g。所以鱼价 <b>高于 38g 就熏</b>，
-        <b>低于 38g 就做生鱼片</b>（玉黍螺 20g、鳀鱼 30g、鲱鱼 30g、太阳鱼 30g、鲤鱼 30g、蚌 30g 都属于这一类，熏了反而亏）。
-        <b style="color:#b3403a">换成银 / 金 / 铱星，这条分界会往下移</b>，见本页最上面「你手里这个是几星？」里的对照表。
+        <b>鱼不能只看「熏鱼 ×2」就下结论——每条要烧 1 个煤。</b>按现在的煤炭口径 <b>${state.coalCost}g/个</b>（见下方切换）：
+        <b>鱼基础价低于 75g → 做生鱼片</b>（固定 75g）；<b>75–${75 + state.coalCost}g → 直接卖</b>（熏完扣煤不赚）；
+        <b>高于 ${75 + state.coalCost}g → 熏鱼</b>。银 / 金 / 铱星会让分界往下移，见本页「你手里这个是几星？」里的对照表。
       </div>
       <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #d8c6a4">
         <b>鱼熏制器怎么拿</b>：威利鱼店花 <b>10000g</b> 买配方，材料是硬木 ×10 + 海果冻 / 河果冻 / 洞穴果冻各 1。
-        每条鱼要搭 1 个煤炭——煤炭紧张的时候，优先熏贵的鱼。
+        <b>煤炭成本口径</b>可在下方切换：自采 0g / 卖出价 15g / 木材烧 100g / 第一年买 150g / 第二年买 250g；默认按第一年铁匠买价 150g。
       </div>
+    </div>
+  </div>`;
+
+  /* 煤炭成本口径：熏鱼每条烧 1 煤，成本不同分界线完全不同 */
+  const coalOpts = [[0,'自己挖矿','煤管够/顺手捡的，边际成本按 0'],
+                    [15,'卖掉的机会','煤炭卖价就是 15g，熏了至少别亏卖价'],
+                    [100,'第一年木材烧','木炭窑 10 木材 → 1 煤，第一年木材 10g/个'],
+                    [150,'第一年铁匠买','默认。铁匠第一年卖 150g/个'],
+                    [250,'第二年铁匠买','铁匠第二年起涨到 250g/个']];
+  html += `<div class="card" id="coalcard">
+    <h2>熏鱼要烧煤：1 个煤算多少钱？</h2>
+    <div class="small" style="color:#9b8a74;margin:-6px 0 0">
+      熏鱼售价翻倍不假，但<b>每条要烧 1 个煤</b>。煤钱算多少，直接决定哪些鱼该熏、哪些该直接卖或做生鱼片。默认按第一年铁匠买价 <b>150g</b>。
+    </div>
+    <div class="gearpick" id="coalBar">
+      ${coalOpts.map(c=>`<button data-coal="${c[0]}" class="${state.coalCost===c[0]?'on':''}">
+        <b>${c[0]}g</b><i>${esc(c[1])}</i><em>${esc(c[2])}</em></button>`).join('')}
+    </div>
+    <div class="note green" style="margin:10px 0 0;line-height:1.8">
+      按 <b>${state.coalCost}g/煤</b>：无星鱼 <b>&lt;75g 做生鱼片</b>、<b>75–${75+state.coalCost}g 直接卖</b>、<b>&gt;${75+state.coalCost}g 才熏</b>。
+      ${state.coalCost ? '若煤是自己挖的（边际成本 0g），分界降到 75g——网传「高于 38g 就熏」是没扣煤钱的结果。' : '自采口径下超过 75g 就熏；网传「高于 38g 就熏」既没扣煤钱、也没算生鱼片固定 75g。'}
+      这个选择会跟着档案存，改完所有鱼卡的收益和建议立即重算。
     </div>
   </div>`;
 
@@ -2393,25 +2421,26 @@ function renderItems(){
       </div>
     </details>
 
-    <details class="qd" open><summary>鱼的分界线（最容易算错的一处）</summary>
+    <details class="qd" open><summary>鱼的分界线（按煤炭成本算）</summary>
       <div class="small" style="line-height:1.8;color:#5f4c3a;margin-top:6px">
-        「生鱼片」固定 <b>75g</b> 且丢品质；「熏鱼」= 鱼价 ×2 且保留品质。
-        所以星级越高，直接卖越容易超过 75g，<b>分界线会往下移</b>：
+        「生鱼片」固定 <b>75g</b> 且丢品质；「熏鱼」= 鱼价 ×2 且保留品质，<b>但要扣 1 个煤 ${state.coalCost}g</b>。
+        按星级换算后，直接卖 / 生鱼片 / 扣煤熏鱼三条路的分界如下（表里是<b>无星基础价</b>）：
       </div>
       <div class="tw" style="margin-top:8px"><table style="min-width:0">
-        <thead><tr><th>星级</th><th>没熏制器<br>直接卖更值</th><th>有熏制器<br>熏更值</th></tr></thead>
+        <thead><tr><th>星级</th><th>做生鱼片<br>基础价 &lt;</th><th>直接卖<br>基础价 ≥</th><th>熏鱼净赚<br>基础价 &gt;</th></tr></thead>
         <tbody>
-          <tr><td>普通 ×1</td><td class="num">≥ 76g</td><td class="num">≥ 38g</td></tr>
-          <tr><td>银星 ×1.25</td><td class="num">≥ 61g</td><td class="num">≥ 31g</td></tr>
-          <tr><td>金星 ×1.5</td><td class="num">≥ 51g</td><td class="num">≥ 26g</td></tr>
-          <tr><td>铱星 ×2</td><td class="num">≥ 38g</td><td class="num">≥ 19g</td></tr>
+          ${QUAL.map((x,i)=>`<tr><td>${x.n} ×${x.m}</td>
+            <td class="num">${Math.ceil(74/x.m)}g</td>
+            <td class="num">${Math.ceil(75/x.m)}g</td>
+            <td class="num">${Math.floor((75 + state.coalCost)/x.m)+1}g</td></tr>`).join('')}
         </tbody>
       </table></div>
-      <div class="small" style="color:#8b7a66;margin-top:5px">表里比的是「鱼的基础价」（背包里看到的无星价）。</div>
+      <div class="small" style="color:#8b7a66;margin-top:5px">表里比的是「鱼的基础价」（背包里看到的无星价）；分界已按下面的煤炭口径算好。</div>
       <div class="note" style="margin-top:8px;margin-bottom:0">
-        举例：一条 50g 的鱼，<b>普通品质做生鱼片（75g）划算；换成铱星直接卖 100g，就别切了</b>。
-        有熏制器时，金 / 铱星鱼基本一律熏——翻倍和星级倍率能一起吃满。
-        <span style="color:#8b7a66">（表里没扣 1 个煤炭的成本，煤炭紧张时优先熏贵的鱼。）</span>
+        举例（普通品质、煤 ${state.coalCost}g）：一条 100g 的鱼，生鱼片 75g、直接卖 100g，熏鱼售价 200g 但扣煤只剩 ${200-state.coalCost}g——
+        <b>${200-state.coalCost > 100 ? '熏鱼仍最划算' : (200-state.coalCost < 75 ? '做生鱼片最划算' : '直接卖最划算')}</b>。
+        网传「低于 75 生鱼片、75–150 直接卖、高于 150 熏鱼」正是煤按 150g 买价算的结果。
+        <span style="color:#8b7a66">（煤炭口径可在下方切换，改完所有卡片和建议实时重算。）</span>
       </div>
     </details>
 
@@ -2477,6 +2506,13 @@ function renderItems(){
     document.querySelectorAll('#gearBar button').forEach(x=>x.classList.toggle('on', x.dataset.gear === state.gear));
     paintItems();
   };
+  $('#coalBar').onclick = e => {
+    const b = e.target.closest('[data-coal]');
+    if(!b) return;
+    state.coalCost = +b.dataset.coal;
+    save();
+    renderItems();   // 分界线表格与卡片建议都要跟着变，整页重绘
+  };
   $('#qBar').onclick = e => {
     const b = e.target.closest('[data-q]');
     if(!b) return;
@@ -2499,7 +2535,7 @@ function paintQSum(){
   if(!el) return;
   const Q = QUAL[state.quality];
   el.innerHTML = `默认按 <b>${starSVG(state.quality)} ${Q.n}</b> 计算：
-    <b>直接卖 = 基础价 ×${Q.m}</b>、<b>熏鱼 = 基础价 ×2 ×${Q.m}</b>；
+    <b>直接卖 = 基础价 ×${Q.m}</b>、<b>熏鱼 = 基础价 ×2 ×${Q.m} − ${state.coalCost}g 煤</b>；
     生鱼片固定 75g，罐头瓶 / 小桶 / 奶酪机等产物<b>价格不变</b>（加工丢品质）；
     送礼好感 ×${Q.g}（只对「喜欢 / 最爱」生效）。
     <b>每张卡片能单独改星级</b>，改完只重算那一条，别的一张都不动。`;
@@ -2720,7 +2756,7 @@ function itemHTML(it){
     const noteOf = (a, i) => {
       if(it.c === '鱼' && qi > 0){
         if(a[0] === '生鱼片') return max > 75 ? '亏 ' + (max - 75) + 'g' : '这条最值';
-        if(a[0] === '熏鱼')   return vals[i] < 75 ? '不如生鱼片' : '熏制器 +1 煤';
+        if(a[0] === '熏鱼')   return vals[i] < 75 ? '扣煤不划算' : '熏制器 +1 煤';
       }
       return a[2];
     };
@@ -2834,7 +2870,7 @@ function renderRank(){
   const box = $('#p-rank');
   const isFish = state.rankKind === 'fish';
   const cols = isFish
-    ? [{k:'base',n:'单价'},{k:'smoke',n:'熏鱼'},{k:'sashimi',n:'生鱼片'},{k:'roe',n:'鱼籽'},{k:'aged',n:'腌鱼籽/酱'}]
+    ? [{k:'base',n:'单价'},{k:'smoke',n:'熏鱼扣煤'},{k:'sashimi',n:'生鱼片'},{k:'roe',n:'鱼籽'},{k:'aged',n:'腌鱼籽/酱'}]
     : [{k:'base',n:'单价'},{k:'keg',n:'小桶'},{k:'jar',n:'罐头瓶'},{k:'dry',n:'烘干机'}];
   const catList = isFish ? ['全部','普通鱼','蟹笼','传说'] : ['全部','作物','野采','蘑菇'];
   const val = (r,k) => {
@@ -2844,7 +2880,9 @@ function renderRank(){
     // 只有直接卖和熏鱼随星级变；生鱼片是固定价，鱼籽按原料基础价算，都不变
     const q = (isFish && state.rankQuality && (k === 'base' || k === 'smoke'))
       ? QUAL[state.rankQuality].m : 1;
-    return k === 'base' ? Math.floor(v * q * m) : Math.round(v * q * m);
+    const out = k === 'base' ? Math.floor(v * q * m) : Math.round(v * q * m);
+    // 熏鱼列扣掉 1 个煤炭的成本（排行看的是净收益，不是招牌售价）
+    return (isFish && k === 'smoke') ? out - state.coalCost : out;
   };
   const rows = rankRows().filter(r=>{
     if(state.rankCat === '全部') return true;
@@ -2863,7 +2901,7 @@ function renderRank(){
   });
 
   const intro = isFish
-    ? `把每条鱼 / 蟹笼产物的<b>直接卖、熏鱼、生鱼片、鱼籽、腌鱼籽（鲟鱼是鱼籽酱）</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序。
+    ? `把每条鱼 / 蟹笼产物的<b>直接卖、熏鱼（已扣煤）、生鱼片、鱼籽、腌鱼籽（鲟鱼是鱼籽酱）</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序。
        选星级后<b>只有「单价」和「熏鱼」跟着变</b>（铱星 ×2，熏鱼是在带星售价上再翻倍）；生鱼片固定 75g、鱼籽按原料基础价算，都不随星级变。
        榜单是统一口径；想看某条鱼单独换星级的细节，去「东西怎么处理」点那张卡的星级按钮。`
     : `把每个作物 / 野采的<b>直接卖、小桶、罐头瓶、烘干机</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序，一眼看出哪条路赚得多。
@@ -2872,6 +2910,7 @@ function renderRank(){
   const warn = isFish
     ? `<b>别只看数字大小。</b>鱼籽价 = 30 + 鱼价÷2；腌鱼籽 = 鱼籽 ×2（罐头瓶 2~3 天），鲟鱼籽只能做<b>鱼籽酱 500g</b>。
        熏鱼要鱼熏制器 + 1 煤、50 分钟，是<b>唯一保留星级</b>的加工：铱星鱼单价就 ×2，熏完在带星售价上再 ×2，两列都跟着上面选的星级变。
+       <b>「熏鱼扣煤」列已减掉 ${state.coalCost}g/煤</b>（口径见下方），这是净收益；绿色标的是净收益最高的一条，不会再把「售价翻倍」误当成最划算。
        生鱼片固定 75g、丢品质，只有原价低于 75g 的鱼才值得做。蟹笼产物也能熏、也能放鱼塘，只是产籽率很低。
        <b>传说鱼的鱼籽价格特殊</b>，表里记 —，按实际为准。`
     : `<b>别只看数字大小。</b>烘干机是 <b>5 个同种同品质原料换 1 份</b>、次日早上出；罐头瓶 2~3 天；小桶 4~7 天。
@@ -2891,6 +2930,11 @@ function renderRank(){
     <div class="qbar" id="rankQBar">
       ${QUAL.map((x,i)=>`<button class="qchip ${i===state.rankQuality?'on':''}" data-rq="${i}" style="--qc:${x.c}">
         <b>${x.n}</b><i>${starSVG(i)}</i><em>售价 ×${x.m}</em></button>`).join('')}
+    </div>
+    <div class="rankctl">
+      <span class="lb">1 个煤炭算</span>
+      ${[0,15,100,150,250].map(c=>`<button data-rcoal="${c}" class="${state.coalCost===c?'on':''}">${c}g</button>`).join('')}
+      <span class="lb" style="margin-left:12px">默认 150g（第一年铁匠买价）；0g = 自己挖矿</span>
     </div>` : ''}
     <div class="small" style="color:#5f4c3a;line-height:1.85">${intro}</div>
     <div class="note green" style="line-height:1.85">${warn}</div>
@@ -2936,6 +2980,9 @@ function renderRank(){
   });
   box.querySelectorAll('[data-rq]').forEach(b=>{
     b.onclick = ()=>{ state.rankQuality = +b.dataset.rq; save(); renderRank(); };
+  });
+  box.querySelectorAll('[data-rcoal]').forEach(b=>{
+    b.onclick = ()=>{ state.coalCost = +b.dataset.rcoal; save(); renderRank(); };
   });
   box.querySelectorAll('[data-rkind]').forEach(b=>{
     b.onclick = ()=>{
