@@ -1119,6 +1119,7 @@ const state = {
   gear:'all',   // 现有加工设备：all 两样都有 / jar 只有罐头瓶 / none 都还没有
   rankSkill:0,  // 利润排行口径：0 无技能 / 1 农耕人 + 工匠（鱼类为钓鱼人 + 工匠）
   rankKind:'crop', // 利润排行：crop 作物 / fish 鱼类，两套列不同
+  rankQuality:0,   // 鱼类榜统一星级：0 无星 / 1 银 / 2 金 / 3 铱（只影响单价与熏鱼）
   rankSort:'base', rankAsc:false, rankCat:'全部' // 利润排行的排序与筛选（默认按原价降序）
 };
 
@@ -1145,7 +1146,7 @@ function snapshot(){
   return {
     year:state.year, season:state.season, day:state.day, tab:state.tab,
     checks:state.checks, quality:state.quality, itemQual:state.itemQual, gear:state.gear,
-    rankSkill:state.rankSkill, rankKind:state.rankKind,
+    rankSkill:state.rankSkill, rankKind:state.rankKind, rankQuality:state.rankQuality,
     rankSort:state.rankSort, rankAsc:state.rankAsc, rankCat:state.rankCat, rankV:2
   };
 }
@@ -1160,7 +1161,8 @@ function resetState(){
   state.year=1; state.season='春'; state.day=1; state.tab='now';
   state.checks={}; state.itemQ=''; state.itemCat='全部'; state.itemSub='全部'; state.itemTag='全部';
   state.quality=0; state.itemQual={}; state.gear='all';
-  state.rankSkill=0; state.rankKind='crop'; state.rankSort='base'; state.rankAsc=false; state.rankCat='全部';
+  state.rankSkill=0; state.rankKind='crop'; state.rankQuality=0;
+  state.rankSort='base'; state.rankAsc=false; state.rankCat='全部';
 }
 function applyData(o){
   if(!o || typeof o !== 'object') return;
@@ -1175,6 +1177,7 @@ function applyData(o){
   if(['all','jar','none'].includes(o.gear)) state.gear = o.gear;
   if(o.rankSkill === 0 || o.rankSkill === 1) state.rankSkill = o.rankSkill;
   if(o.rankKind === 'fish' || o.rankKind === 'crop') state.rankKind = o.rankKind;
+  if(typeof o.rankQuality === 'number' && o.rankQuality >= 0 && o.rankQuality <= 3) state.rankQuality = o.rankQuality;
   // 旧档案（无 rankV）默认曾是烘干机降序，统一改回原价降序；用户主动点过表头的按新版本记忆
   const validSort = state.rankKind === 'fish'
     ? ['base','smoke','sashimi','roe','aged'] : ['base','keg','jar','dry'];
@@ -2838,7 +2841,10 @@ function renderRank(){
     const v = r[k];
     if(v == null) return null;
     const m = rankMul(r.it, k);
-    return k === 'base' ? Math.floor(v * m) : Math.round(v * m);
+    // 只有直接卖和熏鱼随星级变；生鱼片是固定价，鱼籽按原料基础价算，都不变
+    const q = (isFish && state.rankQuality && (k === 'base' || k === 'smoke'))
+      ? QUAL[state.rankQuality].m : 1;
+    return k === 'base' ? Math.floor(v * q * m) : Math.round(v * q * m);
   };
   const rows = rankRows().filter(r=>{
     if(state.rankCat === '全部') return true;
@@ -2857,13 +2863,15 @@ function renderRank(){
   });
 
   const intro = isFish
-    ? `把每条鱼 / 蟹笼产物的<b>直接卖、熏鱼、生鱼片、鱼籽、腌鱼籽（鲟鱼是鱼籽酱）</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序。鱼籽和腌鱼籽要鱼塘，别当成钓到就能做。`
+    ? `把每条鱼 / 蟹笼产物的<b>直接卖、熏鱼、生鱼片、鱼籽、腌鱼籽（鲟鱼是鱼籽酱）</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序。
+       选星级后<b>只有「单价」和「熏鱼」跟着变</b>（铱星 ×2，熏鱼是在带星售价上再翻倍）；生鱼片固定 75g、鱼籽按原料基础价算，都不随星级变。
+       榜单是统一口径；想看某条鱼单独换星级的细节，去「东西怎么处理」点那张卡的星级按钮。`
     : `把每个作物 / 野采的<b>直接卖、小桶、罐头瓶、烘干机</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序，一眼看出哪条路赚得多。
        数字全部由工具自己的加工规则现算，不是照抄长图——那张图里有几处对不上（例如黑莓单价、啤酒花的罐头瓶）。
        想和那张长图对上，把下面的口径切到「农耕人 + 工匠」，多数数字就一致了。`;
   const warn = isFish
     ? `<b>别只看数字大小。</b>鱼籽价 = 30 + 鱼价÷2；腌鱼籽 = 鱼籽 ×2（罐头瓶 2~3 天），鲟鱼籽只能做<b>鱼籽酱 500g</b>。
-       熏鱼要鱼熏制器 + 1 煤、50 分钟，是<b>唯一保留星级</b>的加工——表里按无星算，铱星鱼熏完再 ×2。
+       熏鱼要鱼熏制器 + 1 煤、50 分钟，是<b>唯一保留星级</b>的加工：铱星鱼单价就 ×2，熏完在带星售价上再 ×2，两列都跟着上面选的星级变。
        生鱼片固定 75g、丢品质，只有原价低于 75g 的鱼才值得做。蟹笼产物也能熏、也能放鱼塘，只是产籽率很低。
        <b>传说鱼的鱼籽价格特殊</b>，表里记 —，按实际为准。`
     : `<b>别只看数字大小。</b>烘干机是 <b>5 个同种同品质原料换 1 份</b>、次日早上出；罐头瓶 2~3 天；小桶 4~7 天。
@@ -2876,6 +2884,14 @@ function renderRank(){
       <button data-rkind="crop" class="${isFish?'':'on'}">作物 / 野采</button>
       <button data-rkind="fish" class="${isFish?'on':''}">鱼类</button>
     </div>
+    ${isFish ? `<div class="rankctl">
+      <span class="lb">鱼的星级</span>
+      <span class="lb">榜单统一按此星级算；单条鱼想单独比较，去「东西怎么处理」点那张卡的星级按钮</span>
+    </div>
+    <div class="qbar" id="rankQBar">
+      ${QUAL.map((x,i)=>`<button class="qchip ${i===state.rankQuality?'on':''}" data-rq="${i}" style="--qc:${x.c}">
+        <b>${x.n}</b><i>${starSVG(i)}</i><em>售价 ×${x.m}</em></button>`).join('')}
+    </div>` : ''}
     <div class="small" style="color:#5f4c3a;line-height:1.85">${intro}</div>
     <div class="note green" style="line-height:1.85">${warn}</div>
     <div class="rankctl">
@@ -2917,6 +2933,9 @@ function renderRank(){
       else { state.rankSort = k; state.rankAsc = false; }
       save(); renderRank();
     };
+  });
+  box.querySelectorAll('[data-rq]').forEach(b=>{
+    b.onclick = ()=>{ state.rankQuality = +b.dataset.rq; save(); renderRank(); };
   });
   box.querySelectorAll('[data-rkind]').forEach(b=>{
     b.onclick = ()=>{
