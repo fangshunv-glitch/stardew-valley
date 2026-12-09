@@ -210,6 +210,20 @@ td .yes{color:var(--green);font-weight:700}
 td .no{color:var(--red);font-weight:700}
 td .maybe{color:var(--orange);font-weight:700}
 
+/* ---------- 利润排行表 ---------- */
+.ranktbl th[data-rsort]{cursor:pointer;user-select:none}
+.ranktbl th[data-rsort]:hover{background:#634832}
+.ranktbl th.sorted{background:#2f5c22;color:#fff}
+.ranktbl td.best{background:#e9f2e2;color:#2f5c22;font-weight:700}
+.ranktbl td.dash{color:#b5a48c}
+.rankctl{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:9px 0}
+.rankctl .lb{font-size:12px;color:#9b8a74;margin-right:2px}
+.rankctl button{
+  font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  border:2px solid var(--line);background:#fff;color:var(--line);padding:5px 11px;
+}
+.rankctl button.on{background:var(--line);color:#fff}
+
 /* ---------- 提示条 ---------- */
 .note{
   background:#fdf3dc;border-left:6px solid var(--orange);
@@ -518,6 +532,7 @@ footer p{font-size:11.5px;color:#9b8b76;line-height:1.9}
   <section class="page" id="p-tip"></section>
   <section class="page" id="p-road"></section>
   <section class="page" id="p-item"></section>
+  <section class="page" id="p-rank"></section>
   <section class="page" id="p-crop"></section>
   <section class="page" id="p-cc"></section>
   <section class="page" id="p-craft"></section>
@@ -1101,7 +1116,9 @@ const state = {
   checks:{}, itemQ:'', itemCat:'全部', itemSub:'全部', itemTag:'全部',
   quality:0,    // 默认星级：0 普通 / 1 银 / 2 金 / 3 铱
   itemQual:{},  // 单卡覆盖：物品名 -> 星级，只影响这一张卡
-  gear:'all'    // 现有加工设备：all 两样都有 / jar 只有罐头瓶 / none 都还没有
+  gear:'all',   // 现有加工设备：all 两样都有 / jar 只有罐头瓶 / none 都还没有
+  rankSkill:0,  // 利润排行口径：0 无技能 / 1 农耕人 + 工匠
+  rankSort:'dry', rankAsc:false, rankCat:'全部' // 利润排行的排序与筛选
 };
 
 /* ------------------------------------------------------------
@@ -1126,7 +1143,8 @@ function putPF(){ try{ localStorage.setItem(PF_KEY, JSON.stringify(PF)); }catch(
 function snapshot(){
   return {
     year:state.year, season:state.season, day:state.day, tab:state.tab,
-    checks:state.checks, quality:state.quality, itemQual:state.itemQual, gear:state.gear
+    checks:state.checks, quality:state.quality, itemQual:state.itemQual, gear:state.gear,
+    rankSkill:state.rankSkill, rankSort:state.rankSort, rankAsc:state.rankAsc, rankCat:state.rankCat
   };
 }
 function save(){
@@ -1140,6 +1158,7 @@ function resetState(){
   state.year=1; state.season='春'; state.day=1; state.tab='now';
   state.checks={}; state.itemQ=''; state.itemCat='全部'; state.itemSub='全部'; state.itemTag='全部';
   state.quality=0; state.itemQual={}; state.gear='all';
+  state.rankSkill=0; state.rankSort='dry'; state.rankAsc=false; state.rankCat='全部';
 }
 function applyData(o){
   if(!o || typeof o !== 'object') return;
@@ -1152,6 +1171,10 @@ function applyData(o){
   if(typeof o.quality === 'number' && o.quality >= 0 && o.quality <= 3) state.quality = o.quality;
   if(o.itemQual && typeof o.itemQual === 'object') state.itemQual = o.itemQual;
   if(['all','jar','none'].includes(o.gear)) state.gear = o.gear;
+  if(o.rankSkill === 0 || o.rankSkill === 1) state.rankSkill = o.rankSkill;
+  if(['base','keg','jar','dry'].includes(o.rankSort)) state.rankSort = o.rankSort;
+  if(typeof o.rankAsc === 'boolean') state.rankAsc = o.rankAsc;
+  if(typeof o.rankCat === 'string') state.rankCat = o.rankCat;
 }
 function load(){
   // 旧版单档数据迁移到「我的档」，老用户打开后进度不会丢
@@ -1346,6 +1369,7 @@ const TABS = [
   {id:'tip',  label:'提示解读'},
   {id:'road', label:'先做什么'},
   {id:'item', label:'东西怎么处理'},
+  {id:'rank', label:'利润排行'},
   {id:'craft',label:'加工更值钱'},
   {id:'skill',label:'技能专精'},
   {id:'mine', label:'矿洞'},
@@ -1373,7 +1397,7 @@ function switchPage(){
     const p = $('#p-'+t.id);
     if(p) p.className = 'page' + (state.tab===t.id ? ' on' : '');
   });
-  const r = {now:renderNow, tip:renderTip, road:renderRoad, item:renderItems, crop:renderCrop, cc:renderCC, craft:renderCraft, skill:renderSkill, mine:renderMine, npc:renderNpc, spend:renderSpend}[state.tab];
+  const r = {now:renderNow, tip:renderTip, road:renderRoad, item:renderItems, rank:renderRank, crop:renderCrop, cc:renderCC, craft:renderCraft, skill:renderSkill, mine:renderMine, npc:renderNpc, spend:renderSpend}[state.tab];
   if(r) r();
 }
 
@@ -2742,6 +2766,114 @@ function itemHTML(it){
     </div>
     ${methodsHTML(it)}
   </div>`;
+}
+
+/* ============================================================
+   页面：利润排行（单价 / 小桶 / 罐头瓶 / 烘干机 并排，可排序）
+   ============================================================ */
+const RANK_MUSH = new Set(['普通蘑菇','紫蘑菇','羊肚菌','鸡油菌','岩浆菌菇','熔岩菇']);
+const RANK_NO_ARTISAN = new Set(['咖啡豆','玉米','向日葵','葵花籽','未碾米']); // 咖啡 / 油 / 醋不吃工匠加成
+const RANK_FLOWERS = new Set(CROPS.filter(c=>c.t==='flower').map(c=>c.n));
+
+function rankRows(){
+  const out = [];
+  allItems().forEach(it=>{
+    if(typeof it.p !== 'number' || it.p <= 0) return;
+    if(!(it.c === '作物' || it.c === '野采' || it.n === '蜂蜜')) return;
+    if(RANK_FLOWERS.has(it.n)) return;
+    const ms = it.methods || [];
+    const pick = m => {
+      const x = ms.find(v => v.m === m && typeof v.v === 'number');
+      return x ? x.v : null;
+    };
+    out.push({it, base:it.p, keg:pick('小桶'), jar:pick('罐头瓶'), dry:pick('脱水机')});
+  });
+  return out;
+}
+function rankMul(it, kind){
+  if(!state.rankSkill) return 1;
+  if(kind === 'raw') return it.c === '作物' ? 1.1 : 1; // 农耕人只加作物，不加野采
+  return RANK_NO_ARTISAN.has(it.n) ? 1 : 1.4;          // 工匠只加工匠品
+}
+
+function renderRank(){
+  const box = $('#p-rank');
+  const cols = [{k:'base',n:'单价'},{k:'keg',n:'小桶'},{k:'jar',n:'罐头瓶'},{k:'dry',n:'烘干机'}];
+  const val = (r,k) => {
+    const v = r[k];
+    if(v == null) return null;
+    const m = rankMul(r.it, k === 'base' ? 'raw' : 'art');
+    return k === 'base' ? Math.floor(v * m) : Math.round(v * m);
+  };
+  const rows = rankRows().filter(r =>
+    state.rankCat === '全部' || r.it.c === state.rankCat ||
+    (state.rankCat === '蘑菇' && RANK_MUSH.has(r.it.n)));
+  rows.sort((a,b)=>{
+    const av = val(a,state.rankSort), bv = val(b,state.rankSort);
+    if(av == null && bv == null) return 0;
+    if(av == null) return 1;
+    if(bv == null) return -1;
+    return state.rankAsc ? av - bv : bv - av;
+  });
+
+  let html = `<div class="card">
+    <h2>利润排行：四种处理方式并排看</h2>
+    <div class="small" style="color:#5f4c3a;line-height:1.85">
+      把每个作物 / 野采的<b>直接卖、小桶、罐头瓶、烘干机</b>放一行，点表头换排序，一眼看出哪条路赚得多。
+      数字全部由工具自己的加工规则现算，不是照抄长图——那张图里有几处对不上（例如黑莓单价、啤酒花的罐头瓶）。
+      想和那张长图对上，把下面的口径切到「农耕人 + 工匠」，多数数字就一致了。
+    </div>
+    <div class="note green" style="line-height:1.85">
+      <b>别只看数字大小。</b>烘干机是 <b>5 个同种同品质原料换 1 份</b>、次日早上出；罐头瓶 2~3 天；小桶 4~7 天。
+      表里写的是<b>一份成品的售价</b>，不是单个原料的利润，也没扣机器和原料数量。绿色只是这一行售价最高，
+      真要决定还得看你有多少台机器、多少原料、几天后要用钱。所有加工品都<b>丢星级</b>，按无星基础价算。
+    </div>
+    <div class="rankctl">
+      <span class="lb">技能口径</span>
+      <button data-rskill="0" class="${state.rankSkill?'':'on'}">无技能</button>
+      <button data-rskill="1" class="${state.rankSkill?'on':''}">农耕人 + 工匠</button>
+      <span class="lb" style="margin-left:12px">作物单价 ×1.1、工匠品 ×1.4（咖啡 / 油 / 醋除外）</span>
+    </div>
+    <div class="rankctl">
+      <span class="lb">只看</span>
+      ${['全部','作物','野采','蘑菇'].map(c=>`<button data-rcat="${c}" class="${state.rankCat===c?'on':''}">${c}</button>`).join('')}
+      <span class="lb" style="margin-left:12px">共 ${rows.length} 项</span>
+    </div>
+  </div>`;
+
+  html += `<div class="card tight"><div class="tw"><table class="ranktbl"><thead><tr>
+    <th>农作物</th>
+    ${cols.map(c=>`<th data-rsort="${c.k}" class="${state.rankSort===c.k?'sorted':''}">${c.n}${state.rankSort===c.k?(state.rankAsc?' ↑':' ↓'):''}</th>`).join('')}
+    <th>最值</th>
+  </tr></thead><tbody>`;
+  rows.forEach(r=>{
+    const vs = cols.map(c=>val(r,c.k));
+    const nums = vs.filter(v=>typeof v === 'number');
+    const max = nums.length ? Math.max.apply(null,nums) : null;
+    const best = max == null ? null : cols[vs.indexOf(max)].n;
+    html += `<tr>
+      <td><div class="cellico">${ICONS[r.it.n] ? ico(r.it.n) : ''}<div><b>${esc(r.it.n)}</b></div></div></td>
+      ${vs.map(v=>`<td class="num ${v == null ? 'dash' : (v === max ? 'best' : '')}">${v == null ? '—' : v+'g'}</td>`).join('')}
+      <td class="num">${best ? `<b style="color:#2f5c22">${best}</b>` : '<span class="muted">—</span>'}</td>
+    </tr>`;
+  });
+  html += `</tbody></table></div></div>`;
+  box.innerHTML = html;
+
+  box.querySelectorAll('[data-rsort]').forEach(th=>{
+    th.onclick = ()=>{
+      const k = th.dataset.rsort;
+      if(state.rankSort === k) state.rankAsc = !state.rankAsc;
+      else { state.rankSort = k; state.rankAsc = false; }
+      save(); renderRank();
+    };
+  });
+  box.querySelectorAll('[data-rskill]').forEach(b=>{
+    b.onclick = ()=>{ state.rankSkill = +b.dataset.rskill; save(); renderRank(); };
+  });
+  box.querySelectorAll('[data-rcat]').forEach(b=>{
+    b.onclick = ()=>{ state.rankCat = b.dataset.rcat; save(); renderRank(); };
+  });
 }
 
 /* ============================================================
