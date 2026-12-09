@@ -1118,7 +1118,7 @@ const state = {
   itemQual:{},  // 单卡覆盖：物品名 -> 星级，只影响这一张卡
   gear:'all',   // 现有加工设备：all 两样都有 / jar 只有罐头瓶 / none 都还没有
   rankSkill:0,  // 利润排行口径：0 无技能 / 1 农耕人 + 工匠
-  rankSort:'dry', rankAsc:false, rankCat:'全部' // 利润排行的排序与筛选
+  rankSort:'base', rankAsc:false, rankCat:'全部' // 利润排行的排序与筛选（默认按原价降序）
 };
 
 /* ------------------------------------------------------------
@@ -1144,7 +1144,7 @@ function snapshot(){
   return {
     year:state.year, season:state.season, day:state.day, tab:state.tab,
     checks:state.checks, quality:state.quality, itemQual:state.itemQual, gear:state.gear,
-    rankSkill:state.rankSkill, rankSort:state.rankSort, rankAsc:state.rankAsc, rankCat:state.rankCat
+    rankSkill:state.rankSkill, rankSort:state.rankSort, rankAsc:state.rankAsc, rankCat:state.rankCat, rankV:2
   };
 }
 function save(){
@@ -1158,7 +1158,7 @@ function resetState(){
   state.year=1; state.season='春'; state.day=1; state.tab='now';
   state.checks={}; state.itemQ=''; state.itemCat='全部'; state.itemSub='全部'; state.itemTag='全部';
   state.quality=0; state.itemQual={}; state.gear='all';
-  state.rankSkill=0; state.rankSort='dry'; state.rankAsc=false; state.rankCat='全部';
+  state.rankSkill=0; state.rankSort='base'; state.rankAsc=false; state.rankCat='全部';
 }
 function applyData(o){
   if(!o || typeof o !== 'object') return;
@@ -1172,7 +1172,8 @@ function applyData(o){
   if(o.itemQual && typeof o.itemQual === 'object') state.itemQual = o.itemQual;
   if(['all','jar','none'].includes(o.gear)) state.gear = o.gear;
   if(o.rankSkill === 0 || o.rankSkill === 1) state.rankSkill = o.rankSkill;
-  if(['base','keg','jar','dry'].includes(o.rankSort)) state.rankSort = o.rankSort;
+  // 旧档案（无 rankV）默认曾是烘干机降序，统一改回原价降序；用户主动点过表头的按新版本记忆
+  if(['base','keg','jar','dry'].includes(o.rankSort) && (o.rankV === 2 || o.rankSort !== 'dry')) state.rankSort = o.rankSort;
   if(typeof o.rankAsc === 'boolean') state.rankAsc = o.rankAsc;
   if(typeof o.rankCat === 'string') state.rankCat = o.rankCat;
 }
@@ -2819,7 +2820,7 @@ function renderRank(){
   let html = `<div class="card">
     <h2>利润排行：四种处理方式并排看</h2>
     <div class="small" style="color:#5f4c3a;line-height:1.85">
-      把每个作物 / 野采的<b>直接卖、小桶、罐头瓶、烘干机</b>放一行，点表头换排序，一眼看出哪条路赚得多。
+      把每个作物 / 野采的<b>直接卖、小桶、罐头瓶、烘干机</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序，一眼看出哪条路赚得多。
       数字全部由工具自己的加工规则现算，不是照抄长图——那张图里有几处对不上（例如黑莓单价、啤酒花的罐头瓶）。
       想和那张长图对上，把下面的口径切到「农耕人 + 工匠」，多数数字就一致了。
     </div>
