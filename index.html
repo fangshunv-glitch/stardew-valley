@@ -218,9 +218,13 @@ td .maybe{color:var(--orange);font-weight:700}
 .ranktbl td.dash{color:#b5a48c}
 .ranktbl th.gh{background:#31503c;text-align:center;border-right:2px solid #6b5138}
 .ranktbl th.sh{background:#3f6f8f;text-align:center;font-size:11px}
-.ranktbl.fish{min-width:1250px}
+.ranktbl.fish{min-width:1360px}
 .ranktbl td.pureu{background:#f6f1e6}
-.ranktbl td.pured{background:#eaf3f8;color:#2b5876;font-weight:700}
+.ranktbl td.pured{background:#eaf3f8;color:#2b5876}
+.ranktbl td.bestcell{background:#f1f6ee;color:#2f5c22}
+.ranktbl td.pureu .pname,.ranktbl td.pured .pname{display:block;font-size:11px;font-weight:400;color:#7a6346;line-height:1.25;margin-bottom:2px}
+.ranktbl td.pured .pname{color:#5a7f96}
+.ranktbl td.pureu b,.ranktbl td.pured b{font-size:13px}
 .ranktbl td.dayv{background:#f4f8fb;color:#2b5876}
 .rankctl{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:9px 0}
 .rankctl .lb{font-size:12px;color:#9b8a74;margin-right:2px}
@@ -2892,7 +2896,7 @@ function renderRank(){
   const box = $('#p-rank');
   const isFish = state.rankKind === 'fish';
   const cols = isFish
-    ? [{k:'base',n:'单价'},{k:'smoke',n:'熏鱼扣煤'},{k:'sashimi',n:'生鱼片'},{k:'roe',n:'鱼籽'},{k:'aged',n:'腌鱼籽/酱'},{k:'pureU',n:'单件纯利润'},{k:'pureD',n:'单日利润'}]
+    ? [{k:'pureU',n:'单件纯利润'},{k:'pureD',n:'单日利润'},{k:'base',n:'单价'},{k:'smoke',n:'熏鱼扣煤'},{k:'sashimi',n:'生鱼片'},{k:'roe',n:'鱼籽'},{k:'aged',n:'腌鱼籽/酱'}]
     : [{k:'base',n:'单价'},{k:'keg',n:'小桶'},{k:'jar',n:'罐头瓶'},{k:'dry',n:'烘干机'}];
   const catList = isFish ? ['全部','普通鱼','蟹笼','传说'] : ['全部','作物','野采','蘑菇'];
   /* 五种路径各自的单件纯利润：收入 − 成本（只有熏鱼扣 coalCost） */
@@ -2911,13 +2915,14 @@ function renderRank(){
   };
   /* 新增两列：五种处理路径里的最高值，各算各的 */
   const bestUnit = (r) => {
-    const vs = FISH_GROUPS.map(g=>unitOf(r,g.k)).filter(v=>typeof v === 'number');
-    return vs.length ? Math.max.apply(null,vs) : null;
+    const ps = FISH_GROUPS.map(g=>({n:g.n, v:unitOf(r,g.k)})).filter(o=>typeof o.v === 'number');
+    return ps.length ? ps.reduce((a,b)=>b.v > a.v ? b : a) : null;
   };
   const bestDay = (r) => {
-    const vs = FISH_GROUPS.map(g=>{ const u = unitOf(r,g.k); return u == null ? null : dayOf(r,g.k,u); }).filter(v=>typeof v === 'number');
-    return vs.length ? Math.max.apply(null,vs) : null;
+    const ps = FISH_GROUPS.map(g=>{ const u = unitOf(r,g.k); return {n:g.n, v:u == null ? null : dayOf(r,g.k,u)}; }).filter(o=>typeof o.v === 'number');
+    return ps.length ? ps.reduce((a,b)=>b.v > a.v ? b : a) : null;
   };
+  const numOf = v => (v && typeof v === 'object' && 'v' in v) ? v.v : v;
   const val = (r,k) => {
     if(k === 'pureU') return bestUnit(r);
     if(k === 'pureD') return bestDay(r);
@@ -2940,7 +2945,7 @@ function renderRank(){
     return !legend && !crab;
   });
   rows.sort((a,b)=>{
-    const av = val(a,state.rankSort), bv = val(b,state.rankSort);
+    const av = numOf(val(a,state.rankSort)), bv = numOf(val(b,state.rankSort));
     if(av == null && bv == null) return 0;
     if(av == null) return 1;
     if(bv == null) return -1;
@@ -2950,8 +2955,8 @@ function renderRank(){
   const intro = isFish
     ? `把每条鱼 / 蟹笼产物的<b>直接卖、熏鱼（已扣煤）、生鱼片、鱼籽、腌鱼籽（鲟鱼是鱼籽酱）</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序。
        选星级后<b>只有「单价」和「熏鱼」跟着变</b>（铱星 ×2，熏鱼是在带星售价上再翻倍）；生鱼片固定 75g、鱼籽按原料基础价算，都不随星级变。
-       <b>最后两列是新增的</b>：「单件纯利润」= 五种路径里一份净赚最多的（收入 − 成本），「单日利润」按一天钓的条数和加工周期折算，
-       两列各取自己的最高值，可能来自不同路径，鼠标停在数字上能看到是哪条。榜单是统一口径；想看某条鱼单独换星级的细节，去「东西怎么处理」点那张卡的星级按钮。`
+       <b>单件纯利润和单日利润</b>：= 五种路径里一份净赚最多的（收入 − 成本），「单日利润」按一天钓的条数和加工周期折算，
+       两列各取自己的最高值，<b>单元格里直接写了该用哪种处理方式</b>，两列可能来自不同路径；鼠标停在格子上能看到五种路径的明细。榜单是统一口径；想看某条鱼单独换星级的细节，去「东西怎么处理」点那张卡的星级按钮。`
     : `把每个作物 / 野采的<b>直接卖、小桶、罐头瓶、烘干机</b>放一行，<b>默认按原价从高到低排</b>，点表头换排序，一眼看出哪条路赚得多。
        数字全部由工具自己的加工规则现算，不是照抄长图——那张图里有几处对不上（例如黑莓单价、啤酒花的罐头瓶）。
        想和那张长图对上，把下面的口径切到「农耕人 + 工匠」，多数数字就一致了。`;
@@ -2960,7 +2965,7 @@ function renderRank(){
        熏鱼要鱼熏制器 + 1 煤、50 分钟，是<b>唯一保留星级</b>的加工：铱星鱼单价就 ×2，熏完在带星售价上再 ×2，两列都跟着上面选的星级变。
        <b>「熏鱼扣煤」列已减掉 ${state.coalCost}g/煤</b>（口径见下方），这是净收益；绿色标的是净收益最高的一条，不会再把「售价翻倍」误当成最划算。
        生鱼片固定 75g、丢品质，只有原价低于 75g 的鱼才值得做。蟹笼产物也能熏、也能放鱼塘，只是产籽率很低。
-       <b>新增两列的周期口径</b>：直接卖和生鱼片当天；熏鱼 50 分钟一条，一天钓 10 条约 8 小时能熏完，条数再多就往后顺延；
+       <b>单日利润的周期口径</b>：直接卖和生鱼片当天；熏鱼 50 分钟一条，一天钓 10 条约 8 小时能熏完，条数再多就往后顺延；
        鱼籽按鱼塘每天出 1 个估；腌鱼籽罐头瓶 2~3 天，鲟鱼鱼籽酱 4 天。鱼塘里的鱼不消耗，前期投入后能一直产籽。
        传说鱼的鱼籽价格特殊，表里记 —，按实际为准。`
     : `<b>别只看数字大小。</b>烘干机是 <b>5 个同种同品质原料换 1 份</b>、次日早上出；罐头瓶 2~3 天；小桶 4~7 天。
@@ -2976,7 +2981,7 @@ function renderRank(){
     ${isFish ? `<div class="rankctl">
       <span class="lb">一天钓几条</span>
       ${[5,10,15,20,30].map(n=>`<button data-rday="${n}" class="${state.fishPerDay===n?'on':''}">${n} 条</button>`).join('')}
-      <span class="lb" style="margin-left:12px">默认 10 条，只影响新增的「单日利润」列</span>
+      <span class="lb" style="margin-left:12px">按当天状态选，只影响「单日利润」列</span>
     </div>` : ''}
     ${isFish ? `<div class="rankctl">
       <span class="lb">鱼的星级</span>
@@ -3008,35 +3013,38 @@ function renderRank(){
 
   html += `<div class="card tight"><div class="tw"><table class="ranktbl ${isFish?'fish':''}"><thead><tr>
     <th>${isFish?'鱼 / 蟹笼':'农作物'}</th>
-    ${cols.map(c=>`<th data-rsort="${c.k}" class="${state.rankSort===c.k?'sorted':''}">${c.n}${state.rankSort===c.k?(state.rankAsc?' ↑':' ↓'):''}</th>`).join('')}
-    <th>最值</th>
+    ${cols.map((c,i)=>`<th data-rsort="${c.k}" class="${state.rankSort===c.k?'sorted':''}">${c.n}${state.rankSort===c.k?(state.rankAsc?' ↑':' ↓'):''}</th>${isFish && i===1 ? '<th>最值</th>' : ''}`).join('')}
+    ${isFish ? '' : '<th>最值</th>'}
   </tr></thead><tbody>`;
   rows.forEach(r=>{
     const vs = cols.map(c=>val(r,c.k));
     // 最值列只比较原来的五种处理方式，不把新增两列算进去
-    const baseVs = vs.slice(0, isFish ? 5 : vs.length);
+    const baseVs = vs.slice(isFish ? 2 : 0);
     const nums = baseVs.filter(v=>typeof v === 'number');
     const max = nums.length ? Math.max.apply(null,nums) : null;
-    const best = max == null ? null : cols[baseVs.indexOf(max)].n;
+    const best = max == null ? null : cols[(isFish ? 2 : 0) + baseVs.indexOf(max)].n;
     html += `<tr>
       <td><div class="cellico">${ICONS[r.it.n] ? ico(r.it.n) : ''}<div><b>${esc(r.it.n)}</b></div></div></td>
       ${vs.map((v,i)=>{
         const k = cols[i].k;
         const cls = k === 'pureU' ? 'pureu' : (k === 'pureD' ? 'pured' : '');
         let tip = '';
-        if(isFish && (k === 'pureU' || k === 'pureD')){
+        const isExtra = isFish && (k === 'pureU' || k === 'pureD');
+        let cell;
+        if(isExtra && v){
           const pairs = FISH_GROUPS.map(g=>{
             const u = unitOf(r,g.k);
             return {n:g.n, v: (k === 'pureU' ? u : (u == null ? null : dayOf(r,g.k,u)))};
           }).filter(o=>typeof o.v === 'number');
-          if(pairs.length){
-            const top = pairs.reduce((a,b)=>b.v > a.v ? b : a);
-            tip = ` title="${top.n}"`;
-          }
+          if(pairs.length) tip = ` title="${pairs.map(o=>o.n+' '+o.v+'g').join(' / ')}"`;
+          cell = `<td class="num ${cls}"${tip}><span class="pname">${esc(v.n)}</span><b>${v.v}g</b></td>`;
+        } else {
+          cell = `<td class="num ${cls} ${v == null ? 'dash' : (v === max && !isExtra ? 'best' : '')}"${tip}>${v == null ? '—' : v+'g'}</td>`;
         }
-        return `<td class="num ${cls} ${v == null ? 'dash' : (v === max && k !== 'pureU' && k !== 'pureD' ? 'best' : '')}"${tip}>${v == null ? '—' : v+'g'}</td>`;
+        const bestCell = `<td class="num bestcell">${best ? `<b style="color:#2f5c22">${best}</b>` : '<span class="muted">—</span>'}</td>`;
+        return (isFish && i===1) ? cell + bestCell : cell;
       }).join('')}
-      <td class="num">${best ? `<b style="color:#2f5c22">${best}</b>` : '<span class="muted">—</span>'}</td>
+      ${isFish ? '' : `<td class="num">${best ? `<b style="color:#2f5c22">${best}</b>` : '<span class="muted">—</span>'}</td>`}
     </tr>`;
   });
   html += `</tbody></table></div></div>`;
